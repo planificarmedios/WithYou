@@ -69,8 +69,8 @@ export async function montarLayout(raiz) {
           <li><a href="#/sitio/nosotros">Nosotros</a></li>
           <li><a href="#/sitio/contacto">Contacto</a></li>
           <li><a href="#/portal">Portal del pasajero</a></li></ul></div>
-        <div><h3>Eventos</h3><ul>${categorias.filter((c) => c.modalidad === 'evento').map((c) => `<li><a href="#/sitio/eventos?categoria=${esc(c.id)}">${esc(c.nombre)}</a></li>`).join('')}</ul>
-          <h3 class="pie-subtitulo">Viajes</h3><ul>${categorias.filter((c) => c.modalidad === 'menores').map((c) => `<li><a href="#/sitio/viajes?modalidad=menores&amp;categoria=${esc(c.id)}">${esc(c.nombre)}</a></li>`).join('')}${categorias.filter((c) => !['evento', 'menores'].includes(c.modalidad)).map((c) => `<li><a href="#/sitio/viajes?categoria=${esc(c.id)}">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
+        <div><h3>Eventos</h3><ul class="pie-cats">${categorias.filter((c) => c.modalidad === 'evento').map((c) => `<li><a href="#/sitio/eventos?categoria=${esc(c.id)}">${esc(c.nombre)}</a></li>`).join('')}</ul>
+          <h3 class="pie-subtitulo">Viajes</h3><ul class="pie-cats">${categorias.filter((c) => c.modalidad === 'menores').map((c) => `<li><a href="#/sitio/viajes?modalidad=menores&amp;categoria=${esc(c.id)}">${esc(c.nombre)}</a></li>`).join('')}${categorias.filter((c) => !['evento', 'menores'].includes(c.modalidad)).map((c) => `<li><a href="#/sitio/viajes?categoria=${esc(c.id)}">${esc(c.nombre)}</a></li>`).join('')}</ul></div>
         <div><h3>Hablemos</h3><ul class="pie-contacto">
           <li>${ico('map-pin')}<span>${esc(agencia.direccion)}</span></li>
           <li>${ico('phone')}<span>${esc(agencia.telefono)}</span></li>

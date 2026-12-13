@@ -33,10 +33,10 @@ p { margin: 0 0 1em; }
 .ico-lg { width: 1.5em; height: 1.5em; }
 
 /* Títulos de sección */
-.cabecera-seccion { display: flex; align-items: end; justify-content: space-between; gap: var(--wy-esp-5); margin-bottom: var(--wy-esp-6); flex-wrap: wrap; }
+.cabecera-seccion { display: flex; align-items: end; justify-content: space-between; gap: var(--wy-esp-5); margin-bottom: var(--wy-esp-5); flex-wrap: wrap; }
 .cabecera-seccion h2 { font-size: var(--wy-t-3xl); margin: 0; }
 .cabecera-seccion p { color: var(--wy-texto-suave); margin: .4rem 0 0; max-width: 60ch; }
-.antetitulo { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--wy-font-titulos); font-weight: 800; font-size: var(--wy-t-sm); letter-spacing: .12em; text-transform: uppercase; color: var(--wy-violeta); margin-bottom: .6rem; }
+.antetitulo { display: inline-flex; align-items: center; gap: .45rem; font-family: var(--wy-font-titulos); font-weight: 800; font-size: var(--wy-t-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--wy-violeta); margin-bottom: .6rem; }
 .antetitulo::before { content: ''; width: 22px; height: 3px; border-radius: 3px; background: var(--wy-grad-atardecer); }
 
 /* Botones */
