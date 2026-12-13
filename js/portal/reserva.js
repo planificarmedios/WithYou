@@ -3,7 +3,7 @@
 
 import { imagen } from '../config.js';
 import { crear, esc, ico } from '../components/dom.js';
-import { dinero, fechaNumerica, fechaLarga, fechasViaje, duracionViaje, esEvento } from '../components/format.js';
+import { dinero, fechaNumerica, fechaLarga, fechasViaje, duracionViaje, esTraslado } from '../components/format.js';
 import { ENTRADA } from '../services/viajes.js';
 import { portalService } from '../services/portal.js';
 import { chip, cuandoVence, whatsAppAgencia, vacio, ESTADOS_CUOTA, ESTADOS_DOC, ESTADOS_PORTAL } from './comun.js';
@@ -18,7 +18,7 @@ export async function render(ctx) {
   const e = ESTADOS_PORTAL[r.estado];
   const avance = r.cuenta.total ? Math.round((r.cuenta.pagado / r.cuenta.total) * 100) : 0;
   const mensaje = `Hola WithYou, soy ${portalService.firma()}. Te escribo por mi reserva ${r.id} de «${v.nombre}». `;
-  const evento = esEvento(v);
+  const evento = esTraslado(v);
   // Traslado a evento: dónde y a qué hora subir, y cuándo se vuelve (lo primero que necesita saber el pasajero)
   const traslado = evento ? `<section class="pt-tarjeta" aria-labelledby="ptTraslado">
       <h2 id="ptTraslado" class="pt-titulo">${ico('map-pin')}Dónde y cuándo subir</h2>

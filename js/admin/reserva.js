@@ -10,6 +10,8 @@ import { menoresService, reglasMenores } from '../services/menores.js';
 import { documentosService } from '../services/documentos.js';
 import { cabecera, chip, formularioModal, campo, seleccion, opciones } from './comun.js';
 import { abrirRegistrarPago, cambiarEstadoReserva, abrirEstadoDocumento, TRANSICIONES, TEXTO_ACCION } from './acciones.js';
+import { panelInscripcion } from './inscripciones.js';
+import { esTraslado } from '../components/format.js';
 
 export async function render(ctx) {
   const r = await reservasService.detalle(ctx.params.id);
@@ -19,7 +21,10 @@ export async function render(ctx) {
   const pct = c.total ? Math.round((c.pagado / c.total) * 100) : 0;
   const recargar = () => ctx.navegar(`/admin/reservas/${r.id}`, { reemplazar: true });
   const m = await menoresService.deReserva(r.id);
-  const evento = v?.modalidad === 'evento';
+  const evento = esTraslado(v);
+  // salidas para menores: el panel propio de inscripción y habilitación reemplaza al de menores de los demás viajes
+  const inscripcion = m.salidaMenores ? await panelInscripcion(r, recargar) : null;
+  const docsGenerales = r.documentos.filter((d) => !d.requisitoId);
   const hora = (iso) => (iso ? new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' }) : '');
   const transiciones = (TRANSICIONES[r.estado] || []).filter((e) => !(v && v.fechaSalida < hoyISO() && RESERVA_ACTIVA.includes(e) && !activa));
 
@@ -30,7 +35,7 @@ export async function render(ctx) {
         <div class="ficha-titulo"><span class="adm-avatar">${esc(p?.nombre?.charAt(0) || '?')}${esc(p?.apellido?.charAt(0) || '')}</span>
           <div><h2><a href="#/admin/pasajeros/${esc(p?.id)}">${esc(p ? `${p.nombre} ${p.apellido}` : 'Pasajero')}</a></h2>
             <p><a href="#/admin/viajes/${esc(v?.id)}">${esc(v?.nombre || 'Viaje')}</a> · ${v ? esc(rangoFechas(v.fechaSalida, v.fechaRegreso)) : ''} · reservada el ${fechaNumerica(r.fecha)}</p>
-            <div class="ficha-etiquetas">${chip(ESTADOS_RESERVA, r.estado)}<span class="chip chip-gris">${r.moneda === 'USD' ? 'En dólares' : 'En pesos'}</span>${m.menor ? `<span class="chip ${m.completo ? 'chip-mar' : m.critico ? 'chip-coral' : 'chip-sol'}">${ico('baby')}Menor · ${m.edad} años al viajar</span>` : ''}${r.promocionId ? `<span class="chip chip-coral">${ico('badge-percent')}Con promoción</span>` : ''}</div></div></div>
+            <div class="ficha-etiquetas">${chip(ESTADOS_RESERVA, r.estado)}<span class="chip chip-gris">${r.moneda === 'USD' ? 'En dólares' : 'En pesos'}</span>${m.menor ? `<span class="chip ${m.completo ? 'chip-mar' : m.critico ? 'chip-coral' : 'chip-sol'}">${ico('baby')}Menor · ${m.edad} años al viajar${m.salidaMenores ? (m.completo ? ' · habilitado' : ' · sin habilitar') : ''}</span>` : ''}${r.promocionId ? `<span class="chip chip-coral">${ico('badge-percent')}Con promoción</span>` : ''}</div></div></div>
         <div class="adm-acciones">${transiciones.map((e) => `<button type="button" class="btn ${e === 'cancelado' ? 'btn-peligro' : 'btn-borde'} btn-chico" data-estado="${e}">${esc(TEXTO_ACCION[e])}</button>`).join('')}</div>
       </div>
       <div class="cifras-ficha">
@@ -63,7 +68,8 @@ export async function render(ctx) {
         </section>
       </div>
       <div class="adm-columna">
-        ${m.menor ? `<section class="panel panel-menor ${m.completo ? 'ok' : m.critico ? 'critico' : 'falta'}" data-panel-menor>
+        <div data-lugar-inscripcion></div>
+        ${m.menor && !m.salidaMenores ? `<section class="panel panel-menor ${m.completo ? 'ok' : m.critico ? 'critico' : 'falta'}" data-panel-menor>
           <div class="panel-cabecera"><h2>${ico('baby')}Menor de edad</h2><span class="chip ${m.completo ? 'chip-mar' : m.critico ? 'chip-coral' : 'chip-sol'}">${m.completo ? 'Puede viajar' : `${m.faltan.length} ${m.faltan.length === 1 ? 'requisito pendiente' : 'requisitos pendientes'}`}</span></div>
           <div class="panel-cuerpo">
             <p class="texto-chico texto-suave" style="margin:0 0 .6rem">${esc(p.nombre)} tiene <strong>${m.edad} años</strong> el día de la salida. ${m.responsable ? `Viaja con <a href="#/admin/pasajeros/${esc(m.responsable.id)}">${esc(m.responsable.nombre)}</a>${m.responsable.representante ? ' (su representante)' : ''}.` : 'No viaja con un adulto anotado.'}</p>
@@ -75,16 +81,19 @@ export async function render(ctx) {
           <div><dt>Embarque</dt><dd class="normal">${r.embarque?.ida ? `Subió a la ida (${hora(r.embarque.ida)})` : 'Ida sin marcar'} · ${r.embarque?.vuelta ? `subió a la vuelta (${hora(r.embarque.vuelta)})` : 'vuelta sin marcar'} · <a href="#/admin/viajes/${esc(v.id)}/embarque">Control de embarque</a></dd></div>
         </dl></div></section>` : ''}
         <section class="panel"><div class="panel-cabecera"><h2>${ico('file-text')}Documentación</h2></div>
-          <div class="panel-cuerpo sin-pad">${r.documentos.length ? `<ul class="lista-corta">${r.documentos.map((d) => `<li><span class="dia">${ico('file-text')}</span><div style="flex:1"><strong>${esc(d.tipo)}</strong><span>Límite ${d.fechaLimite ? fechaNumerica(d.fechaLimite) : '—'}${d.alerta === 'vencida' ? ' · fuera de término' : ''}${d.observaciones ? ` · ${esc(d.observaciones)}` : ''}</span><button type="button" class="btn-texto texto-chico" data-doc="${esc(d.id)}">Actualizar estado</button></div>${chip(ESTADOS_DOC, d.estado)}</li>`).join('')}</ul>` : '<div class="vacio" style="padding:1.5rem"><p>Se pide al pre-reservar o confirmar.</p></div>'}</div></section>
+          <div class="panel-cuerpo sin-pad">${docsGenerales.length ? `<ul class="lista-corta">${docsGenerales.map((d) => `<li><span class="dia">${ico('file-text')}</span><div style="flex:1"><strong>${esc(d.tipo)}</strong><span>Límite ${d.fechaLimite ? fechaNumerica(d.fechaLimite) : '—'}${d.alerta === 'vencida' ? ' · fuera de término' : ''}${d.observaciones ? ` · ${esc(d.observaciones)}` : ''}</span><button type="button" class="btn-texto texto-chico" data-doc="${esc(d.id)}">Actualizar estado</button></div>${chip(ESTADOS_DOC, d.estado)}</li>`).join('')}</ul>` : `<div class="vacio" style="padding:1.5rem"><p>${m.salidaMenores ? 'Los requisitos de la salida están en «Inscripción y habilitación».' : 'Se pide al pre-reservar o confirmar.'}</p></div>`}</div></section>
         <section class="panel"><div class="panel-cabecera"><h2>${ico('clipboard-list')}Observaciones</h2></div><div class="panel-cuerpo">
           <form data-obs><label class="sr-only" for="obs">Observaciones</label><textarea class="control" id="obs" rows="4">${esc(r.observaciones || '')}</textarea><div style="display:flex;justify-content:flex-end;margin-top:.6rem"><button type="submit" class="btn btn-borde btn-chico">${ico('check')}Guardar observaciones</button></div></form>
         </div></section>
-        <section class="panel"><div class="panel-cabecera"><h2>${ico('send')}Comunicación</h2></div><div class="panel-cuerpo"><p class="texto-suave texto-chico" style="margin:0">Recordatorios de cuotas y de documentación por WhatsApp (con confirmación manual) y correo: llegan con la etapa 4. Teléfono del pasajero: <strong>${esc(p?.telefono || '—')}</strong>.</p></div></section>
+        ${m.salidaMenores ? '' : `<section class="panel"><div class="panel-cabecera"><h2>${ico('send')}Comunicación</h2></div><div class="panel-cuerpo"><p class="texto-suave texto-chico" style="margin:0">Recordatorios de cuotas y de documentación por WhatsApp (con confirmación manual) y correo: llegan con la etapa 4. Teléfono del pasajero: <strong>${esc(p?.telefono || '—')}</strong>.</p></div></section>`}
       </div>
     </div>
   </div>`);
 
+  if (inscripcion) $('[data-lugar-inscripcion]', el).replaceWith(inscripcion); else $('[data-lugar-inscripcion]', el).remove();
+
   el.addEventListener('click', async (e) => {
+    if (e.target.closest('[data-panel-inscripcion]')) return;
     const pagar = e.target.closest('[data-pagar]');
     if (pagar) { if (await abrirRegistrarPago({ reservaId: r.id, cuotaId: pagar.dataset.pagar || null })) recargar(); return; }
     const est = e.target.closest('[data-estado]');

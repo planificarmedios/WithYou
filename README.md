@@ -39,7 +39,7 @@ Tiene que servirse por HTTP: el navegador no permite leer los datos iniciales si
 - **Moneda:** cada viaje tiene la suya: pesos (`$`) para Argentina y dólares (`USD`) para el exterior. Los precios de monedas distintas nunca se comparan ni se suman.
 - **Promociones:** se muestran solo las activas dentro de su período. El precio con descuento se calcula sobre el precio actual del viaje.
 - Las vistas nunca leen el JSON directamente: pasan por la capa de servicios (`js/services/`). Para conectar una API más adelante, alcanza con reemplazar `db.js` (y `storage.js`) por llamadas HTTP con las mismas funciones; las vistas no cambian.
-- **Modalidades:** cada salida tiene `modalidad` (`evento` o `turismo`). Los eventos guardan el evento, los puntos de encuentro con su horario, el regreso, la entrada, el cronograma y cuántos días antes de salir vence el saldo.
+- **Modalidades:** cada salida tiene `modalidad` (`evento`, `menores` o `turismo`). Las salidas para menores guardan además edades, fecha límite, acompañamiento y sus requisitos (`viaje.menores`); la inscripción y la habilitación de cada chico se calculan en `js/services/inscripciones.js`, y los mensajes al responsable quedan en la colección `comunicaciones`. Los eventos guardan el evento, los puntos de encuentro con su horario, el regreso, la entrada, el cronograma y cuántos días antes de salir vence el saldo.
 - **Versión de los datos:** si el navegador tiene datos de una versión anterior, al abrir se le suman las novedades (por ejemplo, los eventos) sin tocar lo que ya tenía.
 - Los datos son ficticios. Para regenerarlos (son siempre los mismos): `node tools/generar-datos.mjs`.
 - En **Administración → Configuración** se puede descargar un respaldo en JSON, cargarlo de nuevo o volver a los datos iniciales.
@@ -51,7 +51,7 @@ Tiene que servirse por HTTP: el navegador no permite leer los datos iniciales si
 |---|---|---|
 | `admin` o `planificarmedios@gmail.com` | `admin123` | Administración |
 | `juan` o `juan.perez@ejemplo.com` | `juan123` | Pasajero (Juan Pérez) |
-| `maria` o `maria.gonzalez@ejemplo.com` | `maria123` | Pasajera (María González) |
+| `maria` o `maria.gonzalez@ejemplo.com` | `maria123` | Pasajera (María González), responsable de dos chicos en salidas para menores |
 
 Son accesos **solo de demostración**: no son un mecanismo de autenticación seguro. Las claves están en el JSON y se comparan en el navegador.
 

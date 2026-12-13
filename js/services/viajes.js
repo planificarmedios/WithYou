@@ -3,6 +3,7 @@
 
 import { db } from './db.js';
 import { hoyISO, mesDe } from '../components/format.js';
+import { requisitosDefecto, ACOMPANAMIENTO } from './inscripciones.js';
 
 const OCUPAN_LUGAR = ['pre_reservado', 'confirmado'];
 // «publicado» es el estado del documento rector; los otros tres se aceptan por compatibilidad con datos anteriores.
@@ -35,9 +36,12 @@ const nochesEntre = (a, b) => Math.round((new Date(b + 'T12:00:00') - new Date(a
 // Modalidades de servicio. Los viajes guardados antes de existir la modalidad son turísticos.
 export const MODALIDADES = {
   evento: { texto: 'Traslado a evento', corto: 'Evento', icono: 'ticket', clase: 'chip-coral' },
-  turismo: { texto: 'Viaje turístico', corto: 'Turismo', icono: 'compass', clase: 'chip-mar' }
+  turismo: { texto: 'Viaje turístico', corto: 'Turismo', icono: 'compass', clase: 'chip-mar' },
+  menores: { texto: 'Salida para menores', corto: 'Menores', icono: 'baby', clase: 'chip-sol' }
 };
-export const modalidadDe = (v) => (v?.modalidad === 'evento' ? 'evento' : 'turismo');
+export const modalidadDe = (v) => (MODALIDADES[v?.modalidad] ? v.modalidad : 'turismo');
+// Eventos y salidas para menores: traslados con puntos de encuentro, regreso y cronograma
+export const conTraslado = (m) => m === 'evento' || m === 'menores';
 export const ENTRADA = {
   incluida: 'Entrada incluida',
   no_incluida: 'Entrada no incluida (la sacás vos)',
@@ -56,17 +60,18 @@ export const leerCronograma = (t) => lineas(t).map((l) => { const [h, titulo = '
 // Valida y normaliza los datos del formulario de viaje
 export function validarViaje(d, { ocupados = 0 } = {}) {
   const errores = {};
-  const evento = d.modalidad === 'evento';
+  const evento = conTraslado(d.modalidad);
+  const menores = d.modalidad === 'menores';
   if (!d.nombre || d.nombre.trim().length < 4) errores.nombre = evento ? 'Escribí el nombre de la salida.' : 'Escribí el nombre del viaje.';
-  if (!d.destino || !d.destino.trim()) errores.destino = evento ? 'Indicá la ciudad del evento.' : 'Indicá el destino.';
+  if (!d.destino || !d.destino.trim()) errores.destino = menores ? 'Indicá la ciudad.' : evento ? 'Indicá la ciudad del evento.' : 'Indicá el destino.';
   if (!d.pais || !d.pais.trim()) errores.pais = 'Indicá el país.';
   if (!d.fechaSalida) errores.fechaSalida = 'Indicá la fecha de salida.';
   if (!d.fechaRegreso) errores.fechaRegreso = 'Indicá la fecha de regreso.';
   else if (d.fechaSalida && evento && d.fechaRegreso < d.fechaSalida) errores.fechaRegreso = 'El regreso no puede ser antes de la salida.';
   else if (d.fechaSalida && !evento && d.fechaRegreso <= d.fechaSalida) errores.fechaRegreso = 'El regreso tiene que ser posterior a la salida.';
   if (evento) {
-    if (!d.eventoNombre || !d.eventoNombre.trim()) errores.eventoNombre = 'Indicá a qué evento se viaja.';
-    if (!d.eventoLugar || !d.eventoLugar.trim()) errores.eventoLugar = 'Indicá dónde es el evento.';
+    if (!d.eventoNombre || !d.eventoNombre.trim()) errores.eventoNombre = menores ? 'Indicá la actividad.' : 'Indicá a qué evento se viaja.';
+    if (!d.eventoLugar || !d.eventoLugar.trim()) errores.eventoLugar = menores ? 'Indicá el lugar de la actividad.' : 'Indicá dónde es el evento.';
     if (d.eventoHora && !HORA.test(normalHora(d.eventoHora))) errores.eventoHora = 'Usá el formato hh:mm.';
     const puntos = leerPuntos(d.puntosEncuentro);
     if (!puntos.length) errores.puntosEncuentro = 'Cargá al menos un punto de encuentro con su horario.';
@@ -77,6 +82,15 @@ export function validarViaje(d, { ocupados = 0 } = {}) {
     if (leerCronograma(d.cronograma).some((c) => !HORA.test(c.hora) || !c.titulo)) errores.cronograma = 'Cada línea: «hh:mm | Título | descripción».';
     const dl = Number(d.diasLimitePago);
     if (!Number.isInteger(dl) || dl < 0 || dl > 60) errores.diasLimitePago = 'Un número de días entre 0 y 60.';
+  }
+  if (menores) {
+    const min = Number(d.edadMin), max = Number(d.edadMax);
+    if (!Number.isInteger(min) || min < 0 || min > 17) errores.edadMin = 'Una edad entre 0 y 17.';
+    if (!Number.isInteger(max) || max < 0 || max > 17) errores.edadMax = 'Una edad entre 0 y 17.';
+    else if (Number.isInteger(min) && max < min) errores.edadMax = 'La edad máxima no puede ser menor que la mínima.';
+    if (!d.fechaLimiteMenores) errores.fechaLimiteMenores = 'Indicá hasta cuándo se puede completar la inscripción.';
+    else if (d.fechaSalida && d.fechaLimiteMenores > d.fechaSalida) errores.fechaLimiteMenores = 'Tiene que ser antes de la salida.';
+    if (!ACOMPANAMIENTO[d.acompanamiento]) errores.acompanamiento = 'Elegí cómo viajan los chicos.';
   }
   if (!(Number(d.precio) > 0)) errores.precio = 'El precio tiene que ser mayor que cero.';
   if (!['ARS', 'USD'].includes(d.moneda)) errores.moneda = 'Elegí la moneda.';
@@ -236,18 +250,23 @@ export const viajesService = {
     const ocupados = actual ? disponibilidad(actual, db.todos('reservas')).ocupados : 0;
     const errores = validarViaje(datos, { ocupados });
     if (Object.keys(errores).length) { const e = new Error('Hay datos para revisar.'); e.errores = errores; throw e; }
-    const evento = datos.modalidad === 'evento';
+    const evento = conTraslado(datos.modalidad);
     const itinerario = evento ? [] : lineas(datos.itinerario).map((l, i) => { const [t, ...resto] = l.split('|'); return { dia: i + 1, titulo: t.trim(), descripcion: resto.join('|').trim() }; });
     // Datos propios de cada modalidad (los de la otra se descartan para no dejar información que no se ve)
     const propios = evento
       ? {
-        modalidad: 'evento',
+        modalidad: datos.modalidad,
         evento: { nombre: datos.eventoNombre.trim(), lugar: datos.eventoLugar.trim(), hora: normalHora(datos.eventoHora) },
         puntosEncuentro: leerPuntos(datos.puntosEncuentro),
         regreso: { salida: normalHora(datos.regresoSalida), llegada: normalHora(datos.regresoLlegada), lugar: (datos.regresoLugar || '').trim() },
-        entrada: datos.entrada, diasLimitePago: Number(datos.diasLimitePago), cronograma: leerCronograma(datos.cronograma), alojamiento: ''
+        entrada: datos.entrada, diasLimitePago: Number(datos.diasLimitePago), cronograma: leerCronograma(datos.cronograma), alojamiento: '',
+        // salidas para menores: edades, plazo, acompañamiento y requisitos (los requisitos se editan en la ficha de la salida)
+        menores: datos.modalidad === 'menores' ? {
+          edadMin: Number(datos.edadMin), edadMax: Number(datos.edadMax), fechaLimite: datos.fechaLimiteMenores, acompanamiento: datos.acompanamiento,
+          coordinacion: (datos.coordinacion || '').trim(), requisitos: actual?.menores?.requisitos || requisitosDefecto()
+        } : null
       }
-      : { modalidad: 'turismo', evento: null, puntosEncuentro: [], regreso: null, entrada: null, diasLimitePago: null, cronograma: [], alojamiento: (datos.alojamiento || '').trim() };
+      : { modalidad: 'turismo', evento: null, puntosEncuentro: [], regreso: null, entrada: null, diasLimitePago: null, cronograma: [], alojamiento: (datos.alojamiento || '').trim(), menores: null };
     const registro = {
       ...propios,
       nombre: datos.nombre.trim(), destino: datos.destino.trim(), pais: datos.pais.trim(), provincia: (datos.provincia || '').trim(),

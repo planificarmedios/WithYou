@@ -2,7 +2,7 @@
 
 import { imagen } from '../config.js';
 import { crear, esc, ico, $ } from '../components/dom.js';
-import { dinero, fechaNumerica, fechasViaje, esEvento, fechaCorta, hoyISO } from '../components/format.js';
+import { dinero, fechaNumerica, fechasViaje, esEvento, esTraslado, esMenores, fechaCorta, hoyISO } from '../components/format.js';
 import { db } from '../services/db.js';
 import { viajesService } from '../services/viajes.js';
 import { chipDisponibilidad, precioViaje } from '../components/tarjetaViaje.js';
@@ -28,10 +28,10 @@ export async function render() {
     </header>
 
     ${p ? `<a class="pt-proximo" href="#/portal/reservas/${esc(p.id)}" style="--foto:url('${imagen(p.viaje.imagen)}')">
-      <span class="pt-proximo-etiqueta">${ico(esEvento(p.viaje) ? 'ticket' : 'plane')}${esEvento(p.viaje) ? 'Tu próximo evento' : 'Tu próximo viaje'}</span>
+      <span class="pt-proximo-etiqueta">${ico(esEvento(p.viaje) ? 'ticket' : esMenores(p.viaje) ? 'baby' : 'plane')}${esEvento(p.viaje) ? 'Tu próximo evento' : esMenores(p.viaje) ? 'Tu próxima salida' : 'Tu próximo viaje'}</span>
       <div class="pt-proximo-cuerpo">
         <h2>${esc(p.viaje.nombre)}</h2>
-        <p>${esc(fechasViaje(p.viaje))} · ${esEvento(p.viaje) && p.viaje.puntosEncuentro?.[0] ? `sale ${esc(p.viaje.puntosEncuentro[0].hora)} h de ${esc(p.viaje.puntosEncuentro[0].lugar)}` : esc(p.viaje.destino)}</p>
+        <p>${esc(fechasViaje(p.viaje))} · ${esTraslado(p.viaje) && p.viaje.puntosEncuentro?.[0] ? `sale ${esc(p.viaje.puntosEncuentro[0].hora)} h de ${esc(p.viaje.puntosEncuentro[0].lugar)}` : esc(p.viaje.destino)}</p>
         <div class="pt-proximo-fila"><span class="pt-cuenta-atras">${faltan(p.dias)}</span>${chip(ESTADOS_PORTAL, p.estado)}</div>
         <div class="pt-avance" aria-label="Pagaste el ${avance} %"><span style="width:${avance}%"></span></div>
         <small>${p.cuenta.saldo ? `Pagaste ${dinero(p.cuenta.pagado, p.moneda)} de ${dinero(p.cuenta.total, p.moneda)}` : 'Viaje pago por completo'}</small>
@@ -44,6 +44,8 @@ export async function render() {
       ${d.atencion.length ? `<ul class="pt-atencion">${d.atencion.map((x) => `<li class="${x.nivel}"><a href="${x.enlace}"><span class="pt-atencion-ico">${ico(x.icono)}</span><div><strong>${esc(x.titulo)}</strong><span>${esc(x.texto)}</span></div>${x.importes ? montos(x.importes) : ico('chevron-right', 'pt-flecha')}</a></li>`).join('')}</ul>`
         : `<p class="pt-todo-bien">${ico('circle-check')}Está todo al día. ¡Que lo disfrutes!</p>`}
     </section>
+
+    ${d.menores ? `<a class="pt-tarjeta pt-menores-acceso" href="#/portal/menores"><span class="pt-atencion-ico">${ico('baby')}</span><div><strong>Salidas de tus chicos</strong><span>${d.menores === 1 ? 'Una inscripción' : `${d.menores} inscripciones`} en curso: qué falta y si ya pueden viajar.</span></div>${ico('chevron-right')}</a>` : ''}
 
     <div class="pt-dos">
       <a class="pt-tarjeta pt-cifra" href="#/portal/pagos">

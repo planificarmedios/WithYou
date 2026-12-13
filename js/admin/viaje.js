@@ -2,7 +2,7 @@
 
 import { imagen } from '../config.js';
 import { crear, esc, ico, $, $$ } from '../components/dom.js';
-import { dinero, fechaNumerica, fechasViaje, duracionViaje, esEvento, hoyISO, diasHasta } from '../components/format.js';
+import { dinero, fechaNumerica, fechasViaje, duracionViaje, esTraslado, esMenores, hoyISO, diasHasta } from '../components/format.js';
 import { crearTabla } from '../components/tabla.js';
 import { avisar, confirmar } from '../components/ui.js';
 import { viajesService, ESTADOS_VIAJE, MODALIDADES, ENTRADA, modalidadDe, diasLimitePago } from '../services/viajes.js';
@@ -12,6 +12,8 @@ import { contenidoService } from '../services/contenido.js';
 import { ESTADOS_RESERVA } from '../services/reservas.js';
 import { menoresService } from '../services/menores.js';
 import { cabecera, chip } from './comun.js';
+import { panelSalidaMenores } from './inscripciones.js';
+import { configMenores, textoEdades, ACOMPANAMIENTO } from '../services/inscripciones.js';
 
 export async function render(ctx) {
   const v = await viajesService.porId(ctx.params.id);
@@ -27,13 +29,16 @@ export async function render(ctx) {
   const estado = v.estado === 'publicado' && v.disponibilidad.libres === 0 ? 'completo' : v.estado;
   const salio = v.fechaSalida < hoy;
   const nombreCat = (id) => categorias.find((c) => c.id === id)?.nombre || id;
-  const evento = esEvento(v);
+  const evento = esTraslado(v);
+  const salidaMenores = esMenores(v);
+  const cfgMenores = salidaMenores ? configMenores(v) : null;
   const mod = MODALIDADES[modalidadDe(v)];
   // Detalle de la salida: logística del traslado (eventos) o itinerario por día (viajes)
   const detalle = evento
-    ? `<section class="panel"><div class="panel-cabecera"><h2>${ico('ticket')}El traslado</h2></div><div class="panel-cuerpo">
+    ? `<section class="panel"><div class="panel-cabecera"><h2>${ico(salidaMenores ? 'baby' : 'ticket')}El traslado</h2></div><div class="panel-cuerpo">
         <dl class="datos">
-          <div><dt>Evento</dt><dd class="normal">${esc(v.evento?.nombre || '—')}</dd></div>
+          <div><dt>${salidaMenores ? 'Actividad' : 'Evento'}</dt><dd class="normal">${esc(v.evento?.nombre || '—')}</dd></div>
+          ${salidaMenores ? `<div><dt>Para quién</dt><dd class="normal">Chicos y chicas · ${esc(textoEdades(cfgMenores).toLowerCase())}</dd></div><div><dt>Cómo viajan</dt><dd class="normal">${esc(ACOMPANAMIENTO[cfgMenores.acompanamiento].texto)}</dd></div>` : ''}
           <div><dt>Lugar</dt><dd class="normal">${esc(v.evento?.lugar || '—')}${v.evento?.hora ? ` · ${esc(v.evento.hora)} h` : ''}</dd></div>
           <div><dt>Entrada</dt><dd class="normal">${esc(ENTRADA[v.entrada] || '—')}</dd></div>
           <div><dt>Pago completo</dt><dd class="normal">${diasLimitePago(v)} días antes de la salida</dd></div>
@@ -41,7 +46,7 @@ export async function render(ctx) {
         <h3 class="sub-panel">${ico('map-pin')}Puntos de encuentro (${fechaNumerica(v.fechaSalida)})</h3>
         <ol class="puntos-adm">${(v.puntosEncuentro || []).map((p) => `<li><b>${esc(p.hora)}</b><span>${esc(p.lugar)}</span></li>`).join('') || '<li class="texto-suave">Sin puntos de encuentro.</li>'}</ol>
         <h3 class="sub-panel">${ico('rotate-ccw')}Regreso (${fechaNumerica(v.fechaRegreso)})</h3>
-        <p class="texto-chico" style="margin:0">${v.regreso?.salida ? `Sale del evento a las ${esc(v.regreso.salida)} h · ` : ''}llegada estimada ${esc(v.regreso?.llegada || '—')} h${v.regreso?.lugar ? ` a ${esc(v.regreso.lugar)}` : ''}.</p>
+        <p class="texto-chico" style="margin:0">${v.regreso?.salida ? `Sale ${salidaMenores ? 'de la actividad' : 'del evento'} a las ${esc(v.regreso.salida)} h · ` : ''}llegada estimada ${esc(v.regreso?.llegada || '—')} h${v.regreso?.lugar ? ` a ${esc(v.regreso.lugar)}` : ''}.</p>
         ${v.cronograma?.length ? `<h3 class="sub-panel">${ico('clock')}Cronograma</h3><ol class="itinerario-adm">${v.cronograma.map((c) => `<li><b>${esc(c.hora)}</b><div><strong>${esc(c.titulo)}</strong>${c.descripcion ? `<span>${esc(c.descripcion)}</span>` : ''}</div></li>`).join('')}</ol>` : ''}
       </div></section>`
     : `<section class="panel"><div class="panel-cabecera"><h2>${ico('route')}Itinerario</h2></div><div class="panel-cuerpo">
@@ -75,7 +80,7 @@ export async function render(ctx) {
       <button type="button" role="tab" aria-selected="true" data-pestana="pasajeros">${ico('users')}Pasajeros <b>${inscriptos.length}</b></button>
       <button type="button" role="tab" aria-selected="false" data-pestana="detalle">${ico(evento ? 'map-pin' : 'route')}${evento ? 'Traslado y servicios' : 'Itinerario y servicios'}</button>
       <button type="button" role="tab" aria-selected="false" data-pestana="docs">${ico('file-text')}Documentación <b>${docsViaje.length}</b></button>
-      ${menores.length ? `<button type="button" role="tab" aria-selected="false" data-pestana="menores">${ico('baby')}Menores <b class="${menoresPend ? 'b-alerta' : ''}">${menores.length}</b></button>` : ''}
+      ${menores.length || salidaMenores ? `<button type="button" role="tab" aria-selected="false" data-pestana="menores">${ico('baby')}Menores <b class="${menoresPend ? 'b-alerta' : ''}">${menores.length}</b></button>` : ''}
     </div>
     <section class="panel" data-panel="pasajeros"></section>
     <div data-panel="detalle" hidden>
@@ -97,7 +102,7 @@ export async function render(ctx) {
       </div>
     </div>
     <section class="panel" data-panel="docs" hidden></section>
-    ${menores.length ? `<section class="panel" data-panel="menores" hidden>
+    ${salidaMenores ? '<div data-panel="menores" hidden></div>' : menores.length ? `<section class="panel" data-panel="menores" hidden>
       <div class="panel-cabecera"><h2>${ico('baby')}Menores en esta salida</h2><a href="#/admin/viajes/${esc(v.id)}/embarque">Control de embarque</a></div>
       <ul class="menores-lista">${menores.map((m) => `<li class="${m.completo ? 'ok' : m.critico ? 'critico' : 'falta'}">
         <div><a class="celda-principal" href="#/admin/reservas/${esc(m.reserva.id)}">${esc(m.pasajero?.nombre)} ${esc(m.pasajero?.apellido)}</a>
@@ -140,9 +145,15 @@ export async function render(ctx) {
   $('[data-panel="docs"]', el).appendChild(tDocs.elemento);
   tDocs.establecer(docsViaje);
 
+  // salidas para menores: requisitos, inscripciones y habilitación (se recarga en la misma pestaña)
+  const recargarMenores = () => ctx.navegar(`/admin/viajes/${v.id}?pestana=menores`, { reemplazar: true });
+  if (salidaMenores) $('[data-panel="menores"]', el).appendChild(await panelSalidaMenores(v, ctx, recargarMenores));
+  const elegirPestana = (nombre) => { const tab = $(`[data-pestana="${nombre}"]`, el); if (!tab) return; $$('[data-pestana]', el).forEach((b) => b.setAttribute('aria-selected', String(b === tab))); $$('[data-panel]', el).forEach((p) => (p.hidden = p.dataset.panel !== nombre)); };
+  if (ctx.query?.get('pestana')) elegirPestana(ctx.query.get('pestana'));
+
   el.addEventListener('click', async (e) => {
     const tab = e.target.closest('[data-pestana]');
-    if (tab) { $$('[data-pestana]', el).forEach((b) => b.setAttribute('aria-selected', String(b === tab))); $$('[data-panel]', el).forEach((p) => (p.hidden = p.dataset.panel !== tab.dataset.pestana)); return; }
+    if (tab) { elegirPestana(tab.dataset.pestana); return; }
     const be = e.target.closest('[data-estado]');
     if (be) {
       const nuevo = be.dataset.estado;

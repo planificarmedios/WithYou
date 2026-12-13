@@ -8,7 +8,22 @@ import { contenidoService } from '../services/contenido.js';
 import { tarjetaViaje, chipDisponibilidad, barraOcupacion } from '../components/tarjetaViaje.js';
 import { abrirVisor, avisar } from '../components/ui.js';
 import { abrirConsultaViaje } from '../components/formConsulta.js';
-import { dinero, fechaLarga, fechaMedia, duracionViaje, fechasViaje, esEvento, horaSalida, diasHasta } from '../components/format.js';
+import { dinero, fechaLarga, fechaMedia, duracionViaje, fechasViaje, esTraslado, esMenores, horaSalida, diasHasta } from '../components/format.js';
+import { configMenores, textoEdades, ACOMPANAMIENTO, PIDE_A } from '../services/inscripciones.js';
+
+// Inscripción de una salida para menores: edades, cómo viajan y los requisitos que pide la agencia (sin datos de nadie)
+function seccionInscripcion(cfg) {
+  const reqs = cfg.requisitos;
+  return `<section id="inscripcion" class="viaje-bloque">
+          <h2>Inscripción y requisitos</h2>
+          <p>La reserva asegura el lugar; para viajar, cada chico o chica necesita la inscripción completa y la habilitación de la agencia.${cfg.fechaLimite ? ` La inscripción se completa hasta el <strong>${esc(fechaLarga(cfg.fechaLimite))}</strong>.` : ''}</p>
+          <ol class="pasos-menores"><li><strong>Reserva</strong><span>Se toma el lugar con la seña.</span></li><li><strong>Inscripción</strong><span>Datos del menor, contacto de emergencia, personas autorizadas a retirarlo y documentación.</span></li><li><strong>Habilitación</strong><span>La agencia revisa todo y confirma que puede viajar.</span></li></ol>
+          ${cfg.coordinacion ? `<p class="viaje-observaciones">${ico('users')}${esc(cfg.coordinacion)}</p>` : ''}
+          ${reqs.length ? `<h3 class="viaje-subtitulo">${ico('list-checks')}Lo que se pide para esta salida</h3>
+          <ul class="requisitos-publicos">${reqs.map((r) => `<li>${ico(r.obligatorio ? 'circle-check' : 'circle')}<span><strong>${esc(r.nombre)}</strong><small>${r.obligatorio ? 'Obligatorio' : 'Opcional'} · ${esc(PIDE_A[r.pideA] || '')}</small></span></li>`).join('')}</ul>` : ''}
+          <p class="texto-chico">${ico('info')}Los requisitos los define la agencia para esta salida. No son una validación jurídica: ante dudas sobre exigencias legales, consultá con quien corresponda.</p>
+        </section>`;
+}
 
 export async function render({ params }) {
   const v = await viajesService.porSlug(params.slug);
@@ -30,14 +45,16 @@ export async function render({ params }) {
     : agotado ? { clase: 'btn-borde', icono: 'clock', texto: 'Anotarme en lista de espera', corto: 'Lista de espera' }
     : { clase: 'btn-acento', icono: 'ticket', texto: 'Quiero reservar mi lugar', corto: 'Reservar' };
   const fotos = v.galeria.map((g, i) => ({ src: imagen(g), titulo: `${v.nombre} · foto ${i + 1}` }));
-  const evento = esEvento(v);
+  const evento = esTraslado(v);
+  const menores = esMenores(v);
+  const cfg = menores ? configMenores(v) : null;
   const regresoTexto = `${fechaLarga(v.fechaRegreso)}${v.regreso?.llegada ? `, llegada estimada ${v.regreso.llegada} h` : ''}`;
   // Datos de la portada, la sección central y la caja de reserva según la modalidad
   const datosPortada = evento
     ? `<li>${ico('calendar')}<span><small>Fecha</small>${esc(fechaLarga(v.fechaSalida))}</span></li>
           <li>${ico('clock')}<span><small>Salida</small>${esc(horaSalida(v))} h desde Mar del Plata</span></li>
           <li>${ico('rotate-ccw')}<span><small>Regreso</small>${v.regreso?.llegada ? `${esc(v.regreso.llegada)} h aprox.` : esc(duracionViaje(v))}</span></li>
-          <li>${ico('ticket')}<span><small>Entrada</small>${esc(v.entrada === 'incluida' ? 'Incluida' : v.entrada === 'opcional' ? 'Opcional' : 'No incluida')}</span></li>`
+          ${menores ? `<li>${ico('baby')}<span><small>Para</small>${esc(textoEdades(cfg))}</span></li>` : `<li>${ico('ticket')}<span><small>Entrada</small>${esc(v.entrada === 'incluida' ? 'Incluida' : v.entrada === 'opcional' ? 'Opcional' : 'No incluida')}</span></li>`}`
     : `<li>${ico('calendar')}<span><small>Salida</small>${esc(fechasViaje(v))}</span></li>
           <li>${ico('clock')}<span><small>Duración</small>${esc(duracionViaje(v))}</span></li>
           <li>${ico('plane')}<span><small>Transporte</small>${esc((v.transporte || '').split('+')[0].trim())}</span></li>
@@ -48,9 +65,9 @@ export async function render({ params }) {
           <h3 class="viaje-subtitulo">${ico('map-pin')}Puntos de encuentro · ${esc(fechaLarga(v.fechaSalida))}</h3>
           <ol class="puntos-encuentro">${(v.puntosEncuentro || []).map((p) => `<li><span class="pe-hora">${esc(p.hora)}</span><span>${esc(p.lugar)}</span></li>`).join('')}</ol>
           <h3 class="viaje-subtitulo">${ico('rotate-ccw')}Regreso</h3>
-          <p>${v.regreso?.salida ? `Salimos del evento a las ${esc(v.regreso.salida)} h. ` : ''}${v.regreso?.llegada ? `Llegada estimada a Mar del Plata: ${esc(fechaLarga(v.fechaRegreso))}, ${esc(v.regreso.llegada)} h` : `Regreso el ${esc(fechaLarga(v.fechaRegreso))}`}${v.regreso?.lugar ? `, a ${esc(v.regreso.lugar)}` : ''}.</p>
+          <p>${v.regreso?.salida ? `Salimos ${menores ? 'de la actividad' : 'del evento'} a las ${esc(v.regreso.salida)} h. ` : ''}${v.regreso?.llegada ? `Llegada estimada a Mar del Plata: ${esc(fechaLarga(v.fechaRegreso))}, ${esc(v.regreso.llegada)} h` : `Regreso el ${esc(fechaLarga(v.fechaRegreso))}`}${v.regreso?.lugar ? `, a ${esc(v.regreso.lugar)}` : ''}.</p>
           ${v.cronograma?.length ? `<h3 class="viaje-subtitulo">${ico('clock')}Cronograma</h3><ol class="itinerario">${v.cronograma.map((c) => `<li><span class="itinerario-dia">${esc(c.hora)}</span><div><h3>${esc(c.titulo)}</h3>${c.descripcion ? `<p>${esc(c.descripcion)}</p>` : ''}</div></li>`).join('')}</ol>` : ''}
-        </section>`
+        </section>${menores ? seccionInscripcion(cfg) : ''}`
     : `<section id="itinerario" class="viaje-bloque">
           <h2>Itinerario día por día</h2>
           <ol class="itinerario">
@@ -65,7 +82,7 @@ export async function render({ params }) {
         <nav class="migas" aria-label="Ruta de navegación"><a href="#/sitio">Inicio</a>${ico('chevron-right')}<a href="#/sitio/viajes">Viajes</a>${ico('chevron-right')}<span aria-current="page">${esc(v.nombre)}</span></nav>
         <div class="viaje-chips">${cats.map((c) => `<span class="chip chip-oscuro">${ico(c.icono)}${esc(c.nombre)}</span>`).join('')}${chipDisponibilidad(v.disponibilidad)}</div>
         <h1>${esc(v.nombre)}</h1>
-        <p class="viaje-lugar">${evento ? `${ico('ticket')}${esc(v.evento?.nombre || '')} · ${esc(v.evento?.lugar || '')}, ${esc(v.destino)}${v.evento?.hora ? ` · ${esc(v.evento.hora)} h` : ''}` : `${ico('map-pin')}${esc(v.destino)}${v.provincia ? `, ${esc(v.provincia)}` : ''} · ${esc(v.pais)}`}</p>
+        <p class="viaje-lugar">${evento ? `${ico(menores ? 'baby' : 'ticket')}${esc(v.evento?.nombre || '')} · ${esc(v.evento?.lugar || '')}, ${esc(v.destino)}${v.evento?.hora ? ` · ${esc(v.evento.hora)} h` : ''}` : `${ico('map-pin')}${esc(v.destino)}${v.provincia ? `, ${esc(v.provincia)}` : ''} · ${esc(v.pais)}`}</p>
         <ul class="viaje-datos">
           ${datosPortada}
         </ul>
@@ -75,13 +92,15 @@ export async function render({ params }) {
     <div class="contenedor viaje-cuerpo">
       <div class="viaje-principal">
         <nav class="viaje-indice" aria-label="Secciones del viaje">
-          <a href="#sobre">${evento ? 'Sobre el traslado' : 'Sobre el viaje'}</a><a href="#itinerario">${evento ? 'Horarios' : 'Itinerario'}</a><a href="#servicios">Servicios</a><a href="#galeria">Galería</a><a href="#condiciones">Condiciones</a>
+          <a href="#sobre">${evento ? 'Sobre el traslado' : 'Sobre el viaje'}</a><a href="#itinerario">${evento ? 'Horarios' : 'Itinerario'}</a>${menores ? '<a href="#inscripcion">Inscripción</a>' : ''}<a href="#servicios">Servicios</a><a href="#galeria">Galería</a><a href="#condiciones">Condiciones</a>
         </nav>
         <section id="sobre" class="viaje-bloque">
           <h2>${evento ? 'Sobre este traslado' : 'Sobre este viaje'}</h2>
           <p class="viaje-resumen">${esc(v.descripcion || v.resumen)}</p>
           <div class="viaje-destacados">
-            ${evento
+            ${menores
+              ? `<div>${ico('baby')}<span><strong>Para quién</strong>Chicos y chicas · ${esc(textoEdades(cfg).toLowerCase())}</span></div><div>${ico('users')}<span><strong>Cómo viajan</strong>${esc(ACOMPANAMIENTO[cfg.acompanamiento].texto)}</span></div>`
+              : evento
               ? `<div>${ico('ticket')}<span><strong>Entrada</strong>${esc(ENTRADA[v.entrada] || '—')}</span></div>`
               : `<div>${ico('bed-double')}<span><strong>Alojamiento</strong>${esc(v.alojamiento)}</span></div>`}
             <div>${ico(evento ? 'bus' : 'route')}<span><strong>${evento ? 'Transporte' : 'Traslados'}</strong>${esc(v.transporte)}</span></div>
@@ -109,7 +128,7 @@ export async function render({ params }) {
       <aside class="viaje-lateral">
         <div class="caja-reserva tarjeta">
           ${promo ? `<p class="cr-promo">${ico('badge-percent')}<span><strong>${esc(promo.titulo)}</strong>${promo.descuento} % de descuento hasta el ${esc(fechaMedia(promo.fin))}</span></p>` : ''}
-          <p class="cr-desde">${evento ? 'Precio por pasajero, ida y vuelta' : 'Precio por persona'}${v.moneda === 'USD' ? ' (en dólares)' : ''}</p>
+          <p class="cr-desde">${menores ? 'Precio por chico o chica, ida y vuelta' : evento ? 'Precio por pasajero, ida y vuelta' : 'Precio por persona'}${v.moneda === 'USD' ? ' (en dólares)' : ''}</p>
           ${promo ? `<p class="cr-antes"><s>${esc(dinero(v.precio, v.moneda))}</s></p>` : ''}
           <p class="cr-precio">${esc(dinero(precioFinal, v.moneda))}</p>
           ${cerrado

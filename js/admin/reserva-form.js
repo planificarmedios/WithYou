@@ -21,7 +21,7 @@ export async function abrirNuevaReserva({ pasajeroId = '', viajeId = '' } = {}) 
       aceptar: 'Crear reserva',
       cuerpo: `
         ${campo('pasajeroId', 'Pasajero', seleccion('pasajeroId', opciones(pasajeros.map((p) => [p.id, `${p.apellido}, ${p.nombre}${p.dni ? ' · DNI ' + p.dni : ''}`]), pasajeroId, 'Elegí el pasajero…')), { ancho: true, ayuda: '¿No está en la lista? Cargalo primero en Pasajeros.' })}
-        ${campo('viajeId', 'Viaje o traslado', seleccion('viajeId', opciones(viajes.map((v) => [v.id, `${v.modalidad === 'evento' ? 'Evento · ' : ''}${v.nombre} · ${fechaNumerica(v.fechaSalida)} · ${v.disponibilidad.libres} libres${v.inscripcionesAbiertas === false || v.estado === 'suspendido' ? ' · cerrado' : ''}`]), viajeId, 'Elegí el viaje…')), { ancho: true })}
+        ${campo('viajeId', 'Viaje o traslado', seleccion('viajeId', opciones(viajes.map((v) => [v.id, `${v.modalidad === 'evento' ? 'Evento · ' : v.modalidad === 'menores' ? 'Menores · ' : ''}${v.nombre} · ${fechaNumerica(v.fechaSalida)} · ${v.disponibilidad.libres} libres${v.inscripcionesAbiertas === false || v.estado === 'suspendido' ? ' · cerrado' : ''}`]), viajeId, 'Elegí el viaje…')), { ancho: true })}
         <div class="aviso-form" data-info-viaje hidden></div>
         <div class="campo-grupo" data-punto hidden>${campo('puntoEncuentro', 'Punto de subida', seleccion('puntoEncuentro', ''), { ancho: true, ayuda: 'Dónde sube el pasajero en Mar del Plata (se usa en el control de embarque).' })}</div>
         <div class="aviso-form menor" data-menor hidden></div>
@@ -44,7 +44,7 @@ export async function abrirNuevaReserva({ pasajeroId = '', viajeId = '' } = {}) 
           const v = viajes.find((x) => x.id === form.elements.viajeId.value);
           const p = pasajeros.find((x) => x.id === form.elements.pasajeroId.value);
           // punto de subida: solo en los traslados a eventos
-          const puntos = v?.modalidad === 'evento' ? v.puntosEncuentro || [] : [];
+          const puntos = ['evento', 'menores'].includes(v?.modalidad) ? v.puntosEncuentro || [] : [];
           cajaPunto.hidden = !puntos.length;
           if (puntos.length && selPunto.dataset.viaje !== v.id) { selPunto.innerHTML = opciones(puntos.map((x) => [x.lugar, `${x.hora} h · ${x.lugar}`]), puntos[0].lugar); selPunto.dataset.viaje = v.id; selPunto._dsp?.refrescar(); }
           if (!puntos.length) { selPunto.innerHTML = ''; selPunto.dataset.viaje = ''; }

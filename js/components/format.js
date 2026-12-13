@@ -47,16 +47,19 @@ export const duracion = (noches) => `${noches + 1} días · ${noches} noches`;
 
 // Traslados a eventos: ida y vuelta, con horarios (no tienen «días y noches» de viaje)
 export const esEvento = (v) => v?.modalidad === 'evento';
+// Salidas para menores: también son traslados con puntos de encuentro y regreso
+export const esMenores = (v) => v?.modalidad === 'menores';
+export const esTraslado = (v) => esEvento(v) || esMenores(v);
 export const horaSalida = (v) => v?.puntosEncuentro?.[0]?.hora || '';
 // Duración legible de cualquier salida: «4 días · 3 noches» o «Ida y vuelta en el día» / «Regreso el 14 dic, 06:30 h»
 export function duracionViaje(v) {
-  if (!esEvento(v)) return duracion(v.noches);
+  if (!esTraslado(v)) return duracion(v.noches);
   const llegada = v.regreso?.llegada ? `, ${v.regreso.llegada} h` : '';
   return v.fechaRegreso === v.fechaSalida ? `Ida y vuelta en el día${llegada ? ' · regreso' + llegada.slice(1) : ''}` : `Ida y vuelta · regreso el ${fechaCorta(v.fechaRegreso)}${llegada}`;
 }
 // Fechas de una salida: rango para viajes; día (y regreso si cambia de día) para eventos
 export function fechasViaje(v) {
-  if (!esEvento(v)) return rangoFechas(v.fechaSalida, v.fechaRegreso);
+  if (!esTraslado(v)) return rangoFechas(v.fechaSalida, v.fechaRegreso);
   // en los eventos la fecha es la de salida; el regreso lo informa duracionViaje (así no se repite)
   return fechaMedia(v.fechaSalida);
 }

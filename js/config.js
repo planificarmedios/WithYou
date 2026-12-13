@@ -3,11 +3,11 @@
 
 export const CONFIG = {
   nombre: 'WithYou',
-  version: '0.4.1',
+  version: '0.5.0',
   // Datos iniciales de demostración (se cargan solo la primera vez o al restaurar)
   datosIniciales: 'data/initial-data.json',
   // Versión de esos datos: si una instalación tiene una anterior, se le suman las novedades (eventos, categorías…)
-  versionDatos: 10,
+  versionDatos: 11,
   // Clave del almacenamiento local (LocalStorage)
   claveDatos: 'withyou:datos:v2',
   claveSesion: 'withyou:sesion:v1',

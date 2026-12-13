@@ -63,7 +63,7 @@ export const BLOQUES = {
           </div>
           <div class="buscador-campo" data-dsp-caja>
             ${ico('compass')}<div><label for="bCategoria">Tipo de salida</label>
-            <select id="bCategoria" name="categoria"><option value="">Todos</option>${[['evento', 'Traslados a eventos'], ['turismo', 'Viajes turísticos']].map(([m, titulo]) => { const lista = categorias.filter((c) => (c.modalidad || 'turismo') === m); return lista.length ? `<optgroup label="${titulo}">${lista.map((c) => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></div>
+            <select id="bCategoria" name="categoria"><option value="">Todos</option>${[['evento', 'Traslados a eventos'], ['turismo', 'Viajes turísticos'], ['menores', 'Salidas para chicos']].map(([m, titulo]) => { const lista = categorias.filter((c) => (c.modalidad || 'turismo') === m); return lista.length ? `<optgroup label="${titulo}">${lista.map((c) => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('')}</optgroup>` : ''; }).join('')}</select></div>
           </div>
           <button type="submit" class="btn btn-acento buscador-boton">${ico('search')}<span>Buscar viajes</span></button>
         </form>` : ''}
@@ -120,7 +120,7 @@ export const BLOQUES = {
     },
     html(p, { lista, categorias }) {
       if (!lista.length) return '';
-      const todos = p.modalidad === 'evento' ? ['#/sitio/eventos', 'Ver todos los eventos'] : p.modalidad === 'turismo' ? ['#/sitio/viajes?modalidad=turismo', 'Ver todos los viajes turísticos'] : ['#/sitio/viajes', 'Ver todos los viajes'];
+      const todos = p.modalidad === 'evento' ? ['#/sitio/eventos', 'Ver todos los eventos'] : p.modalidad === 'menores' ? ['#/sitio/viajes?modalidad=menores', 'Ver todas las salidas para chicos'] : p.modalidad === 'turismo' ? ['#/sitio/viajes?modalidad=turismo', 'Ver todos los viajes turísticos'] : ['#/sitio/viajes', 'Ver todos los viajes'];
       return seccion(p, cabecera(p, p.botonTodos ? `<a class="btn btn-borde" href="${todos[0]}">${todos[1]}${ico('arrow-right')}</a>` : '') +
         `<div class="grilla-viajes">${lista.map((v) => tarjetaViaje(v, categorias)).join('')}</div>`);
     }
@@ -175,7 +175,7 @@ export const BLOQUES = {
     },
     html(p, { categorias, cuenta }) {
       return seccion(p, cabecera(p) + `<div class="grilla-categorias ${categorias.length <= 5 ? 'grilla-categorias-5' : ''}">
-        ${categorias.map((c) => `<a class="categoria revelar" href="${(c.modalidad || 'turismo') === 'evento' ? '#/sitio/eventos' : '#/sitio/viajes'}?categoria=${esc(c.id)}">
+        ${categorias.map((c) => `<a class="categoria revelar" href="${(c.modalidad || 'turismo') === 'evento' ? '#/sitio/eventos?' : c.modalidad === 'menores' ? '#/sitio/viajes?modalidad=menores&amp;' : '#/sitio/viajes?'}categoria=${esc(c.id)}">
           <span class="categoria-icono">${ico(c.icono)}</span><strong>${esc(c.nombre)}</strong>
           <small>${cuenta[c.id] ? `${cuenta[c.id]} ${cuenta[c.id] === 1 ? 'salida' : 'salidas'}` : 'Próximamente'}</small></a>`).join('')}
       </div>`);

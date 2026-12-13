@@ -58,7 +58,10 @@ const categorias = [
   { id: 'festivales', nombre: 'Festivales', icono: 'sparkles', modalidad: 'evento' },
   { id: 'fiestas', nombre: 'Fiestas', icono: 'smile', modalidad: 'evento' },
   { id: 'deportes', nombre: 'Deportes', icono: 'award', modalidad: 'evento' },
-  { id: 'especiales', nombre: 'Eventos especiales', icono: 'heart', modalidad: 'evento' }
+  { id: 'especiales', nombre: 'Eventos especiales', icono: 'heart', modalidad: 'evento' },
+  // categorías de las salidas para menores (versión 11)
+  { id: 'parques', nombre: 'Parques y diversión', icono: 'smile', modalidad: 'menores' },
+  { id: 'educativas', nombre: 'Salidas educativas', icono: 'landmark', modalidad: 'menores' }
 ];
 
 const beneficios = [
@@ -421,7 +424,8 @@ function crearReserva(pasajero, viaje, opciones = {}) {
         pagos.push({ id: 'PG-' + pad(++nPg, 4), reservaId: r.id, cuotaId: q.id, fecha: f < fechaRes ? fechaRes : f, importe: q.importe, medio: elegir(medios), comprobante: 'CMP-' + entre(100000, 999999), observaciones: q.numero === 0 ? 'Seña' : q.concepto });
       }
     }
-    // documentación
+    // documentación (las salidas para menores tienen sus propios requisitos: se cargan aparte)
+    if (opciones.docs !== false) {
     const internacional = viaje.region === 'internacional';
     const tipoId = internacional ? 'Pasaporte' : 'DNI';
     const estadosDoc = finalizado ? ['verificada'] : ['pendiente', 'solicitada', 'recibida', 'observada', 'verificada', 'verificada'];
@@ -430,6 +434,7 @@ function crearReserva(pasajero, viaje, opciones = {}) {
     documentos.push({ id: 'D-' + pad(++nD, 4), pasajeroId: pasajero.id, reservaId: r.id, tipo: tipoId, estado: estadoId, fechaLimite: limite, vencimiento: internacional ? sumarMeses(viaje.fechaRegreso, entre(-4, 60)) : null, actualizado: hastaHoy(sumarDias(fechaRes, entre(1, 20))), observaciones: estadoId === 'observada' ? 'La imagen enviada es ilegible: hay que volver a enviarla.' : '' });
     documentos.push({ id: 'D-' + pad(++nD, 4), pasajeroId: pasajero.id, reservaId: r.id, tipo: 'Comprobante de seña', estado: 'verificada', fechaLimite: null, vencimiento: null, actualizado: fechaRes, observaciones: '' });
     if (internacional && azar() < 0.3) documentos.push({ id: 'D-' + pad(++nD, 4), pasajeroId: pasajero.id, reservaId: r.id, tipo: 'Documentación adicional', estado: elegir(['pendiente', 'solicitada', 'recibida']), fechaLimite: limite, vencimiento: null, actualizado: hastaHoy(sumarDias(fechaRes, 3)), observaciones: 'Certificado de vacunación (si corresponde)' });
+    }
   }
   pasajero.estado = ['confirmado', 'pre_reservado'].includes(estado) ? 'confirmado' : (pasajero.estado === 'confirmado' ? 'confirmado' : 'interesado');
   return r;
@@ -823,9 +828,188 @@ reservas.filter((r) => r.responsableId).forEach((r) => { const a = reservas.find
 const COLS_V10 = { viajes, pasajeros, reservas, cuotas, pagos, documentos };
 const agregadosV10 = Object.fromEntries(Object.entries(COLS_V10).map(([k, lista]) => [k, lista.slice(largosV9[k]).map((r) => r.id)]));
 
+// ---------- salidas para menores (versión 11) ----------
+// Dos salidas de demostración con chicos y responsables ficticios en todas las situaciones: habilitado, pendiente de
+// revisión (recibido sin revisar o todo aprobado sin habilitar), falta la autorización, DNI pendiente, rechazado, vencido,
+// sin contacto de emergencia, recién inscripto (nada pedido todavía), fuera de la edad y con un familiar en la salida.
+// Los hijos de María (cuenta de demostración) muestran el acceso del responsable en el portal.
+const largosV10 = { viajes: viajes.length, pasajeros: pasajeros.length, reservas: reservas.length, cuotas: cuotas.length, pagos: pagos.length, documentos: documentos.length };
+semilla = 20261214;
+const REQUISITOS_BASE = [
+  { id: 'rq-dni', nombre: 'DNI del menor (frente y dorso)', obligatorio: true, pideA: 'responsable', fuente: 'Identificación del pasajero para el seguro y el control de embarque (política de la agencia).', fechaLimite: '' },
+  { id: 'rq-autorizacion', nombre: 'Autorización firmada por madre, padre o tutor', obligatorio: true, pideA: 'responsable', fuente: 'Política de la agencia para salidas sin la familia. Modelo de WithYou; si hace falta certificar la firma, lo confirma la asesoría legal.', fechaLimite: '' },
+  { id: 'rq-apto', nombre: 'Ficha médica firmada', obligatorio: true, pideA: 'responsable', fuente: 'Política de la agencia: la coordinación necesita saber cómo actuar ante una emergencia.', fechaLimite: '' },
+  { id: 'rq-obra-social', nombre: 'Credencial de obra social o prepaga (copia)', obligatorio: false, pideA: 'responsable', fuente: 'Recomendado por la agencia para agilizar una atención médica.', fechaLimite: '' },
+  { id: 'rq-seguro', nombre: 'Alta en el seguro de pasajeros', obligatorio: true, pideA: 'agencia', fuente: 'Póliza de la agencia: la gestiona WithYou con los datos de la inscripción.', fechaLimite: '' }
+];
+const salidasMenores = [
+  {
+    id: 'V-125', nombre: 'República de los Niños: día de juegos', destino: 'La Plata', categorias: ['parques', 'educativas'],
+    salida: '2027-02-27', regreso: '2027-02-27', precio: 48000, cupos: 40, imagen: 'hero-ruta-van', galeria: ['hero-ruta-van', 'planificacion'], destacado: true,
+    evento: { nombre: 'Jornada en la República de los Niños', lugar: 'República de los Niños (Manuel B. Gonnet)', hora: '11:00' }, inicio: '06:30',
+    regreso2: { salida: '17:00', llegada: '21:30', lugar: 'Plaza Mitre y Terminal de Ómnibus' },
+    resumen: 'Un día de juegos y recorrido por la ciudad de los chicos, con coordinadores de WithYou y regreso a la noche.',
+    cronograma: [['06:30', 'Salida desde Mar del Plata', 'Tres puntos de encuentro: Faro, Plaza Mitre y Terminal.'], ['09:00', 'Desayuno en ruta', 'Parada en un parador de la Ruta 2.'], ['11:00', 'Llegada al parque', 'Recorrido guiado por grupos.'], ['13:00', 'Almuerzo', 'Vianda incluida.'], ['17:00', 'Regreso', ''], ['21:30', 'Llegada a Mar del Plata', 'Los chicos se entregan solo a las personas autorizadas.']],
+    menores: { edadMin: 6, edadMax: 13, fechaLimite: '2027-02-12', acompanamiento: 'mixto', coordinacion: 'Un coordinador cada 8 chicos y una persona con formación en primeros auxilios.', requisitos: REQUISITOS_BASE }
+  },
+  {
+    id: 'V-126', nombre: 'Aquasol: día de parque acuático', destino: 'Mar del Plata', categorias: ['parques'],
+    salida: '2027-01-23', regreso: '2027-01-23', precio: 32000, cupos: 30, imagen: 'resort-piscina', galeria: ['resort-piscina', 'mar-del-plata'], destacado: true,
+    evento: { nombre: 'Día de parque acuático', lugar: 'Parque acuático Aquasol', hora: '10:15' }, inicio: '09:30',
+    regreso2: { salida: '18:00', llegada: '18:45', lugar: 'Plaza Mitre y Terminal de Ómnibus' },
+    resumen: 'Un día de piletas, toboganes y juegos de agua para chicos y chicas de 8 a 15 años, con traslado y coordinación.',
+    cronograma: [['09:30', 'Salida desde Mar del Plata', ''], ['10:15', 'Llegada al parque', 'Explicación de las reglas de las piletas.'], ['13:00', 'Almuerzo', 'Vianda incluida.'], ['18:00', 'Regreso', ''], ['18:45', 'Llegada', 'Los chicos se entregan solo a las personas autorizadas.']],
+    menores: { edadMin: 8, edadMax: 15, fechaLimite: '2027-01-15', acompanamiento: 'coordinacion', coordinacion: 'Un coordinador cada 6 chicos, además de los guardavidas del parque.', requisitos: [
+      ...REQUISITOS_BASE,
+      { id: 'rq-6', nombre: 'Apto físico para actividades acuáticas', obligatorio: true, pideA: 'responsable', fuente: 'Pedido del parque acuático para usar las piletas (a confirmar con el parque).', fechaLimite: '' },
+      { id: 'rq-7', nombre: 'Autorización de uso de imagen', obligatorio: false, pideA: 'responsable', fuente: 'Política de la agencia para las fotos de la salida.', fechaLimite: '' }
+    ] }
+  }
+];
+for (const e of salidasMenores) {
+  const v = {
+    id: e.id, slug: sinAcentos(e.nombre).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') + '-' + e.salida.slice(0, 7),
+    nombre: e.nombre, destino: e.destino, pais: 'Argentina', provincia: 'Buenos Aires', region: 'nacional',
+    categorias: e.categorias, fechaSalida: e.salida, fechaRegreso: e.regreso, noches: 0,
+    precio: e.precio, moneda: 'ARS', cupos: e.cupos, inscripcionesAbiertas: true,
+    transporte: 'Micro de turismo ida y vuelta desde Mar del Plata', alojamiento: '',
+    incluye: ['Traslado ida y vuelta desde Mar del Plata', 'Entrada al parque', 'Coordinadores de WithYou durante toda la salida', 'Vianda de almuerzo y merienda', 'Seguro de pasajeros'],
+    noIncluye: ['Gastos personales', 'Compras en el parque'], itinerario: [],
+    resumen: e.resumen, descripcion: e.resumen + ' Las inscripciones se completan con los datos y la documentación que pide la salida.',
+    imagen: e.imagen, galeria: e.galeria, estado: 'publicado', destacado: e.destacado, observaciones: '',
+    modalidad: 'menores', evento: e.evento, puntosEncuentro: PUNTOS_MDP(e.inicio), regreso: e.regreso2, entrada: 'incluida', diasLimitePago: 7,
+    cronograma: e.cronograma.map(([hora, titulo, descripcion]) => ({ hora, titulo, descripcion })),
+    menores: e.menores,
+    condiciones: 'Precio por chico o chica, ida y vuelta desde Mar del Plata, en pesos argentinos. Se reserva con una seña del 30 % y el saldo se abona hasta 7 días antes de la salida. La inscripción queda habilitada cuando la agencia revisa los datos y la documentación pedidos. Los requisitos los define la agencia según la actividad y el lugar.'
+  };
+  viajes.push(v); V[v.id] = v;
+}
+const salud = (extra = {}) => ({ declarada: true, fecha: sumarDias(HOY, -entre(2, 20)), alergias: '', medicacion: '', cuidados: '', cobertura: 'Obra social provincial (dato ficticio)', ...extra });
+const retiroDe = (r, otro = null) => [{ nombre: r.nombre, vinculo: r.vinculo, telefono: r.telefono }, ...(otro ? [otro] : [])];
+// Un chico con sus datos de inscripción; opciones: emergencia false, retiro false, salud false
+function chico(nombre, apellido, nacimiento, rep, op = {}) {
+  const extra = { email: '', telefono: '', representantes: [rep] };
+  extra.contactoEmergencia = op.emergencia === false ? { nombre: '', telefono: '', vinculo: '' } : emergenciaDe(rep);
+  if (op.retiro !== false) extra.autorizadosRetiro = retiroDe(rep, op.otroRetiro || null);
+  if (op.salud !== false) extra.salud = salud(op.saludExtra || {});
+  if (op.domicilio) Object.assign(extra, op.domicilio);
+  return personaMdp(nombre, apellido, nacimiento, extra);
+}
+// Documentos de los requisitos de una inscripción: estados por requisito (los que no se indican, con el estado base)
+function requisitosDe(menor, reserva, viaje, base, estados = {}) {
+  for (const req of viaje.menores.requisitos) {
+    const [estado, obs = ''] = [].concat(estados[req.id] ?? (req.pideA === 'agencia' ? (base === 'no_solicitada' ? 'pendiente' : base) : base));
+    documentos.push({ id: 'D-' + pad(++nD, 4), pasajeroId: menor.id, reservaId: reserva.id, tipo: req.nombre, requisitoId: req.id, estado, fechaLimite: req.fechaLimite || viaje.menores.fechaLimite, vencimiento: null, actualizado: hastaHoy(sumarDias(reserva.fecha, entre(1, 6))), observaciones: obs });
+  }
+}
+const inscribir = (menor, viaje, op = {}) => {
+  const r = crearReserva(menor, viaje, { fecha: op.fecha || sumarDias(HOY, -entre(4, 30)), perfil: op.perfil || 'al_dia', estado: op.estado || 'confirmado', docs: false });
+  r.acompanamiento = op.acompanamiento || 'coordinacion';
+  if (op.responsableId) r.responsableId = op.responsableId;
+  if (op.habilitada) r.habilitacion = { estado: 'habilitada', fecha: op.habilitada, por: 'Administración' };
+  r.puntoEncuentro = viaje.puntosEncuentro[op.punto ?? (parseInt(r.id.slice(2), 10) % viaje.puntosEncuentro.length)].lugar;
+  requisitosDe(menor, r, viaje, op.base || 'verificada', op.docs || {});
+  return r;
+};
+const comunicaciones = [];
+let nM = 0;
+const mensaje = (r, menor, rep, plantilla, texto, estado, dias) => {
+  const f = sumarDias(HOY, -dias) + 'T1' + (dias % 9) + ':' + pad((dias * 7) % 60, 2) + ':00.000Z';
+  comunicaciones.push({ id: 'M-' + pad(++nM, 4), fecha: f, canal: 'whatsapp', tipo: 'menores', plantilla, reservaId: r.id, viajeId: r.viajeId, pasajeroId: menor.id, destinatario: { nombre: rep.nombre, vinculo: rep.vinculo, telefono: rep.telefono }, texto, estado, confirmado: estado === 'enviado' ? f : null, requisitos: [] });
+};
+const fechaAr = (iso) => iso.split('-').reverse().join('/');
+const V125 = V['V-125'], V126 = V['V-126'];
+
+// --- República de los Niños (de 6 a 13 años; con la coordinación o con un familiar) ---
+// 1) Emma (7): todo aprobado y habilitada
+const repEmma = repExterno('Carolina Fernández', 'Madre');
+const emma = chico('Emma', 'Fernández', '2019-05-14', repEmma, { otroRetiro: { nombre: 'Jorge Fernández', vinculo: 'Abuelo', telefono: telMdp() } });
+const rEmma = inscribir(emma, V125, { perfil: 'completo', habilitada: '2026-12-10', docs: { 'rq-obra-social': 'no_corresponde' } });
+mensaje(rEmma, emma, repEmma, 'habilitado', `Hola Carolina, ¡la inscripción de Emma a «${V125.nombre}» del ${fechaAr(V125.fechaSalida)} está completa y habilitada! Unos días antes te enviamos el punto de encuentro y los horarios.`, 'enviado', 2);
+// 2) Thiago (10): falta la autorización (se pidió y todavía no llegó)
+const repThiago = repExterno('Sergio Romero', 'Padre');
+const thiago = chico('Thiago', 'Romero', '2016-08-03', repThiago);
+const rThiago = inscribir(thiago, V125, { docs: { 'rq-autorizacion': 'solicitada', 'rq-obra-social': 'solicitada' } });
+mensaje(rThiago, thiago, repThiago, 'pedido', `Hola Sergio, te escribimos de WithYou por la inscripción de Thiago a «${V125.nombre}» del ${fechaAr(V125.fechaSalida)}. Para completarla nos falta: Autorización firmada por madre, padre o tutor. La fecha límite es el ${fechaAr(V125.menores.fechaLimite)}. Podés enviarla respondiendo este mensaje. ¡Gracias!`, 'enviado', 6);
+// 3) Mía (8): el DNI está pendiente
+const repMia = repExterno('Andrea Castro', 'Madre');
+const mia = chico('Mía', 'Castro', '2018-11-21', repMia);
+const rMia = inscribir(mia, V125, { docs: { 'rq-dni': 'pendiente' } });
+mensaje(rMia, mia, repMia, 'pedido', `Hola Andrea, te escribimos de WithYou por la inscripción de Mía a «${V125.nombre}» del ${fechaAr(V125.fechaSalida)}. Para completarla nos falta: DNI del menor (frente y dorso). La fecha límite es el ${fechaAr(V125.menores.fechaLimite)}. Podés enviarla respondiendo este mensaje. ¡Gracias!`, 'enviado', 9);
+// 4) Lautaro (12): la ficha médica fue rechazada (no habilitado)
+const repLautaro = repExterno('Verónica Gómez', 'Madre');
+const lautaro = chico('Lautaro', 'Gómez', '2014-04-09', repLautaro);
+const rLautaro = inscribir(lautaro, V125, { docs: { 'rq-apto': ['rechazada', 'La ficha médica está sin firmar del profesional: hay que enviar una nueva.'] } });
+mensaje(rLautaro, lautaro, repLautaro, 'correccion', `Hola Verónica, revisamos lo que nos enviaste para la inscripción de Lautaro a «${V125.nombre}» y hay algo para corregir: Ficha médica firmada (para corregir). Cuando lo tengas, respondé este mensaje. ¡Gracias!`, 'enviado', 3);
+// 5) Olivia (6): recién inscripta, sin contacto de emergencia ni autorizados, y todavía no se le pidió nada
+const repOlivia = repExterno('Natalia Pereyra', 'Madre');
+const olivia = chico('Olivia', 'Pereyra', '2020-09-30', repOlivia, { emergencia: false, retiro: false, salud: false });
+inscribir(olivia, V125, { estado: 'pre_reservado', perfil: 'solo_senia', fecha: sumarDias(HOY, -1), base: 'no_solicitada' });
+// 6) Benjamín (9), hijo de María: el DNI está aprobado y la autorización llegó, falta revisarla
+const benjamin = chico('Benjamín', 'González', '2017-06-18', repDe(maria, 'Madre'), { domicilio: { domicilio: maria.domicilio, localidad: maria.localidad } });
+inscribir(benjamin, V125, { docs: { 'rq-autorizacion': 'recibida', 'rq-apto': 'recibida', 'rq-obra-social': 'recibida' } });
+// 7) Felipe (11) viaja con su padre Martín, inscripto en la salida: todo aprobado, falta que Administración lo habilite
+const martin = personaMdp('Martín', 'Díaz', '1981-02-11');
+const felipe = chico('Felipe', 'Díaz', '2015-10-02', repDe(martin, 'Padre'));
+crearReserva(martin, V125, { fecha: sumarDias(HOY, -12), perfil: 'al_dia', docEstado: 'verificada', observaciones: 'Acompaña a su hijo Felipe (reserva aparte).' }).puntoEncuentro = V125.puntosEncuentro[1].lugar;
+inscribir(felipe, V125, { acompanamiento: 'familiar', responsableId: martin.id, punto: 1, docs: { 'rq-obra-social': 'no_corresponde' } });
+// 8) Valentín (14): tiene más edad que la que admite la salida (no habilitado)
+const repValentin = repExterno('Gustavo Sosa', 'Padre');
+const valentin = chico('Valentín', 'Sosa', '2012-07-25', repValentin);
+inscribir(valentin, V125, { docs: { 'rq-apto': 'en_revision' } });
+// más chicos inscriptos, con situaciones habituales
+const nombresChicos = [['Lola', 'F'], ['Bruno', 'M'], ['Catalina', 'F'], ['Simón', 'M'], ['Renata', 'F'], ['Ignacio', 'M'], ['Martina', 'F'], ['Tobías', 'M'], ['Alma', 'F'], ['Santino', 'M'], ['Delfina', 'F'], ['Lucas', 'M']];
+const escenariosRelleno = [
+  { habilitada: '2026-12-08' }, { docs: { 'rq-autorizacion': 'solicitada' } }, { docs: { 'rq-dni': 'recibida' } }, { habilitada: '2026-12-11', docs: { 'rq-obra-social': 'no_corresponde' } },
+  { docs: { 'rq-apto': 'observada' } }, {}, { docs: { 'rq-seguro': 'pendiente' } }
+];
+const relleno = (viaje, cantidad, edades, inicio) => {
+  for (let i = 0; i < cantidad; i++) {
+    const [n, sexo] = nombresChicos[(inicio + i) % nombresChicos.length];
+    const apellido = elegir(apellidos);
+    const rep = repExterno(`${elegir(sexo === 'F' ? nombresF : nombresF)} ${apellido}`, 'Madre');
+    const anio = Number(viaje.fechaSalida.slice(0, 4)) - entre(edades[0] + 1, edades[1]);
+    const c = chico(n, apellido, `${anio}-${pad(entre(1, 12), 2)}-${pad(entre(1, 28), 2)}`, rep);
+    const esc = escenariosRelleno[(inicio + i) % escenariosRelleno.length];
+    const ok = !esc.docs && !esc.habilitada;
+    inscribir(c, viaje, { ...esc, docs: { ...(esc.docs || {}), ...(ok ? { 'rq-dni': 'verificada' } : {}) } });
+  }
+};
+relleno(V125, 8, [6, 13], 0);
+
+// --- Aquasol (de 8 a 15 años; a cargo de la coordinación) ---
+// 9) Camila (12): habilitada
+const repCamila = repExterno('Paula Ruiz', 'Madre');
+const camila = chico('Camila', 'Ruiz', '2014-03-19', repCamila);
+const rCamila = inscribir(camila, V126, { perfil: 'completo', habilitada: '2026-12-09', docs: { 'rq-7': 'verificada' } });
+mensaje(rCamila, camila, repCamila, 'habilitado', `Hola Paula, ¡la inscripción de Camila a «${V126.nombre}» del ${fechaAr(V126.fechaSalida)} está completa y habilitada! Unos días antes te enviamos el punto de encuentro y los horarios.`, 'enviado', 3);
+// 10) Sofía (15), hija de María: la autorización quedó observada y falta el apto físico
+const sofiaYa = pasajeros.find((p) => p.nombre === 'Sofía' && p.apellido === 'González');
+if (!sofiaYa.autorizadosRetiro) { sofiaYa.autorizadosRetiro = retiroDe({ nombre: 'María González', vinculo: 'Madre', telefono: maria.telefono }); }
+const rSofia = inscribir(sofiaYa, V126, { docs: { 'rq-autorizacion': ['observada', 'Falta la aclaración de la firma y el número de documento de quien firma.'], 'rq-6': 'no_solicitada', 'rq-7': 'no_solicitada' } });
+mensaje(rSofia, sofiaYa, { nombre: 'María González', vinculo: 'Madre', telefono: maria.telefono }, 'recordatorio', `Hola María, te recordamos que el ${fechaAr(V126.menores.fechaLimite)} vence el plazo para completar la inscripción de Sofía a «${V126.nombre}» (${fechaAr(V126.fechaSalida)}). Todavía falta: Autorización firmada por madre, padre o tutor (para corregir), Apto físico para actividades acuáticas, ficha de salud declarada.`, 'preparado', 0);
+// 11) Bautista (9): el apto físico está vencido (no habilitado)
+const repBautista = repExterno('Ramiro Medina', 'Padre');
+const bautista = chico('Bautista', 'Medina', '2017-12-05', repBautista);
+inscribir(bautista, V126, { docs: { 'rq-6': ['vencida', 'El apto físico tiene más de un año: hay que renovarlo.'], 'rq-7': 'verificada' } });
+// 12) Julieta (13): mandó todo y falta revisarlo
+const repJulieta = repExterno('Silvana Torres', 'Madre');
+const julieta = chico('Julieta', 'Torres', '2013-08-28', repJulieta);
+inscribir(julieta, V126, { base: 'recibida', docs: { 'rq-seguro': 'verificada', 'rq-dni': 'en_revision' } });
+// 13) Joaquina (10): documentación aprobada, pero falta el contacto de emergencia
+const repJoaquina = repExterno('Federico Vega', 'Padre');
+const joaquina = chico('Joaquina', 'Vega', '2016-02-14', repJoaquina, { emergencia: false });
+inscribir(joaquina, V126, { docs: { 'rq-7': 'no_corresponde' } });
+relleno(V126, 6, [8, 15], 5);
+semilla = semillaTurismo;
+const COLS_V11 = { viajes, pasajeros, reservas, cuotas, pagos, documentos };
+const agregadosV11 = Object.fromEntries(Object.entries(COLS_V11).map(([k, lista]) => [k, lista.slice(largosV10[k]).map((r) => r.id)]));
+agregadosV11.comunicaciones = comunicaciones.map((c) => c.id);
+agregadosV11.categorias = ['parques', 'educativas'];
+
 const datos = {
   meta: {
-    version: 10, generado: HOY, descripcion: 'Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.', agregados: { 3: agregadosV3, 10: agregadosV10 },
+    version: 11, generado: HOY, descripcion: 'Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.', agregados: { 3: agregadosV3, 10: agregadosV10, 11: agregadosV11 },
     // Cambios sobre registros ya existentes: se aplican a instalaciones anteriores solo si el registro sigue como estaba
     cambios: {
       4: [
@@ -868,13 +1052,17 @@ const datos = {
       10: [
         { contenido: 'agencia', faltan: ['reglasMenores'], poner: { reglasMenores: agencia.reglasMenores } },
         ...cambiosPuntos
+      ],
+      // salidas para menores: los datos de inscripción de Sofía (hija de María), si su ficha todavía no los tiene
+      11: [
+        { coleccion: 'pasajeros', id: sofiaYa.id, si: { nombre: 'Sofía', apellido: 'González' }, faltan: ['autorizadosRetiro'], poner: { autorizadosRetiro: sofiaYa.autorizadosRetiro } }
       ]
     }
   },
   agencia, categorias, beneficios, testimonios, galeria, creditosImagenes,
-  viajes, pasajeros, consultas, reservas, cuotas, pagos, documentos, notificaciones, eventos, usuarios, promociones, paginas
+  viajes, pasajeros, consultas, reservas, cuotas, pagos, documentos, notificaciones, eventos, usuarios, promociones, paginas, comunicaciones
 };
 
 mkdirSync(dirname(SALIDA), { recursive: true });
 writeFileSync(SALIDA, JSON.stringify(datos, null, 2) + '\n', 'utf8');
-console.log(`viajes ${viajes.length} · pasajeros ${pasajeros.length} · reservas ${reservas.length} · cuotas ${cuotas.length} · pagos ${pagos.length} · documentos ${documentos.length} · vencidas ${vencidas.length}`);
+console.log(`viajes ${viajes.length} · pasajeros ${pasajeros.length} · reservas ${reservas.length} · cuotas ${cuotas.length} · pagos ${pagos.length} · documentos ${documentos.length} · comunicaciones ${comunicaciones.length} · vencidas ${vencidas.length}`);

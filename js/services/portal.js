@@ -9,6 +9,7 @@ import { hoyISO, diasHasta } from '../components/format.js';
 import { estadoCuota, resumenCuotas, porMoneda, RESERVA_ACTIVA } from './cuentas.js';
 import { alertaDocumento } from './documentos.js';
 import { validarPasajero, soloDigitos } from './pasajeros.js';
+import { evaluarInscripcion, inscripcionesService, textoEdades, ACOMPANAMIENTO, ESTADOS_HABILITACION, PIDE_A } from './inscripciones.js';
 
 // Explicación de cada estado de la reserva, con las palabras del pasajero
 export const ESTADOS_PORTAL = {
@@ -68,6 +69,40 @@ function documentosPropios() {
 // «De «Italia clásica»» o «De «Italia clásica» y «Río»»: de qué viajes son las cuotas
 const deViajes = (lista) => { const v = [...new Set(lista.map((c) => `«${c.viaje}»`))]; return 'De ' + (v.length > 1 ? v.slice(0, -1).join(', ') + ' y ' + v.at(-1) : v[0]) + '.'; };
 
+// Menores que representa el pasajero de la sesión (figura en sus representantes) y sus salidas para menores vigentes.
+// Solo estado, requisitos y datos de inscripción: nunca la ficha de salud, el DNI ni datos de otros chicos.
+function menoresPropios() {
+  const id = pasajeroId();
+  const hoy = hoyISO();
+  const hijos = db.filtrar('pasajeros', (p) => (p.representantes || []).some((r) => r.pasajeroId === id));
+  const lista = [];
+  for (const h of hijos) {
+    for (const r of db.filtrar('reservas', (x) => x.pasajeroId === h.id && x.estado !== 'cancelado')) {
+      const v = db.buscar('viajes', r.viajeId);
+      if (!v || v.modalidad !== 'menores' || v.fechaRegreso < hoy) continue;
+      const e = evaluarInscripcion(r);
+      if (!e.aplica) continue;
+      const hab = ESTADOS_HABILITACION[e.habilitacion.estado];
+      lista.push({
+        reservaId: r.id, estadoReserva: r.estado, menor: { id: h.id, nombre: h.nombre, apellido: h.apellido }, edad: e.edad,
+        viaje: { ...viajePublico(v), edades: textoEdades(e.config), acompanamiento: ACOMPANAMIENTO[e.acompanamiento].texto, coordinacion: e.config.coordinacion },
+        habilitacion: { estado: e.habilitacion.estado, texto: hab.texto, clase: hab.clase, icono: hab.icono, motivo: e.habilitacion.motivo, revocada: e.habilitacion.revocada },
+        requisitos: e.requisitos.map((x) => ({ id: x.id, nombre: x.nombre, obligatorio: x.obligatorio, pideA: x.pideA, quien: PIDE_A[x.pideA] || '', estado: x.estado, fechaLimite: x.fechaLimite, observaciones: ['observada', 'rechazada', 'vencida'].includes(x.estado) ? x.observaciones : '' })),
+        datos: e.datos.map((x) => ({ id: x.id, texto: x.texto, ok: x.ok })),
+        pendientes: e.pendientesResponsable, fechaLimite: e.fechaLimite, dias: e.fechaLimite ? diasHasta(e.fechaLimite) : null
+      });
+    }
+  }
+  return lista.sort((a, b) => (a.viaje.fechaSalida || '').localeCompare(b.viaje.fechaSalida || ''));
+}
+// El menor tiene que ser representado por el pasajero de la sesión (si no, «no encontrado»)
+function menorPropio(menorId) {
+  const id = pasajeroId();
+  const p = db.buscar('pasajeros', menorId);
+  if (!p || !(p.representantes || []).some((r) => r.pasajeroId === id)) { const e = new Error('No encontramos a ese menor.'); e.noEncontrado = true; throw e; }
+  return p;
+}
+
 const avisosPropios = () => { const id = pasajeroId(); return db.filtrar('notificaciones', (n) => n.para === id).sort((a, b) => b.fecha.localeCompare(a.fecha)); };
 
 export const portalService = {
@@ -97,13 +132,15 @@ export const portalService = {
     if (observadas.length) atencion.push({ nivel: 'alta', icono: 'file-text', titulo: observadas.length === 1 ? `Hay que corregir tu ${observadas[0].tipo.toLowerCase()}` : `${observadas.length} documentos para corregir`, texto: observadas.map((d) => d.observaciones || d.tipo).join(' · '), enlace: '#/portal/documentacion' });
     const faltan = docs.filter((d) => d.estado !== 'observada' && d.estado !== 'recibida' && d.alerta);
     if (faltan.length) atencion.push({ nivel: faltan.some((d) => d.alerta === 'vencida') ? 'alta' : 'media', icono: 'file-text', titulo: faltan.length === 1 ? `Falta tu ${faltan[0].tipo.toLowerCase()} para «${faltan[0].viaje?.nombre}»` : `Faltan ${faltan.length} documentos`, texto: faltan.map((d) => `${d.tipo}: ${d.alerta === 'vencida' ? 'pasó la fecha límite' : `hasta el ${d.fechaLimite.split('-').reverse().join('/')}`}`).join(' · '), enlace: '#/portal/documentacion' });
+    const chicos = menoresPropios().filter((m) => m.pendientes.length && m.estadoReserva !== 'consulta');
+    if (chicos.length) atencion.push({ nivel: chicos.some((m) => m.dias !== null && m.dias < 0) ? 'alta' : 'media', icono: 'baby', titulo: chicos.length === 1 ? `Falta completar la inscripción de ${chicos[0].menor.nombre}` : `Faltan completar ${chicos.length} inscripciones`, texto: chicos.map((m) => `${m.menor.nombre}: ${m.viaje.nombre}`).join(' · '), enlace: '#/portal/menores' });
     const noLeidas = avisos.filter((n) => !n.leida);
     if (noLeidas.length) atencion.push({ nivel: 'baja', icono: 'bell', titulo: noLeidas.length === 1 ? 'Tenés una novedad sin leer' : `Tenés ${noLeidas.length} novedades sin leer`, texto: noLeidas[0].titulo, enlace: '#/portal/novedades' });
     return {
       yo: await this.yo(), proximo, atencion,
       viajes: vigentes.length, saldo: porMoneda(activas.map((r) => r.cuenta), 'saldo'), vencido: porMoneda(activas.map((r) => r.cuenta), 'vencido'),
       proximaCuota: cuotas.sort((a, b) => a.vencimiento.localeCompare(b.vencimiento))[0] || null,
-      docsPendientes: docs.length, novedades: avisos.slice(0, 3), noLeidas: noLeidas.length
+      docsPendientes: docs.length, novedades: avisos.slice(0, 3), noLeidas: noLeidas.length, menores: menoresPropios().length
     };
   },
 
@@ -139,6 +176,18 @@ export const portalService = {
   async documentacion() {
     const docs = documentosPropios();
     return { vigentes: docs.filter((d) => d.vigente), anteriores: docs.filter((d) => !d.vigente) };
+  },
+
+  // Salidas para menores de los chicos que representa (portal del responsable)
+  async menores() { return menoresPropios(); },
+  // Datos de la ficha del menor que el responsable puede ver y completar: contacto de emergencia y quiénes lo retiran
+  async datosMenor(menorId) {
+    const p = menorPropio(menorId);
+    return { id: p.id, nombre: p.nombre, apellido: p.apellido, contactoEmergencia: p.contactoEmergencia || {}, autorizadosRetiro: p.autorizadosRetiro || [] };
+  },
+  async guardarDatosMenor(menorId, datos) {
+    const p = menorPropio(menorId);
+    await inscripcionesService.guardarDatos(p.id, datos);
   },
 
   async novedades() { return avisosPropios(); },

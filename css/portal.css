@@ -295,3 +295,38 @@ a.pt-tarjeta:hover { border-color: var(--wy-lavanda-300); box-shadow: var(--wy-s
   .pt-sugeridos img { width: 56px; }
   .pt-sugerido-precio { grid-column: 2; align-items: flex-start; text-align: left; flex-direction: row; gap: .35rem; align-items: baseline; }
 }
+
+/* ===== Salidas de tus chicos (portal del responsable) ===== */
+.pt-menores-acceso { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .8rem; align-items: center; }
+.pt-menores-acceso:hover { border-color: var(--wy-violeta); }
+.pt-menores-acceso strong { display: block; font-size: .98rem; }
+.pt-menores-acceso div > span { display: block; font-size: .84rem; color: var(--wy-texto-suave); margin-top: .1rem; }
+.pm-tarjeta { border-left: 4px solid var(--wy-sol); }
+.pm-tarjeta.hab-completa { border-left-color: var(--wy-mar); }
+.pm-tarjeta.hab-pendiente_revision { border-left-color: #d79a1c; }
+.pm-tarjeta.hab-no_habilitado { border-left-color: var(--wy-coral); }
+.pm-cabecera { display: flex; justify-content: space-between; align-items: flex-start; gap: .8rem; margin-bottom: .8rem; }
+.pm-cabecera h2 { margin: 0; font-size: 1.1rem; }
+.pm-cabecera p { display: flex; gap: .35rem; align-items: flex-start; margin: .2rem 0 0; font-size: .85rem; color: var(--wy-texto-suave); }
+.pm-cabecera .chip { flex: none; }
+.pm-cabecera p .ico { flex: none; margin-top: .15rem; }
+.pm-pasos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.pm-pasos li { display: flex; gap: .35rem; align-items: center; justify-content: center; padding: .45rem .5rem; border-radius: 10px; background: var(--wy-sol-100); font-size: .82rem; font-weight: 700; color: #8a4a0c; }
+.pm-pasos li.ok { background: var(--wy-mar-100); color: #0e7a6f; }
+.pm-motivo { margin: .7rem 0 0; font-size: .88rem; }
+.pm-falta { display: flex; gap: .45rem; align-items: flex-start; margin: .6rem 0 0; padding: .6rem .75rem; border-radius: 12px; background: var(--wy-sol-100); font-size: .86rem; }
+.pm-falta .ico { flex: none; margin-top: .15rem; color: #b4530f; }
+.pm-subtitulo { font-size: .9rem; margin: 1.05rem 0 .3rem; color: var(--wy-noche); }
+.pm-datos-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.pm-datos-lista li { display: flex; gap: .45rem; align-items: center; flex-wrap: wrap; font-size: .88rem; }
+.pm-datos-lista li.ok .ico { color: #0e7a6f; }
+.pm-datos-lista li.falta .ico { color: #b4530f; }
+.pm-datos-lista small { flex-basis: 100%; margin-left: 1.6rem; font-size: .78rem; color: var(--wy-texto-suave); }
+.pm-datos .pt-form { margin-top: .4rem; }
+.pm-datos .pt-form .btn { margin-top: .6rem; }
+.pm-pie { display: flex; gap: .35rem; align-items: flex-start; flex-wrap: wrap; margin: .9rem 0 0; }
+.pm-pie a { font-weight: 700; }
+@media (max-width: 480px) {
+  .pm-cabecera { flex-direction: column; }
+  .pm-pasos li { flex-direction: column; gap: .15rem; font-size: .76rem; }
+}

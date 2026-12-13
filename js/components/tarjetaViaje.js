@@ -2,7 +2,8 @@
 
 import { esc, ico } from './dom.js';
 import { imagen } from '../config.js';
-import { dinero, fechasViaje, duracionViaje, esEvento, horaSalida } from './format.js';
+import { dinero, fechasViaje, duracionViaje, esEvento, esMenores, esTraslado, horaSalida } from './format.js';
+import { configMenores, textoEdades, ACOMPANAMIENTO } from '../services/inscripciones.js';
 
 export function chipDisponibilidad(d) {
   const clase = d.nivel === 'cerrado' ? 'chip-gris' : d.nivel === 'agotado' ? 'chip-coral' : d.nivel === 'ultimos' ? 'chip-sol' : 'chip-mar';
@@ -19,8 +20,8 @@ export function barraOcupacion(d, cupos) {
 
 // Precio de la tarjeta: con promoción vigente muestra el anterior tachado y el final
 export function precioViaje(v) {
-  const quien = esEvento(v) ? 'por pasajero' : 'por persona';
-  if (!v.promocion) return `<small>${esEvento(v) ? 'Ida y vuelta' : 'Desde'}</small><strong>${esc(dinero(v.precio, v.moneda))}</strong><small>${quien}</small>`;
+  const quien = esEvento(v) ? 'por pasajero' : esMenores(v) ? 'por chico o chica' : 'por persona';
+  if (!v.promocion) return `<small>${esTraslado(v) ? 'Ida y vuelta' : 'Desde'}</small><strong>${esc(dinero(v.precio, v.moneda))}</strong><small>${quien}</small>`;
   return `<small><s>${esc(dinero(v.precio, v.moneda))}</s></small><strong>${esc(dinero(v.promocion.precioFinal, v.moneda))}</strong><small>${quien} · ${v.promocion.descuento} % off</small>`;
 }
 
@@ -30,7 +31,14 @@ export function destacadosViaje(v) {
   const inc = (v.incluye || []).map((x) => String(x));
   const tiene = (re) => inc.find((x) => re.test(x));
   const d = [];
-  if (esEvento(v)) {
+  if (esMenores(v)) {
+    const cfg = configMenores(v);
+    d.push({ i: 'baby', t: `Para chicos y chicas · <b>${esc(textoEdades(cfg).toLowerCase())}</b>` });
+    d.push({ i: 'bus', t: 'Traslado <b>ida y vuelta</b> desde Mar del Plata' });
+    d.push({ i: 'users', t: `<b>${esc(ACOMPANAMIENTO[cfg.acompanamiento].corto)}</b> durante toda la salida` });
+    if (tiene(/seguro/i)) d.push({ i: 'shield-check', t: '<b>Seguro</b> de pasajeros' });
+    d.push({ i: 'list-checks', t: '<b>Inscripción</b> con datos y documentación de cada menor' });
+  } else if (esEvento(v)) {
     d.push({ i: 'bus', t: /ida y vuelta/i.test(v.transporte || '') || tiene(/ida y vuelta/i) ? 'Traslado <b>ida y vuelta</b>' : 'Traslado <b>desde Mar del Plata</b>' });
     if (tiene(/coordinador/i)) d.push({ i: 'users', t: '<b>Coordinador</b> permanente' });
     if (v.entrada === 'incluida') d.push({ i: 'ticket', t: '<b>Entrada</b> incluida' });
@@ -57,7 +65,8 @@ export function destacadosViaje(v) {
 export function tarjetaViaje(v, categorias = [], opciones = {}) {
   const cat = categorias.find((c) => c.id === v.categorias[0]);
   const enlace = `#/sitio/viajes/${encodeURIComponent(v.slug)}`;
-  const evento = esEvento(v);
+  const evento = esTraslado(v);
+  const menores = esMenores(v);
   const aereo = (v.transporte || '').toLowerCase().includes('aéreo');
   const destacados = destacadosViaje(v);
   return `
@@ -66,9 +75,9 @@ export function tarjetaViaje(v, categorias = [], opciones = {}) {
       <img src="${imagen(v.imagen, true)}" alt="${esc(v.nombre)} — ${esc(v.destino)}" loading="lazy" width="720" height="480">
       <div class="tv-etiquetas">
         ${cat ? `<span class="chip chip-oscuro">${ico(cat.icono)}${esc(cat.nombre)}</span>` : ''}
-        ${evento ? '<span class="chip chip-oscuro">Desde Mar del Plata</span>' : v.region === 'nacional' ? '<span class="chip chip-oscuro">Argentina</span>' : ''}
+        ${menores ? `<span class="chip chip-oscuro">${ico('baby')}${esc(textoEdades(configMenores(v)))}</span>` : evento ? '<span class="chip chip-oscuro">Desde Mar del Plata</span>' : v.region === 'nacional' ? '<span class="chip chip-oscuro">Argentina</span>' : ''}
       </div>
-      ${evento && v.entrada === 'incluida' ? `<span class="tv-entrada">${ico('ticket')}Con entrada</span>` : ''}
+      ${esEvento(v) && v.entrada === 'incluida' ? `<span class="tv-entrada">${ico('ticket')}Con entrada</span>` : ''}
       ${v.promocion ? `<span class="tv-promo">${ico('badge-percent')}${v.promocion.descuento} % off</span>` : ''}
       <div class="tv-fecha"><strong>${esc(fechasViaje(v))}</strong></div>
     </a>

@@ -29,7 +29,7 @@ export async function render({ query, modalidadFija = '' }) {
   const topes = { ARS: topeDe(todos, 'ARS'), USD: topeDe(todos, 'USD') };
   const monedaInicial = ['ARS', 'USD'].includes(query.get('moneda')) ? query.get('moneda') : '';
   const filtros = {
-    modalidad: modalidadFija || (['evento', 'turismo'].includes(query.get('modalidad')) ? query.get('modalidad') : ''),
+    modalidad: modalidadFija || (['evento', 'menores', 'turismo'].includes(query.get('modalidad')) ? query.get('modalidad') : ''),
     texto: query.get('texto') || '', region: query.get('region') || '', mes: query.get('mes') || '',
     categoria: query.get('categoria') || '', moneda: monedaInicial,
     precioMax: monedaInicial ? Number(query.get('precioMax')) || topes[monedaInicial] : 0,
@@ -47,8 +47,8 @@ export async function render({ query, modalidadFija = '' }) {
       <button type="button" class="btn btn-borde btn-filtros" aria-expanded="false" aria-controls="panelFiltros">${ico('sliders-horizontal')}Filtros <span class="contador-filtros" hidden></span></button>
       <aside class="filtros tarjeta" id="panelFiltros" aria-label="Filtros">
         <form class="filtros-form">
-          ${modalidadFija ? `<input type="hidden" name="modalidad" value="${esc(modalidadFija)}">` : `<fieldset class="campo"><legend class="etiqueta">Qué buscás</legend><div class="segmentado">
-            ${[['', 'Todo'], ['evento', 'Eventos'], ['turismo', 'Turismo']].map(([v, t]) => `<label><input type="radio" name="modalidad" value="${v}" ${filtros.modalidad === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}
+          ${modalidadFija ? `<input type="hidden" name="modalidad" value="${esc(modalidadFija)}">` : `<fieldset class="campo"><legend class="etiqueta">Qué buscás</legend><div class="segmentado dos-filas">
+            ${[['', 'Todo'], ['evento', 'Eventos'], ['menores', 'Para chicos'], ['turismo', 'Turismo']].map(([v, t]) => `<label><input type="radio" name="modalidad" value="${v}" ${filtros.modalidad === v ? 'checked' : ''}><span>${t}</span></label>`).join('')}
           </div></fieldset>`}
           <div class="campo"><label for="fTexto">Buscar</label><div class="control-icono">${ico('search')}<input class="control" id="fTexto" name="texto" placeholder="${modalidadFija === 'evento' ? 'Evento, lugar o ciudad' : 'Evento, destino o país'}" value="${esc(filtros.texto)}"></div></div>
           <fieldset class="campo" data-solo-turismo><legend class="etiqueta">Región</legend><div class="segmentado">
@@ -116,7 +116,7 @@ export async function render({ query, modalidadFija = '' }) {
 
   const etiquetasActivas = (f) => {
     const lista = [];
-    if (f.modalidad && !modalidadFija) lista.push(['modalidad', f.modalidad === 'evento' ? 'Eventos' : 'Turismo']);
+    if (f.modalidad && !modalidadFija) lista.push(['modalidad', f.modalidad === 'evento' ? 'Eventos' : f.modalidad === 'menores' ? 'Para chicos' : 'Turismo']);
     if (f.texto) lista.push(['texto', `“${f.texto}”`]);
     if (f.region) lista.push(['region', f.region === 'nacional' ? 'Argentina' : 'Exterior']);
     if (f.mes) lista.push(['mes', nombreMes(f.mes)]);
@@ -132,7 +132,7 @@ export async function render({ query, modalidadFija = '' }) {
   const ajustarModalidad = () => {
     const m = leer().modalidad;
     $$('[data-modalidad]', form).forEach((l) => { l.hidden = Boolean(m) && l.dataset.modalidad !== m; if (l.hidden && l.querySelector('input').checked) $$('input[name="categoria"]', form).forEach((r) => (r.checked = r.value === '')); });
-    $$('[data-solo-turismo]', form).forEach((f) => { f.hidden = m === 'evento'; if (f.hidden) $$('input[type="radio"]', f).forEach((r) => (r.checked = r.value === '')); });
+    $$('[data-solo-turismo]', form).forEach((f) => { f.hidden = m === 'evento' || m === 'menores'; if (f.hidden) $$('input[type="radio"]', f).forEach((r) => (r.checked = r.value === '')); });
   };
 
   async function aplicar() {
@@ -142,7 +142,7 @@ export async function render({ query, modalidadFija = '' }) {
     const conTope = Boolean(f.moneda) && f.precioMax < topes[f.moneda];
     if (f.moneda) $('.valor-precio', el).textContent = dinero(f.precioMax, f.moneda);
     const lista = await viajesService.listar({ ...f, precioMax: conTope ? f.precioMax : '' });
-    const palabra = f.modalidad === 'evento' ? ['evento encontrado', 'eventos encontrados'] : ['viaje encontrado', 'viajes encontrados'];
+    const palabra = f.modalidad === 'evento' ? ['evento encontrado', 'eventos encontrados'] : f.modalidad === 'menores' ? ['salida encontrada', 'salidas encontradas'] : ['viaje encontrado', 'viajes encontrados'];
     $('.resultados-total', el).innerHTML = `<strong>${lista.length}</strong> ${lista.length === 1 ? palabra[0] : palabra[1]}`;
     const activos = etiquetasActivas(f);
     $('.filtros-activos', el).innerHTML = activos.map(([k, t]) => `<button type="button" class="chip chip-filtro" data-quitar="${k}">${esc(t)}${ico('x')}</button>`).join('');

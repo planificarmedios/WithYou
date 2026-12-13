@@ -55,7 +55,7 @@ function validarResponsable(pasajero, viaje, responsableId) {
   return null;
 }
 // Punto de subida (solo traslados a eventos): uno de los puntos de encuentro de la salida
-const puntoValido = (viaje, punto) => (viaje.modalidad === 'evento' && (viaje.puntosEncuentro || []).some((x) => x.lugar === punto) ? punto : null);
+const puntoValido = (viaje, punto) => (['evento', 'menores'].includes(viaje.modalidad) && (viaje.puntosEncuentro || []).some((x) => x.lugar === punto) ? punto : null);
 
 function controlarCupo(viaje, excluirReservaId) {
   const reservas = db.todos('reservas').filter((r) => r.id !== excluirReservaId);
@@ -124,6 +124,8 @@ export const reservasService = {
       plan: { senia: plan.senia, cuotas: 0 }, promocionId: precio.promocion && importe === precio.importe ? precio.promocion.id : null,
       observaciones: (datos.observaciones || '').trim(),
       ...(datos.responsableId ? { responsableId: datos.responsableId } : {}),
+      // salidas para menores: cómo viaja (si la salida admite las dos formas, con un familiar cuando hay un adulto indicado)
+      ...(viaje.modalidad === 'menores' ? { acompanamiento: viaje.menores?.acompanamiento === 'familiar' || (viaje.menores?.acompanamiento === 'mixto' && datos.responsableId) ? 'familiar' : 'coordinacion' } : {}),
       ...(puntoValido(viaje, datos.puntoEncuentro) ? { puntoEncuentro: datos.puntoEncuentro } : {})
     });
     if (ocupa) {

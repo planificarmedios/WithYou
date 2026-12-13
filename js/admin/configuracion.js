@@ -6,16 +6,18 @@ import { avisar, confirmar } from '../components/ui.js';
 import { contenidoService } from '../services/contenido.js';
 import { respaldoService } from '../services/respaldo.js';
 import { menoresService } from '../services/menores.js';
+import { inscripcionesService, PLANTILLAS_DEFECTO, VARIABLES_MENSAJE } from '../services/inscripciones.js';
 import { cabecera, campo, entrada, area, nombreArchivo } from './comun.js';
 
 const casilla = (nombre, texto, valor, ayuda = '') => `<label class="casilla-regla"><input type="checkbox" name="${nombre}" ${valor ? 'checked' : ''}><span><strong>${esc(texto)}</strong>${ayuda ? `<small>${esc(ayuda)}</small>` : ''}</span></label>`;
 
-const NOMBRES = { viajes: 'viajes', pasajeros: 'pasajeros', reservas: 'reservas', cuotas: 'cuotas', pagos: 'pagos', documentos: 'documentos', promociones: 'promociones', consultas: 'consultas', paginas: 'páginas' };
+const NOMBRES = { viajes: 'viajes', pasajeros: 'pasajeros', reservas: 'reservas', cuotas: 'cuotas', pagos: 'pagos', documentos: 'documentos', promociones: 'promociones', consultas: 'consultas', paginas: 'páginas', comunicaciones: 'mensajes' };
 
 export async function render(ctx) {
   const a = await contenidoService.agencia();
   const r = respaldoService.resumen();
   const rm = menoresService.reglas();
+  const plantillas = inscripcionesService.plantillas();
   const el = crear(`<div>
     ${cabecera({ titulo: 'Configuración', subtitulo: 'Datos de la agencia que se muestran en el sitio público y manejo de los datos de la demostración.' })}
     <div class="config-grilla">
@@ -69,7 +71,31 @@ export async function render(ctx) {
         </section>
       </div>
     </div>
+    <form class="panel adm-form plantillas-menores" data-plantillas novalidate>
+      <div class="panel-cabecera"><h2>${ico('message-circle')}Mensajes al responsable (salidas para menores)</h2></div>
+      <div class="panel-cuerpo">
+        <p class="texto-chico texto-suave" style="margin-top:0">Se usan desde la ficha de la salida y de cada reserva: se revisan y se pueden editar antes de abrir WhatsApp. Variables: ${VARIABLES_MENSAJE.map((v) => `<code>{${v}}</code>`).join(' ')}.</p>
+        <p class="aviso-form">${ico('shield-check')}<span>Nunca escribas DNI, datos médicos ni otros datos sensibles en un mensaje: el texto viaja en el enlace de WhatsApp.</span></p>
+        <div class="grilla-form">
+          ${Object.entries(plantillas).map(([k, p]) => campo(k, p.titulo, area(k, p.texto, 'rows="5"'), { ancho: true, ayuda: p.texto === PLANTILLAS_DEFECTO[k].texto ? 'Texto original.' : 'Texto modificado por la agencia.' })).join('')}
+        </div>
+        <div class="adm-form-error" role="alert" hidden></div>
+      </div>
+      <div class="modal-pie" style="padding-top:0"><button type="button" class="btn btn-borde" data-plantillas-original>${ico('rotate-ccw')}Volver a los textos originales</button><button type="submit" class="btn btn-marca">${ico('check')}Guardar mensajes</button></div>
+    </form>
   </div>`);
+
+  const formPlantillas = $('[data-plantillas]', el);
+  formPlantillas.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const error = $('.adm-form-error', formPlantillas); error.hidden = true; mostrarErrores(formPlantillas, {});
+    try { await inscripcionesService.guardarPlantillas(leerFormulario(formPlantillas)); avisar('Mensajes guardados', 'Se usan en los próximos mensajes al responsable.'); }
+    catch (err) { if (err.errores) mostrarErrores(formPlantillas, err.errores); error.innerHTML = `${ico('triangle-alert')}<span>${esc(err.message)}</span>`; error.hidden = false; }
+  });
+  $('[data-plantillas-original]', el).addEventListener('click', () => {
+    Object.entries(PLANTILLAS_DEFECTO).forEach(([k, p]) => { formPlantillas.elements[k].value = p.texto; });
+    avisar('Textos originales cargados', 'Tocá «Guardar mensajes» para aplicarlos.', 'info');
+  });
 
   const form = $('[data-agencia]', el);
   form.addEventListener('submit', async (e) => {

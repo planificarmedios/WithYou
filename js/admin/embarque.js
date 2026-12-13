@@ -2,7 +2,7 @@
 // menores destacados con su acompañante y sus requisitos. Se puede imprimir como planilla.
 
 import { crear, esc, ico, $, $$ } from '../components/dom.js';
-import { dinero, fechaLarga, fechaNumerica, esEvento, hoyISO } from '../components/format.js';
+import { dinero, fechaLarga, fechaNumerica, esTraslado, hoyISO } from '../components/format.js';
 import { avisar } from '../components/ui.js';
 import { actualizarQuery } from '../router.js';
 import { viajesService } from '../services/viajes.js';
@@ -18,7 +18,7 @@ const hora = (iso) => (iso ? new Date(iso).toLocaleTimeString('es-AR', { hour: '
 export async function render(ctx) {
   const v = await viajesService.porId(ctx.params.id);
   if (!v) return crear(`<div class="vacio"><div class="vacio-ico">${ico('bus')}</div><h3>No encontramos esa salida</h3><a class="btn btn-marca" href="#/admin/viajes">Volver a Viajes</a></div>`);
-  const evento = esEvento(v);
+  const evento = esTraslado(v);
   let tramo = ctx.query.get('tramo') === 'vuelta' ? 'vuelta' : 'ida';
   let texto = '';
   let soloFaltan = false;

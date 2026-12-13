@@ -2,7 +2,7 @@
 // No maneja notificaciones Push (decisión del proyecto): no hay eventos «push» ni «notificationclick».
 // Los datos del pasajero viven en el navegador (LocalStorage), así que sin conexión se ve lo último guardado.
 
-const VERSION = 'withyou-0.4.1';
+const VERSION = 'withyou-0.5.0';
 const ARCHIVOS = 'withyou-archivos-' + VERSION;
 const IMAGENES = 'withyou-imagenes-' + VERSION;
 
@@ -12,11 +12,11 @@ const BASE = [
   './css/variables.css', './css/styles.css', './css/public.css', './css/selector.css', './css/admin.css', './css/portal.css',
   './js/app.js', './js/config.js', './js/router.js', './js/selector.js',
   './js/services/storage.js', './js/services/db.js', './js/services/sesion.js', './js/services/instalacion.js', './js/services/portal.js',
-  './js/services/cuentas.js', './js/services/documentos.js', './js/services/menores.js', './js/services/pasajeros.js', './js/services/viajes.js', './js/services/contenido.js', './js/services/whatsapp.js',
+  './js/services/cuentas.js', './js/services/documentos.js', './js/services/menores.js', './js/services/pasajeros.js', './js/services/viajes.js', './js/services/contenido.js', './js/services/whatsapp.js', './js/services/inscripciones.js',
   './js/components/dom.js', './js/components/format.js', './js/components/ui.js', './js/components/tarjetaViaje.js',
   './js/admin/ingreso.js',
   './js/portal/layout.js', './js/portal/comun.js', './js/portal/inicio.js', './js/portal/viajes.js', './js/portal/reserva.js',
-  './js/portal/pagos.js', './js/portal/documentacion.js', './js/portal/novedades.js', './js/portal/datos.js', './js/portal/instalar.js',
+  './js/portal/pagos.js', './js/portal/documentacion.js', './js/portal/novedades.js', './js/portal/datos.js', './js/portal/instalar.js', './js/portal/menores.js',
   './data/initial-data.json',
   './assets/icons/sprite.svg', './assets/icons/icon-192.png', './assets/icons/favicon-32.png',
   './assets/logo/withyou-claro.png', './assets/logo/withyou-oscuro.png',

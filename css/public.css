@@ -223,6 +223,8 @@
 .segmentado input, .chips-filtro input { position: absolute; opacity: 0; pointer-events: none; }
 .segmentado span { display: block; text-align: center; padding: .45rem .3rem; border-radius: var(--wy-radio-pill); font-size: var(--wy-t-sm); font-weight: 600; color: var(--wy-gris-700); cursor: pointer; transition: background var(--wy-trans), color var(--wy-trans); }
 .segmentado input:checked + span { background: #fff; color: var(--wy-noche); box-shadow: var(--wy-sombra-sm); }
+.segmentado.dos-filas { grid-template-columns: repeat(2, 1fr); gap: 2px; border-radius: 16px; }
+.segmentado.dos-filas span { border-radius: 12px; }
 .segmentado input:focus-visible + span, .chips-filtro input:focus-visible + span { outline: 3px solid var(--wy-lavanda); outline-offset: 1px; }
 .chips-filtro { display: flex; flex-wrap: wrap; gap: .4rem; }
 .chips-filtro span { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .75rem; border-radius: var(--wy-radio-pill); border: 1.5px solid var(--wy-gris-200); font-size: var(--wy-t-xs); font-weight: 600; color: var(--wy-gris-700); cursor: pointer; transition: all var(--wy-trans); }
@@ -521,7 +523,7 @@ button.enlace:hover { color: var(--wy-lavanda); }
   .btn-filtros { display: inline-flex; justify-self: start; }
   .filtros { display: none; position: static; }
   .filtros.abierto { display: block; animation: subir 220ms ease both; }
-  .viaje-cuerpo { grid-template-columns: 1fr; }
+  .viaje-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .viaje-lateral { position: static; order: -1; display: none; }
   .barra-reserva-movil {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 850; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
@@ -670,3 +672,15 @@ button.enlace:hover { color: var(--wy-lavanda); }
   .pasos { grid-template-columns: 1fr; }
   .grilla-categorias.grilla-categorias-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ===== Salida para menores: inscripción en la ficha pública ===== */
+.pasos-menores { list-style: none; margin: 1rem 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; counter-reset: paso; }
+.pasos-menores li { position: relative; padding: .8rem .9rem .8rem 2.6rem; border-radius: 14px; background: var(--wy-lavanda-50); counter-increment: paso; }
+.pasos-menores li::before { content: counter(paso); position: absolute; left: .8rem; top: .85rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; background: var(--wy-violeta); color: #fff; }
+.pasos-menores strong { display: block; color: var(--wy-noche); }
+.pasos-menores span { display: block; font-size: .86rem; color: var(--wy-texto-suave); }
+.requisitos-publicos { list-style: none; margin: .4rem 0 1rem; padding: 0; display: grid; gap: .5rem; }
+.requisitos-publicos li { display: flex; gap: .6rem; align-items: flex-start; }
+.requisitos-publicos li .ico { flex: none; margin-top: .2rem; color: var(--wy-violeta); }
+.requisitos-publicos small { display: block; font-size: .8rem; color: var(--wy-texto-suave); }
+@media (max-width: 640px) { .pasos-menores { grid-template-columns: 1fr; } }

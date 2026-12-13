@@ -57,6 +57,7 @@ function rutas() {
   rutaPortal('/portal/reservas/:id', 'reserva');
   rutaPortal('/portal/pagos', 'pagos');
   rutaPortal('/portal/documentacion', 'documentacion');
+  rutaPortal('/portal/menores', 'menores');
   rutaPortal('/portal/novedades', 'novedades');
   rutaPortal('/portal/datos', 'datos');
   definirRuta('*', { area: 'publica', layout: layoutPublico, vista: vistaPublica('no-encontrado') });

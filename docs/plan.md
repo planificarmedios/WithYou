@@ -393,14 +393,14 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 |---|---|---|
 | Sitio público con eventos primero (6.1) | Listo: inicio de eventos, página de eventos, catálogo, ficha, promociones, calendario, nosotros, contacto | Destinos como página propia (hoy, bloque `destinos` y catálogo turístico) |
 | Panel (6.2) | Listo: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas, configuración, embarque | Comunicaciones y contenido del sitio (etapas C y D) |
-| Portal y PWA sin Push (6.3, 6.4) | Listo | Acceso del responsable a los menores que representa (etapa B) |
+| Portal y PWA sin Push (6.3, 6.4) | Listo, con el acceso del responsable a los menores que representa (etapa B) | — |
 | Menores dentro de cualquier salida | Listo (bloque 3): edad al viajar, representantes, autorizaciones con alcance, reglas globales, acompañante, embarque | Es la base de la modalidad nueva |
-| **Modalidad «Menores»** (7) | No existe | Etapa B (prioridad) |
-| Requisitos configurables por salida con fuente (7.2, 7.3) | Reglas globales para todas las salidas | Checklist por salida |
-| Estados «No solicitado» y «No corresponde» (7.4) | 8 estados | Se suman 2 |
-| Habilitación general y «habilitar» con revisión (7.4, 7.6) | Requisitos calculados («Puede viajar») | Estado de habilitación explícito: reserva, inscripción y habilitación por separado |
-| Personas autorizadas a retirar, contacto de emergencia, información médica restringida (7.1, 7.2) | Contacto de emergencia en el pasajero | Datos por menor |
-| Edad mínima y máxima, fecha límite y acompañamiento por salida (7.6) | Fecha límite de la autorización global | Por salida |
+| **Modalidad «Menores»** (7) | Lista (etapa B, sección 11) | Cupos por salida: se usa el cupo general de la salida |
+| Requisitos configurables por salida con fuente (7.2, 7.3) | Listo en las salidas para menores | — |
+| Estados «No solicitado» y «No corresponde» (7.4) | 10 estados | — |
+| Habilitación general y «habilitar» con revisión (7.4, 7.6) | Lista: reserva, inscripción y habilitación por separado | — |
+| Personas autorizadas a retirar, contacto de emergencia, información médica restringida (7.1, 7.2) | Listo, por menor | — |
+| Edad mínima y máxima, fecha límite y acompañamiento por salida (7.6) | Listo, por salida | — |
 | Centro de comunicaciones y motor de reglas (8) | `whatsapp.js` (wa.me) y avisos internos | Etapa C |
 | Constructor visual (9) | Páginas con bloques, versiones y plantillas guardadas como datos; editor pendiente | Etapa D |
 | Estados de viaje (10) | Borrador, publicado, suspendido, finalizado, inscripciones abiertas o cerradas, completo (calculado) | «Cancelado» y «Cupos completos» explícitos; tipos configurables |
@@ -409,7 +409,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 ### 10.4 Etapas
 
 - **A. Migración y publicación.** *Lista (13/12/2026).*
-- **B. Salidas de menores:** modalidad `menores` (tercera modalidad del mismo modelo de salidas); requisitos por salida (nombre, obligatorio, a quién se pide, fuente o fundamento, fecha límite) configurables desde la ficha; datos del menor (personas autorizadas a retirar, contacto de emergencia, información médica con acceso restringido); 10 estados de documento; habilitación (completa, incompleta, pendiente de revisión, no habilitado) con «Habilitar» solo si no hay obligatorios pendientes o rechazados; edad mínima y máxima, cupos, fecha límite y acompañamiento por salida; resumen por salida, alertas y filtros; mensajes al responsable con las variables pedidas; acceso del responsable en el portal. Datos de demostración: República de los Niños y Aquasol con menores y responsables ficticios en todos los escenarios.
+- **B. Salidas de menores** *(lista, 13/12/2026; sección 11)***:** modalidad `menores` (tercera modalidad del mismo modelo de salidas); requisitos por salida (nombre, obligatorio, a quién se pide, fuente o fundamento, fecha límite) configurables desde la ficha; datos del menor (personas autorizadas a retirar, contacto de emergencia, información médica con acceso restringido); 10 estados de documento; habilitación (completa, incompleta, pendiente de revisión, no habilitado) con «Habilitar» solo si no hay obligatorios pendientes o rechazados; edad mínima y máxima, cupos, fecha límite y acompañamiento por salida; resumen por salida, alertas y filtros; mensajes al responsable con las variables pedidas; acceso del responsable en el portal. Datos de demostración: República de los Niños y Aquasol con menores y responsables ficticios en todos los escenarios.
 - **C. Centro de comunicaciones:** motor de reglas separado de la interfaz, tareas con los 7 estados, plantillas con variables, apertura de WhatsApp y confirmación manual, historial por pasajero y por salida, recordatorios de mantenimiento para Natalia y simulación de eventos.
 - **D. Contenido y constructor visual:** biblioteca de bloques, vista previa, propiedades, arrastrar y soltar, escritorio y móvil, borrador, publicar y restaurar; páginas Inicio, Nosotros, Eventos, Viajes, Promociones y Contacto; datos dinámicos desde sus módulos.
 - **E. Salidas:** estados «Cancelado» y «Cupos completos», tipos configurables y paradas intermedias.
@@ -421,3 +421,37 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 - **Lugares reales en las salidas de menores:** República de los Niños y Aquasol se usan solo como destinos (lugares públicos), sin logos ni fotos oficiales.
 - **Requisitos legales:** los requisitos de menores se muestran como configuración de la agencia, con su fuente; el sistema no los presenta como validación jurídica.
 - **Cuenta de administración de la demostración:** `planificarmedios@gmail.com` con clave `admin123`, visible en el sitio público (decisión del 12/12). Es una cuenta de demostración, sin seguridad real.
+
+## 11. Etapa B: salidas para menores (13/12/2026)
+
+Tercera modalidad (`menores`) del mismo modelo de salidas. Versión de datos 11, aplicación 0.5.0.
+
+### 11.1 Qué hace
+
+- **Salida para menores:** se crea desde «Nueva salida para menores» (Viajes). Además de la logística de traslado (puntos de encuentro, regreso, cronograma), guarda en `viaje.menores` la edad mínima y máxima (años cumplidos el día de la salida), la fecha límite de la inscripción, cómo viajan los chicos (coordinación de la agencia, con un adulto de la familia inscripto o las dos opciones) y el texto de coordinación.
+- **Requisitos por salida** (ficha de la salida → pestaña «Menores»): nombre, obligatorio u opcional, a quién se pide (responsable, agencia o institución), fundamento y fecha límite propia. Una salida nueva nace con cinco básicos (DNI, autorización firmada, ficha médica, obra social y alta en el seguro). Al agregar un requisito se crea su documento en cada inscripción; al quitarlo, sus documentos quedan como «No corresponde» (no se borra el historial). Los requisitos se presentan siempre como configuración de la agencia, con la aclaración de que no son una validación jurídica.
+- **10 estados de documento:** no solicitado, solicitado, pendiente, recibido, en revisión, observado, aprobado, rechazado, vencido y no corresponde.
+- **Reserva, inscripción y habilitación por separado.** La habilitación se calcula: «No habilitado» (fuera de la edad, o un obligatorio rechazado o vencido), «Incompleta» (faltan obligatorios o datos), «Pendiente de revisión» (hay recibidos sin revisar, o está todo aprobado y falta habilitar) y «Habilitación completa». «Habilitar» solo aparece cuando no queda nada pendiente; se guarda quién y cuándo. Si después algo cambia, la habilitación queda sin efecto y se avisa.
+- **Datos de inscripción del menor:** responsable con teléfono, contacto de emergencia, hasta tres personas autorizadas a retirarlo (sin DNI: lo presentan al retirar) y la ficha de salud. La ficha de salud tiene acceso restringido: solo se abre a pedido desde la reserva y nunca aparece en listados, mensajes ni en el portal.
+- **Resumen por salida:** cifras por estado de habilitación (que filtran), pendientes por requisito, búsqueda por chico o responsable y filtro por requisito pendiente o datos faltantes.
+- **Mensajes al responsable:** cuatro plantillas (pedido de documentación, recordatorio, corrección, habilitado) con las variables `{nombre_menor}`, `{nombre_responsable}`, `{destino}`, `{fecha_salida}`, `{documentacion_pendiente}` y `{fecha_limite}`. Se revisan y editan antes de abrir WhatsApp; abrirlo deja el mensaje «preparado» y solo la confirmación manual lo pasa a «enviado» (colección `comunicaciones`, historial por reserva y por salida). Al confirmar, los requisitos pedidos pasan de «No solicitado» a «Solicitado». Las plantillas se editan en Configuración y se rechazan variables desconocidas.
+- **Portal del responsable** (`#/portal/menores`, «Salidas de tus chicos»): el pasajero ve solo a los chicos que lo tienen como representante, con el estado de la habilitación, lo que falta de su parte, el estado de cada requisito (con el motivo si hay que corregir), el envío por WhatsApp a la agencia y un formulario para completar el contacto de emergencia y quiénes pueden retirarlo. Inicio muestra el acceso y un aviso si hay inscripciones incompletas.
+- **Sitio público:** filtro «Para chicos» en el catálogo, tarjetas con las edades, ficha con edades, cómo viajan, los pasos (reserva, inscripción, habilitación) y los requisitos de la salida con el aviso legal.
+- **Eventos y viajes turísticos:** siguen con el control de menores genérico del bloque 3 (sin cambios).
+
+### 11.2 Datos de demostración
+
+- **V-125 «República de los Niños: día de juegos»** (La Plata, 27/02/2027, 6 a 13 años, coordinación o familiar): 16 inscripciones con todos los estados (habilitada, autorización solicitada, DNI pendiente, ficha médica rechazada, sin datos, recibidos para revisar, con su padre y todo aprobado, fuera de la edad).
+- **V-126 «Aquasol: día de parque acuático»** (Mar del Plata, 23/01/2027, 8 a 15 años, coordinación; requisitos extra: apto físico acuático y uso de imagen opcional): 11 inscripciones.
+- María González (perfil `maria`) es responsable de Benjamín (V-125) y Sofía (V-126): sirve para ver el portal del responsable.
+- Las instalaciones anteriores reciben todo esto al abrir (versión 11), sin tocar lo que ya tenían.
+
+### 11.3 Archivos
+
+- Nuevos: `js/services/inscripciones.js` (reglas), `js/admin/inscripciones.js` (pestaña de la salida, panel de la reserva, mensajes) y `js/portal/menores.js`.
+- Modificados: `js/services/{db,viajes,documentos,reservas,menores,portal}.js`, `js/components/{format,tarjetaViaje,bloques}.js`, `js/admin/{viajes,viaje,viaje-form,reserva,reserva-form,embarque,configuracion}.js`, `js/public/{viaje,catalogo,calendario,layout}.js`, `js/portal/{inicio,reserva,layout}.js`, `js/app.js`, `css/{admin,portal,public}.css`, `assets/icons/sprite.svg`, `tools/generar-datos.mjs`, `data/initial-data.json`, `js/config.js` y `sw.js`.
+
+### 11.4 Pruebas
+
+- Servicio de inscripciones (Node): 41/41. Portal del responsable (Node): 16/16. Menores: 22/22. Migración: 94/94 (v2, v3 y v10 a v11, registros propios, remapeo de mensajes, segunda carga).
+- Navegador, a 1366 y 500 px: salidas para menores 45/45 (panel, mensajes con confirmación manual, configuración, sitio y portal), más las suites del sitio, el panel, el portal y los desplegables.

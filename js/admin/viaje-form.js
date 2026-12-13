@@ -6,20 +6,34 @@ import { imagen } from '../config.js';
 import { crear, esc, ico, $, $$, leerFormulario, mostrarErrores } from '../components/dom.js';
 import { avisar } from '../components/ui.js';
 import { viajesService, MODALIDADES, ENTRADA, modalidadDe } from '../services/viajes.js';
+import { ACOMPANAMIENTO, configMenores } from '../services/inscripciones.js';
+import { sumarDias } from '../components/format.js';
 import { contenidoService } from '../services/contenido.js';
 import { cabecera, campo, entrada, area, seleccion, opciones } from './comun.js';
 import { mejorarSelects } from '../components/desplegable.js';
 
-const modalidadCategoria = (c) => (c.modalidad === 'evento' ? 'evento' : 'turismo');
+const modalidadCategoria = (c) => (MODALIDADES[c.modalidad] ? c.modalidad : 'turismo');
+// Textos que cambian según la modalidad (los campos del evento sirven también para la actividad de una salida para menores)
+const TEXTOS = {
+  evento: { destino: 'Ciudad del evento', eventoNombre: 'Evento', eventoLugar: 'Lugar del evento', eventoHora: 'Hora de inicio del evento', entrada: 'Entrada al evento' },
+  menores: { destino: 'Ciudad', eventoNombre: 'Actividad', eventoLugar: 'Lugar de la actividad', eventoHora: 'Hora de inicio de la actividad', entrada: 'Entrada a la actividad' },
+  turismo: { destino: 'Destino' }
+};
+const DESCRIPCION_MODALIDAD = {
+  evento: 'Recitales, fiestas, festivales o partidos: ida y vuelta con horarios y puntos de encuentro.',
+  turismo: 'Varios días, con alojamiento e itinerario.',
+  menores: 'Salidas para chicos y chicas: edades, requisitos, inscripción y habilitación de cada menor.'
+};
 
 export async function render(ctx) {
   const id = ctx.params.id || null;
   const v = id ? await viajesService.porId(id) : null;
   if (id && !v) return crear(`<div class="vacio"><h3>No encontramos ese viaje</h3><a class="btn btn-marca" href="#/admin/viajes">Volver a Viajes</a></div>`);
   const [categorias, imagenes] = await Promise.all([contenidoService.categorias(), viajesService.imagenes()]);
-  const nueva = ctx.query?.get('modalidad') === 'turismo' ? 'turismo' : 'evento';
-  const d = v || { modalidad: nueva, region: 'nacional', moneda: 'ARS', pais: 'Argentina', provincia: nueva === 'evento' ? 'Buenos Aires' : '', categorias: [], incluye: [], noIncluye: [], itinerario: [], imagen: '', entrada: 'no_incluida', diasLimitePago: 3, transporte: nueva === 'evento' ? 'Micro semicama ida y vuelta desde Mar del Plata' : '' };
+  const nueva = ['turismo', 'menores'].includes(ctx.query?.get('modalidad')) ? ctx.query.get('modalidad') : 'evento';
+  const d = v || { modalidad: nueva, region: 'nacional', moneda: 'ARS', pais: 'Argentina', provincia: nueva !== 'turismo' ? 'Buenos Aires' : '', categorias: [], incluye: [], noIncluye: [], itinerario: [], imagen: '', entrada: 'no_incluida', diasLimitePago: nueva === 'menores' ? 7 : 3, transporte: nueva === 'evento' ? 'Micro semicama ida y vuelta desde Mar del Plata' : nueva === 'menores' ? 'Micro de turismo ida y vuelta desde Mar del Plata' : '' };
   const mod = modalidadDe(d);
+  const cfgMenores = d.menores ? configMenores(d) : { edadMin: 6, edadMax: 13, fechaLimite: d.fechaSalida ? sumarDias(d.fechaSalida, -14) : '', acompanamiento: 'coordinacion', coordinacion: '', requisitos: [] };
   const ocupados = v?.disponibilidad?.ocupados || 0;
   const puntos = (d.puntosEncuentro || []).map((p) => `${p.lugar} | ${p.hora}`).join('\n');
   const cronograma = (d.cronograma || []).map((c) => [c.hora, c.titulo, c.descripcion].filter((x, i) => i < 2 || x).join(' | ')).join('\n');
@@ -30,17 +44,17 @@ export async function render(ctx) {
       <div class="panel-cuerpo" style="padding-top:1.25rem">
         <div class="grilla-form">
           <fieldset class="modalidad-elegir ancho-total"><legend class="etiqueta">¿Qué tipo de salida es?</legend>
-            ${Object.entries(MODALIDADES).map(([k, m]) => `<label class="modalidad-opcion"><input type="radio" name="modalidadOpcion" value="${k}" ${k === mod ? 'checked' : ''}>${ico(m.icono)}<span><strong>${esc(m.texto)}</strong><small>${k === 'evento' ? 'Recitales, fiestas, festivales o partidos: ida y vuelta con horarios y puntos de encuentro.' : 'Varios días, con alojamiento e itinerario.'}</small></span></label>`).join('')}
+            ${Object.entries(MODALIDADES).map(([k, m]) => `<label class="modalidad-opcion"><input type="radio" name="modalidadOpcion" value="${k}" ${k === mod ? 'checked' : ''}>${ico(m.icono)}<span><strong>${esc(m.texto)}</strong><small>${esc(DESCRIPCION_MODALIDAD[k] || '')}</small></span></label>`).join('')}
           </fieldset>
 
           <h2 class="form-seccion">Datos de la salida</h2>
-          ${campo('nombre', 'Nombre de la salida', entrada('nombre', d.nombre, 'maxlength="80" data-ejemplo-evento="Ej.: Festival electrónico de verano" data-ejemplo-turismo="Ej.: Cataratas del Iguazú"'), { ancho: true, ayuda: 'Es el nombre que se ve en el sitio.' })}
-          <div class="solo-modalidad" data-solo="evento">
+          ${campo('nombre', 'Nombre de la salida', entrada('nombre', d.nombre, 'maxlength="80" data-ejemplo-evento="Ej.: Festival electrónico de verano" data-ejemplo-menores="Ej.: Día de parque acuático" data-ejemplo-turismo="Ej.: Cataratas del Iguazú"'), { ancho: true, ayuda: 'Es el nombre que se ve en el sitio.' })}
+          <div class="solo-modalidad" data-solo="evento menores">
             ${campo('eventoNombre', 'Evento', entrada('eventoNombre', d.evento?.nombre, 'placeholder="Ej.: Festival de música electrónica"'), { ayuda: 'A qué se viaja: recital, fiesta, festival, partido…' })}
             ${campo('eventoLugar', 'Lugar del evento', entrada('eventoLugar', d.evento?.lugar, 'placeholder="Estadio, predio o sala"'))}
             ${campo('eventoHora', 'Hora de inicio del evento', entrada('eventoHora', d.evento?.hora, 'type="time"'), { opcional: true })}
           </div>
-          ${campo('destino', mod === 'evento' ? 'Ciudad del evento' : 'Destino', entrada('destino', d.destino, 'placeholder="Ciudad o lugar"'))}
+          ${campo('destino', (TEXTOS[mod] || TEXTOS.turismo).destino, entrada('destino', d.destino, 'placeholder="Ciudad o lugar"'))}
           ${campo('region', 'Región', seleccion('region', opciones([['nacional', 'Nacional (Argentina)'], ['internacional', 'Internacional']], d.region)))}
           ${campo('provincia', 'Provincia o estado', entrada('provincia', d.provincia), { opcional: true })}
           ${campo('pais', 'País', entrada('pais', d.pais))}
@@ -55,11 +69,23 @@ export async function render(ctx) {
           ${campo('moneda', 'Moneda', seleccion('moneda', opciones([['ARS', 'Pesos ($)'], ['USD', 'Dólares (USD)']], d.moneda)), { ayuda: 'Nacionales en pesos e internacionales en dólares. Nunca se suman entre sí.' })}
           ${campo('precio', 'Precio por pasajero', entrada('precio', d.precio, 'type="number" min="1" step="1" inputmode="numeric"'), { ayuda: mod === 'evento' ? 'Las promociones se aplican sobre este precio.' : 'Base doble. Las promociones se aplican sobre este precio.' })}
           ${v?.promocion ? `<div class="aviso-form">${ico('badge-percent')}<span>Tiene una promoción vigente (${v.promocion.descuento} %). Si cambiás el precio, el precio promocional se recalcula solo.</span></div>` : ''}
-          <div class="solo-modalidad" data-solo="evento">
+          <div class="solo-modalidad" data-solo="evento menores">
             ${campo('diasLimitePago', 'Fecha límite de pago', entrada('diasLimitePago', d.diasLimitePago ?? 3, 'type="number" min="0" max="60" step="1" inputmode="numeric"'), { ayuda: 'Días antes de la salida en que tiene que estar todo pagado.' })}
           </div>
 
-          <div class="solo-modalidad" data-solo="evento">
+          <div class="solo-modalidad" data-solo="menores">
+            <h2 class="form-seccion">Para quién es la salida</h2>
+            <div class="grilla-3 ancho-total">
+              ${campo('edadMin', 'Edad mínima', entrada('edadMin', cfgMenores.edadMin, 'type="number" min="0" max="17" step="1" inputmode="numeric"'), { ayuda: 'Años cumplidos el día de la salida.' })}
+              ${campo('edadMax', 'Edad máxima', entrada('edadMax', cfgMenores.edadMax, 'type="number" min="0" max="17" step="1" inputmode="numeric"'))}
+              ${campo('fechaLimiteMenores', 'Límite para completar la inscripción', entrada('fechaLimiteMenores', cfgMenores.fechaLimite, 'type="date"'), { ayuda: 'Datos y documentación de cada menor.' })}
+            </div>
+            ${campo('acompanamiento', 'Cómo viajan los chicos', seleccion('acompanamiento', opciones(Object.entries(ACOMPANAMIENTO).map(([k, a]) => [k, a.texto]), cfgMenores.acompanamiento)), { ancho: true })}
+            ${campo('coordinacion', 'Coordinación y cuidado', area('coordinacion', cfgMenores.coordinacion, 'rows="2" placeholder="Un coordinador cada 8 chicos y una persona con formación en primeros auxilios."'), { ancho: true, opcional: true, ayuda: 'Se muestra en el sitio y en el portal del responsable.' })}
+            <div class="aviso-form ancho-total">${ico('list-checks')}<span>${v?.menores ? `Los requisitos de la salida (${cfgMenores.requisitos.length}) se configuran en su ficha, en la pestaña «Menores».` : 'La salida nace con requisitos básicos (DNI, autorización, ficha médica, obra social y seguro); después se editan en su ficha, en la pestaña «Menores».'} Los requisitos los define la agencia: no son una validación jurídica.</span></div>
+          </div>
+
+          <div class="solo-modalidad" data-solo="evento menores">
             <h2 class="form-seccion">Cómo es el traslado</h2>
             ${campo('puntosEncuentro', 'Puntos de encuentro y horarios de salida', area('puntosEncuentro', puntos, 'rows="3" placeholder="Terminal de Ómnibus de Mar del Plata | 09:30"'), { ancho: true, ayuda: 'Uno por línea: «Lugar | hh:mm», en el orden en que pasa el micro.' })}
             <div class="grilla-3 ancho-total">
@@ -67,7 +93,7 @@ export async function render(ctx) {
               ${campo('regresoLlegada', 'Llegada estimada', entrada('regresoLlegada', d.regreso?.llegada, 'type="time"'), { ayuda: 'Al punto de regreso.' })}
               ${campo('regresoLugar', 'Punto de regreso', entrada('regresoLugar', d.regreso?.lugar, 'placeholder="Terminal de Ómnibus de Mar del Plata"'), { opcional: true })}
             </div>
-            ${campo('entrada', 'Entrada al evento', seleccion('entrada', opciones(Object.entries(ENTRADA), d.entrada || 'no_incluida')))}
+            ${campo('entrada', (TEXTOS[mod] || TEXTOS.evento).entrada || 'Entrada al evento', seleccion('entrada', opciones(Object.entries(ENTRADA), d.entrada || 'no_incluida')))}
             ${campo('cronograma', 'Cronograma', area('cronograma', cronograma, 'rows="4" placeholder="16:00 | Llegada al predio | Ingreso por el acceso de micros"'), { ancho: true, opcional: true, ayuda: 'Uno por línea: «hh:mm | Título | descripción».' })}
           </div>
 
@@ -119,10 +145,11 @@ export async function render(ctx) {
   function aplicarModalidad() {
     const m = modalidadActual();
     form.dataset.modalidad = m;
-    $$('[data-solo]', form).forEach((x) => { x.hidden = x.dataset.solo !== m; });
+    $$('[data-solo]', form).forEach((x) => { x.hidden = !x.dataset.solo.split(' ').includes(m); });
     $$('[data-mod-categoria]', form).forEach((x) => { x.hidden = x.dataset.modCategoria !== m; });
-    $('[data-campo="destino"] label', form).textContent = m === 'evento' ? 'Ciudad del evento' : 'Destino';
-    form.elements.nombre.placeholder = form.elements.nombre.dataset[m === 'evento' ? 'ejemploEvento' : 'ejemploTurismo'];
+    const textos = TEXTOS[m] || TEXTOS.turismo;
+    for (const [nombre, texto] of Object.entries(textos)) { const l = $(`[data-campo="${nombre}"] label`, form); if (l) l.firstChild.textContent = texto; }
+    form.elements.nombre.placeholder = form.elements.nombre.dataset[m === 'evento' ? 'ejemploEvento' : m === 'menores' ? 'ejemploMenores' : 'ejemploTurismo'];
   }
   $$('[name=modalidadOpcion]', form).forEach((r) => r.addEventListener('change', aplicarModalidad));
   aplicarModalidad();

@@ -8,7 +8,7 @@ import { chipDisponibilidad } from '../components/tarjetaViaje.js';
 import { abrirModal } from '../components/ui.js';
 import { abrirConsultaViaje } from '../components/formConsulta.js';
 import { actualizarQuery } from '../router.js';
-import { dinero, nombreMes, fechasViaje, duracionViaje, esEvento, fechaLarga, diaDelMes, mesCorto, hoyISO, mesDe } from '../components/format.js';
+import { dinero, nombreMes, fechasViaje, duracionViaje, esEvento, esTraslado, esMenores, fechaLarga, diaDelMes, mesCorto, hoyISO, mesDe } from '../components/format.js';
 
 export async function render({ query }) {
   const publicos = await viajesService.publicos();
@@ -58,7 +58,7 @@ export async function render({ query }) {
     $('.salidas-lista', el).innerHTML = visibles.length ? visibles.map((v) => `
       <article class="salida" style="--color:${color[v.id]}" data-viaje="${esc(v.id)}">
         <div class="salida-fecha"><strong>${diaDelMes(v.fechaSalida)}</strong><span>${esc(mesCorto(v.fechaSalida))}</span></div>
-        <div class="salida-info"><h3>${esc(v.nombre)}</h3><p>${ico(esEvento(v) ? 'ticket' : 'map-pin')}${esc(esEvento(v) ? v.evento?.lugar || v.destino : v.destino)} · ${esc(duracionViaje(v))}</p>
+        <div class="salida-info"><h3>${esc(v.nombre)}</h3><p>${ico(esEvento(v) ? 'ticket' : esMenores(v) ? 'baby' : 'map-pin')}${esc(esTraslado(v) ? v.evento?.lugar || v.destino : v.destino)} · ${esc(duracionViaje(v))}</p>
           <div class="salida-pie"><strong>${esc(dinero(v.precio, v.moneda))}</strong>${chipDisponibilidad(v.disponibilidad)}</div></div>
         <button type="button" class="btn btn-borde btn-icono btn-chico" data-detalle="${esc(v.id)}" aria-label="Ver detalle de ${esc(v.nombre)}">${ico('arrow-right')}</button>
       </article>`).join('')
@@ -70,10 +70,10 @@ export async function render({ query }) {
     const v = publicos.find((x) => x.id === id);
     if (!v) return;
     const m = abrirModal({
-      titulo: v.nombre, subtitulo: `${esEvento(v) ? v.evento?.lugar || v.destino : v.destino} · ${fechasViaje(v)}`,
+      titulo: v.nombre, subtitulo: `${esTraslado(v) ? v.evento?.lugar || v.destino : v.destino} · ${fechasViaje(v)}`,
       contenido: `<div class="detalle-salida"><img src="${imagen(v.imagen, true)}" alt="${esc(v.nombre)}">
-        <ul class="lista-datos"><li>${ico('calendar')}Sale el ${esc(fechaLarga(v.fechaSalida))}${esEvento(v) && v.puntosEncuentro?.[0] ? `, ${esc(v.puntosEncuentro[0].hora)} h` : ''}</li><li>${ico('clock')}${esc(duracionViaje(v))}</li>
-        <li>${ico('wallet')}${esc(dinero(v.precio, v.moneda))} por ${esEvento(v) ? 'pasajero' : 'persona'}</li><li>${ico('users')}${esc(v.disponibilidad.texto)}</li></ul>
+        <ul class="lista-datos"><li>${ico('calendar')}Sale el ${esc(fechaLarga(v.fechaSalida))}${esTraslado(v) && v.puntosEncuentro?.[0] ? `, ${esc(v.puntosEncuentro[0].hora)} h` : ''}</li><li>${ico('clock')}${esc(duracionViaje(v))}</li>
+        <li>${ico('wallet')}${esc(dinero(v.precio, v.moneda))} por ${esEvento(v) ? 'pasajero' : esMenores(v) ? 'chico o chica' : 'persona'}</li><li>${ico('users')}${esc(v.disponibilidad.texto)}</li></ul>
         <p>${esc(v.resumen)}</p></div>`,
       pie: `<button type="button" class="btn btn-borde" data-consultar>${ico('message-circle')}Consultar</button><a class="btn btn-marca" href="#/sitio/viajes/${encodeURIComponent(v.slug)}">Ver el viaje${ico('arrow-right')}</a>`
     });

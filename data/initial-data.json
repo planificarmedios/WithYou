@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 10,
+    "version": 11,
     "generado": "2026-12-12",
     "descripcion": "Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.",
     "agregados": {
@@ -1487,6 +1487,344 @@
           "D-0797",
           "D-0798",
           "D-0799"
+        ]
+      },
+      "11": {
+        "viajes": [
+          "V-125",
+          "V-126"
+        ],
+        "pasajeros": [
+          "P-0232",
+          "P-0233",
+          "P-0234",
+          "P-0235",
+          "P-0236",
+          "P-0237",
+          "P-0238",
+          "P-0239",
+          "P-0240",
+          "P-0241",
+          "P-0242",
+          "P-0243",
+          "P-0244",
+          "P-0245",
+          "P-0246",
+          "P-0247",
+          "P-0248",
+          "P-0249",
+          "P-0250",
+          "P-0251",
+          "P-0252",
+          "P-0253",
+          "P-0254",
+          "P-0255",
+          "P-0256",
+          "P-0257",
+          "P-0258"
+        ],
+        "reservas": [
+          "R-0435",
+          "R-0436",
+          "R-0437",
+          "R-0438",
+          "R-0439",
+          "R-0440",
+          "R-0441",
+          "R-0442",
+          "R-0443",
+          "R-0444",
+          "R-0445",
+          "R-0446",
+          "R-0447",
+          "R-0448",
+          "R-0449",
+          "R-0450",
+          "R-0451",
+          "R-0452",
+          "R-0453",
+          "R-0454",
+          "R-0455",
+          "R-0456",
+          "R-0457",
+          "R-0458",
+          "R-0459",
+          "R-0460",
+          "R-0461",
+          "R-0462"
+        ],
+        "cuotas": [
+          "Q-1442",
+          "Q-1443",
+          "Q-1444",
+          "Q-1445",
+          "Q-1446",
+          "Q-1447",
+          "Q-1448",
+          "Q-1449",
+          "Q-1450",
+          "Q-1451",
+          "Q-1452",
+          "Q-1453",
+          "Q-1454",
+          "Q-1455",
+          "Q-1456",
+          "Q-1457",
+          "Q-1458",
+          "Q-1459",
+          "Q-1460",
+          "Q-1461",
+          "Q-1462",
+          "Q-1463",
+          "Q-1464",
+          "Q-1465",
+          "Q-1466",
+          "Q-1467",
+          "Q-1468",
+          "Q-1469",
+          "Q-1470",
+          "Q-1471",
+          "Q-1472",
+          "Q-1473",
+          "Q-1474",
+          "Q-1475",
+          "Q-1476",
+          "Q-1477",
+          "Q-1478",
+          "Q-1479",
+          "Q-1480",
+          "Q-1481",
+          "Q-1482",
+          "Q-1483",
+          "Q-1484",
+          "Q-1485",
+          "Q-1486",
+          "Q-1487",
+          "Q-1488",
+          "Q-1489",
+          "Q-1490",
+          "Q-1491",
+          "Q-1492",
+          "Q-1493",
+          "Q-1494",
+          "Q-1495",
+          "Q-1496",
+          "Q-1497",
+          "Q-1498",
+          "Q-1499",
+          "Q-1500",
+          "Q-1501",
+          "Q-1502",
+          "Q-1503",
+          "Q-1504",
+          "Q-1505",
+          "Q-1506"
+        ],
+        "pagos": [
+          "PG-0822",
+          "PG-0823",
+          "PG-0824",
+          "PG-0825",
+          "PG-0826",
+          "PG-0827",
+          "PG-0828",
+          "PG-0829",
+          "PG-0830",
+          "PG-0831",
+          "PG-0832",
+          "PG-0833",
+          "PG-0834",
+          "PG-0835",
+          "PG-0836",
+          "PG-0837",
+          "PG-0838",
+          "PG-0839",
+          "PG-0840",
+          "PG-0841",
+          "PG-0842",
+          "PG-0843",
+          "PG-0844",
+          "PG-0845",
+          "PG-0846",
+          "PG-0847",
+          "PG-0848",
+          "PG-0849",
+          "PG-0850",
+          "PG-0851",
+          "PG-0852"
+        ],
+        "documentos": [
+          "D-0800",
+          "D-0801",
+          "D-0802",
+          "D-0803",
+          "D-0804",
+          "D-0805",
+          "D-0806",
+          "D-0807",
+          "D-0808",
+          "D-0809",
+          "D-0810",
+          "D-0811",
+          "D-0812",
+          "D-0813",
+          "D-0814",
+          "D-0815",
+          "D-0816",
+          "D-0817",
+          "D-0818",
+          "D-0819",
+          "D-0820",
+          "D-0821",
+          "D-0822",
+          "D-0823",
+          "D-0824",
+          "D-0825",
+          "D-0826",
+          "D-0827",
+          "D-0828",
+          "D-0829",
+          "D-0830",
+          "D-0831",
+          "D-0832",
+          "D-0833",
+          "D-0834",
+          "D-0835",
+          "D-0836",
+          "D-0837",
+          "D-0838",
+          "D-0839",
+          "D-0840",
+          "D-0841",
+          "D-0842",
+          "D-0843",
+          "D-0844",
+          "D-0845",
+          "D-0846",
+          "D-0847",
+          "D-0848",
+          "D-0849",
+          "D-0850",
+          "D-0851",
+          "D-0852",
+          "D-0853",
+          "D-0854",
+          "D-0855",
+          "D-0856",
+          "D-0857",
+          "D-0858",
+          "D-0859",
+          "D-0860",
+          "D-0861",
+          "D-0862",
+          "D-0863",
+          "D-0864",
+          "D-0865",
+          "D-0866",
+          "D-0867",
+          "D-0868",
+          "D-0869",
+          "D-0870",
+          "D-0871",
+          "D-0872",
+          "D-0873",
+          "D-0874",
+          "D-0875",
+          "D-0876",
+          "D-0877",
+          "D-0878",
+          "D-0879",
+          "D-0880",
+          "D-0881",
+          "D-0882",
+          "D-0883",
+          "D-0884",
+          "D-0885",
+          "D-0886",
+          "D-0887",
+          "D-0888",
+          "D-0889",
+          "D-0890",
+          "D-0891",
+          "D-0892",
+          "D-0893",
+          "D-0894",
+          "D-0895",
+          "D-0896",
+          "D-0897",
+          "D-0898",
+          "D-0899",
+          "D-0900",
+          "D-0901",
+          "D-0902",
+          "D-0903",
+          "D-0904",
+          "D-0905",
+          "D-0906",
+          "D-0907",
+          "D-0908",
+          "D-0909",
+          "D-0910",
+          "D-0911",
+          "D-0912",
+          "D-0913",
+          "D-0914",
+          "D-0915",
+          "D-0916",
+          "D-0917",
+          "D-0918",
+          "D-0919",
+          "D-0920",
+          "D-0921",
+          "D-0922",
+          "D-0923",
+          "D-0924",
+          "D-0925",
+          "D-0926",
+          "D-0927",
+          "D-0928",
+          "D-0929",
+          "D-0930",
+          "D-0931",
+          "D-0932",
+          "D-0933",
+          "D-0934",
+          "D-0935",
+          "D-0936",
+          "D-0937",
+          "D-0938",
+          "D-0939",
+          "D-0940",
+          "D-0941",
+          "D-0942",
+          "D-0943",
+          "D-0944",
+          "D-0945",
+          "D-0946",
+          "D-0947",
+          "D-0948",
+          "D-0949",
+          "D-0950",
+          "D-0951",
+          "D-0952",
+          "D-0953",
+          "D-0954",
+          "D-0955",
+          "D-0956",
+          "D-0957",
+          "D-0958"
+        ],
+        "comunicaciones": [
+          "M-0001",
+          "M-0002",
+          "M-0003",
+          "M-0004",
+          "M-0005",
+          "M-0006"
+        ],
+        "categorias": [
+          "parques",
+          "educativas"
         ]
       }
     },
@@ -4887,6 +5225,28 @@
             "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
           }
         }
+      ],
+      "11": [
+        {
+          "coleccion": "pasajeros",
+          "id": "P-0231",
+          "si": {
+            "nombre": "Sofía",
+            "apellido": "González"
+          },
+          "faltan": [
+            "autorizadosRetiro"
+          ],
+          "poner": {
+            "autorizadosRetiro": [
+              {
+                "nombre": "María González",
+                "vinculo": "Madre",
+                "telefono": "11 6234-1188"
+              }
+            ]
+          }
+        }
       ]
     }
   },
@@ -5001,6 +5361,18 @@
       "nombre": "Eventos especiales",
       "icono": "heart",
       "modalidad": "evento"
+    },
+    {
+      "id": "parques",
+      "nombre": "Parques y diversión",
+      "icono": "smile",
+      "modalidad": "menores"
+    },
+    {
+      "id": "educativas",
+      "nombre": "Salidas educativas",
+      "icono": "landmark",
+      "modalidad": "menores"
     }
   ],
   "beneficios": [
@@ -7936,6 +8308,322 @@
       "diasLimitePago": 3,
       "cronograma": [],
       "condiciones": "Precio por pasajero, ida y vuelta desde Mar del Plata, expresado en pesos argentinos. Se reserva con una seña del 30 % y el saldo se abona hasta 3 días antes de la salida. La entrada al evento no está incluida: cada pasajero la compra por su cuenta. Si el evento se suspende o se reprograma, WithYou informa las opciones disponibles. Los menores de 18 años viajan con la documentación y las autorizaciones que correspondan."
+    },
+    {
+      "id": "V-125",
+      "slug": "republica-de-los-ninos-dia-de-juegos-2027-02",
+      "nombre": "República de los Niños: día de juegos",
+      "destino": "La Plata",
+      "pais": "Argentina",
+      "provincia": "Buenos Aires",
+      "region": "nacional",
+      "categorias": [
+        "parques",
+        "educativas"
+      ],
+      "fechaSalida": "2027-02-27",
+      "fechaRegreso": "2027-02-27",
+      "noches": 0,
+      "precio": 48000,
+      "moneda": "ARS",
+      "cupos": 40,
+      "inscripcionesAbiertas": true,
+      "transporte": "Micro de turismo ida y vuelta desde Mar del Plata",
+      "alojamiento": "",
+      "incluye": [
+        "Traslado ida y vuelta desde Mar del Plata",
+        "Entrada al parque",
+        "Coordinadores de WithYou durante toda la salida",
+        "Vianda de almuerzo y merienda",
+        "Seguro de pasajeros"
+      ],
+      "noIncluye": [
+        "Gastos personales",
+        "Compras en el parque"
+      ],
+      "itinerario": [],
+      "resumen": "Un día de juegos y recorrido por la ciudad de los chicos, con coordinadores de WithYou y regreso a la noche.",
+      "descripcion": "Un día de juegos y recorrido por la ciudad de los chicos, con coordinadores de WithYou y regreso a la noche. Las inscripciones se completan con los datos y la documentación que pide la salida.",
+      "imagen": "hero-ruta-van",
+      "galeria": [
+        "hero-ruta-van",
+        "planificacion"
+      ],
+      "estado": "publicado",
+      "destacado": true,
+      "observaciones": "",
+      "modalidad": "menores",
+      "evento": {
+        "nombre": "Jornada en la República de los Niños",
+        "lugar": "República de los Niños (Manuel B. Gonnet)",
+        "hora": "11:00"
+      },
+      "puntosEncuentro": [
+        {
+          "lugar": "Rotonda del Faro (Av. Martínez de Hoz)",
+          "hora": "06:30"
+        },
+        {
+          "lugar": "Plaza Mitre (frente a la iglesia)",
+          "hora": "06:50"
+        },
+        {
+          "lugar": "Terminal de Ómnibus (sector charters)",
+          "hora": "07:10"
+        }
+      ],
+      "regreso": {
+        "salida": "17:00",
+        "llegada": "21:30",
+        "lugar": "Plaza Mitre y Terminal de Ómnibus"
+      },
+      "entrada": "incluida",
+      "diasLimitePago": 7,
+      "cronograma": [
+        {
+          "hora": "06:30",
+          "titulo": "Salida desde Mar del Plata",
+          "descripcion": "Tres puntos de encuentro: Faro, Plaza Mitre y Terminal."
+        },
+        {
+          "hora": "09:00",
+          "titulo": "Desayuno en ruta",
+          "descripcion": "Parada en un parador de la Ruta 2."
+        },
+        {
+          "hora": "11:00",
+          "titulo": "Llegada al parque",
+          "descripcion": "Recorrido guiado por grupos."
+        },
+        {
+          "hora": "13:00",
+          "titulo": "Almuerzo",
+          "descripcion": "Vianda incluida."
+        },
+        {
+          "hora": "17:00",
+          "titulo": "Regreso",
+          "descripcion": ""
+        },
+        {
+          "hora": "21:30",
+          "titulo": "Llegada a Mar del Plata",
+          "descripcion": "Los chicos se entregan solo a las personas autorizadas."
+        }
+      ],
+      "menores": {
+        "edadMin": 6,
+        "edadMax": 13,
+        "fechaLimite": "2027-02-12",
+        "acompanamiento": "mixto",
+        "coordinacion": "Un coordinador cada 8 chicos y una persona con formación en primeros auxilios.",
+        "requisitos": [
+          {
+            "id": "rq-dni",
+            "nombre": "DNI del menor (frente y dorso)",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Identificación del pasajero para el seguro y el control de embarque (política de la agencia).",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-autorizacion",
+            "nombre": "Autorización firmada por madre, padre o tutor",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Política de la agencia para salidas sin la familia. Modelo de WithYou; si hace falta certificar la firma, lo confirma la asesoría legal.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-apto",
+            "nombre": "Ficha médica firmada",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Política de la agencia: la coordinación necesita saber cómo actuar ante una emergencia.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-obra-social",
+            "nombre": "Credencial de obra social o prepaga (copia)",
+            "obligatorio": false,
+            "pideA": "responsable",
+            "fuente": "Recomendado por la agencia para agilizar una atención médica.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-seguro",
+            "nombre": "Alta en el seguro de pasajeros",
+            "obligatorio": true,
+            "pideA": "agencia",
+            "fuente": "Póliza de la agencia: la gestiona WithYou con los datos de la inscripción.",
+            "fechaLimite": ""
+          }
+        ]
+      },
+      "condiciones": "Precio por chico o chica, ida y vuelta desde Mar del Plata, en pesos argentinos. Se reserva con una seña del 30 % y el saldo se abona hasta 7 días antes de la salida. La inscripción queda habilitada cuando la agencia revisa los datos y la documentación pedidos. Los requisitos los define la agencia según la actividad y el lugar."
+    },
+    {
+      "id": "V-126",
+      "slug": "aquasol-dia-de-parque-acuatico-2027-01",
+      "nombre": "Aquasol: día de parque acuático",
+      "destino": "Mar del Plata",
+      "pais": "Argentina",
+      "provincia": "Buenos Aires",
+      "region": "nacional",
+      "categorias": [
+        "parques"
+      ],
+      "fechaSalida": "2027-01-23",
+      "fechaRegreso": "2027-01-23",
+      "noches": 0,
+      "precio": 32000,
+      "moneda": "ARS",
+      "cupos": 30,
+      "inscripcionesAbiertas": true,
+      "transporte": "Micro de turismo ida y vuelta desde Mar del Plata",
+      "alojamiento": "",
+      "incluye": [
+        "Traslado ida y vuelta desde Mar del Plata",
+        "Entrada al parque",
+        "Coordinadores de WithYou durante toda la salida",
+        "Vianda de almuerzo y merienda",
+        "Seguro de pasajeros"
+      ],
+      "noIncluye": [
+        "Gastos personales",
+        "Compras en el parque"
+      ],
+      "itinerario": [],
+      "resumen": "Un día de piletas, toboganes y juegos de agua para chicos y chicas de 8 a 15 años, con traslado y coordinación.",
+      "descripcion": "Un día de piletas, toboganes y juegos de agua para chicos y chicas de 8 a 15 años, con traslado y coordinación. Las inscripciones se completan con los datos y la documentación que pide la salida.",
+      "imagen": "resort-piscina",
+      "galeria": [
+        "resort-piscina",
+        "mar-del-plata"
+      ],
+      "estado": "publicado",
+      "destacado": true,
+      "observaciones": "",
+      "modalidad": "menores",
+      "evento": {
+        "nombre": "Día de parque acuático",
+        "lugar": "Parque acuático Aquasol",
+        "hora": "10:15"
+      },
+      "puntosEncuentro": [
+        {
+          "lugar": "Rotonda del Faro (Av. Martínez de Hoz)",
+          "hora": "09:30"
+        },
+        {
+          "lugar": "Plaza Mitre (frente a la iglesia)",
+          "hora": "09:50"
+        },
+        {
+          "lugar": "Terminal de Ómnibus (sector charters)",
+          "hora": "10:10"
+        }
+      ],
+      "regreso": {
+        "salida": "18:00",
+        "llegada": "18:45",
+        "lugar": "Plaza Mitre y Terminal de Ómnibus"
+      },
+      "entrada": "incluida",
+      "diasLimitePago": 7,
+      "cronograma": [
+        {
+          "hora": "09:30",
+          "titulo": "Salida desde Mar del Plata",
+          "descripcion": ""
+        },
+        {
+          "hora": "10:15",
+          "titulo": "Llegada al parque",
+          "descripcion": "Explicación de las reglas de las piletas."
+        },
+        {
+          "hora": "13:00",
+          "titulo": "Almuerzo",
+          "descripcion": "Vianda incluida."
+        },
+        {
+          "hora": "18:00",
+          "titulo": "Regreso",
+          "descripcion": ""
+        },
+        {
+          "hora": "18:45",
+          "titulo": "Llegada",
+          "descripcion": "Los chicos se entregan solo a las personas autorizadas."
+        }
+      ],
+      "menores": {
+        "edadMin": 8,
+        "edadMax": 15,
+        "fechaLimite": "2027-01-15",
+        "acompanamiento": "coordinacion",
+        "coordinacion": "Un coordinador cada 6 chicos, además de los guardavidas del parque.",
+        "requisitos": [
+          {
+            "id": "rq-dni",
+            "nombre": "DNI del menor (frente y dorso)",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Identificación del pasajero para el seguro y el control de embarque (política de la agencia).",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-autorizacion",
+            "nombre": "Autorización firmada por madre, padre o tutor",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Política de la agencia para salidas sin la familia. Modelo de WithYou; si hace falta certificar la firma, lo confirma la asesoría legal.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-apto",
+            "nombre": "Ficha médica firmada",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Política de la agencia: la coordinación necesita saber cómo actuar ante una emergencia.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-obra-social",
+            "nombre": "Credencial de obra social o prepaga (copia)",
+            "obligatorio": false,
+            "pideA": "responsable",
+            "fuente": "Recomendado por la agencia para agilizar una atención médica.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-seguro",
+            "nombre": "Alta en el seguro de pasajeros",
+            "obligatorio": true,
+            "pideA": "agencia",
+            "fuente": "Póliza de la agencia: la gestiona WithYou con los datos de la inscripción.",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-6",
+            "nombre": "Apto físico para actividades acuáticas",
+            "obligatorio": true,
+            "pideA": "responsable",
+            "fuente": "Pedido del parque acuático para usar las piletas (a confirmar con el parque).",
+            "fechaLimite": ""
+          },
+          {
+            "id": "rq-7",
+            "nombre": "Autorización de uso de imagen",
+            "obligatorio": false,
+            "pideA": "responsable",
+            "fuente": "Política de la agencia para las fotos de la salida.",
+            "fechaLimite": ""
+          }
+        ]
+      },
+      "condiciones": "Precio por chico o chica, ida y vuelta desde Mar del Plata, en pesos argentinos. Se reserva con una seña del 30 % y el saldo se abona hasta 7 días antes de la salida. La inscripción queda habilitada cuando la agencia revisa los datos y la documentación pedidos. Los requisitos los define la agencia según la actividad y el lugar."
     }
   ],
   "pasajeros": [
@@ -12623,7 +13311,1170 @@
           "vinculo": "Madre",
           "pasajeroId": "P-0002"
         }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "María González",
+          "vinculo": "Madre",
+          "telefono": "11 6234-1188"
+        }
       ]
+    },
+    {
+      "id": "P-0232",
+      "nombre": "Emma",
+      "apellido": "Fernández",
+      "dni": "51.658.200",
+      "fechaNacimiento": "2019-05-14",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Jujuy 476 (La Perla)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Carolina Fernández",
+        "telefono": "223 485-5099",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-07",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Carolina Fernández",
+          "dni": "30.675.652",
+          "telefono": "223 485-5099",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Carolina Fernández",
+          "vinculo": "Madre",
+          "telefono": "223 485-5099"
+        },
+        {
+          "nombre": "Jorge Fernández",
+          "vinculo": "Abuelo",
+          "telefono": "223 685-6909"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-25",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0233",
+      "nombre": "Thiago",
+      "apellido": "Romero",
+      "dni": "56.048.549",
+      "fechaNacimiento": "2016-08-03",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Güemes 3255 (Don Bosco)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Sergio Romero",
+        "telefono": "223 659-3181",
+        "vinculo": "Padre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-05",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Sergio Romero",
+          "dni": "35.074.640",
+          "telefono": "223 659-3181",
+          "email": "",
+          "vinculo": "Padre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Sergio Romero",
+          "vinculo": "Padre",
+          "telefono": "223 659-3181"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-06",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0234",
+      "nombre": "Mía",
+      "apellido": "Castro",
+      "dni": "54.781.697",
+      "fechaNacimiento": "2018-11-21",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Jujuy 1591 (Constitución)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Andrea Castro",
+        "telefono": "223 616-4865",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-10-29",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Andrea Castro",
+          "dni": "36.023.582",
+          "telefono": "223 616-4865",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Andrea Castro",
+          "vinculo": "Madre",
+          "telefono": "223 616-4865"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-29",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0235",
+      "nombre": "Lautaro",
+      "apellido": "Gómez",
+      "dni": "53.639.492",
+      "fechaNacimiento": "2014-04-09",
+      "telefono": "",
+      "email": "",
+      "domicilio": "San Luis 1320 (Constitución)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Verónica Gómez",
+        "telefono": "223 511-7109",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-14",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Verónica Gómez",
+          "dni": "28.646.503",
+          "telefono": "223 511-7109",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Verónica Gómez",
+          "vinculo": "Madre",
+          "telefono": "223 511-7109"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-03",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0236",
+      "nombre": "Olivia",
+      "apellido": "Pereyra",
+      "dni": "54.829.258",
+      "fechaNacimiento": "2020-09-30",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Colón 2950 (La Perla)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "",
+        "telefono": "",
+        "vinculo": ""
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-30",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Natalia Pereyra",
+          "dni": "31.108.258",
+          "telefono": "223 478-1891",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ]
+    },
+    {
+      "id": "P-0237",
+      "nombre": "Benjamín",
+      "apellido": "González",
+      "dni": "50.398.881",
+      "fechaNacimiento": "2017-06-18",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Calle 7 1234",
+      "localidad": "La Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "María González",
+        "telefono": "11 6234-1188",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-08",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "María González",
+          "dni": "34.112.908",
+          "telefono": "11 6234-1188",
+          "email": "maria.gonzalez@ejemplo.com",
+          "vinculo": "Madre",
+          "pasajeroId": "P-0002"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "María González",
+          "vinculo": "Madre",
+          "telefono": "11 6234-1188"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-10",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0238",
+      "nombre": "Martín",
+      "apellido": "Díaz",
+      "dni": "29.355.931",
+      "fechaNacimiento": "1981-02-11",
+      "telefono": "223 525-7448",
+      "email": "martin.diaz238@ejemplo.com",
+      "domicilio": "Alem 333 (Constitución)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Florencia Díaz",
+        "telefono": "11 4905-8521",
+        "vinculo": "Hijo/a"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-27",
+      "estado": "confirmado"
+    },
+    {
+      "id": "P-0239",
+      "nombre": "Felipe",
+      "apellido": "Díaz",
+      "dni": "53.175.730",
+      "fechaNacimiento": "2015-10-02",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Alem 2513 (Playa Grande)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Martín Díaz",
+        "telefono": "223 525-7448",
+        "vinculo": "Padre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-10-11",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Martín Díaz",
+          "dni": "29.355.931",
+          "telefono": "223 525-7448",
+          "email": "martin.diaz238@ejemplo.com",
+          "vinculo": "Padre",
+          "pasajeroId": "P-0238"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Martín Díaz",
+          "vinculo": "Padre",
+          "telefono": "223 525-7448"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-05",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0240",
+      "nombre": "Valentín",
+      "apellido": "Sosa",
+      "dni": "54.639.065",
+      "fechaNacimiento": "2012-07-25",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Independencia 2925 (Los Troncos)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Gustavo Sosa",
+        "telefono": "223 455-0209",
+        "vinculo": "Padre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-20",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Gustavo Sosa",
+          "dni": "32.168.499",
+          "telefono": "223 455-0209",
+          "email": "",
+          "vinculo": "Padre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Gustavo Sosa",
+          "vinculo": "Padre",
+          "telefono": "223 455-0209"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-29",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0241",
+      "nombre": "Lola",
+      "apellido": "Pérez",
+      "dni": "53.458.003",
+      "fechaNacimiento": "2015-06-09",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Rivadavia 3154 (Centro)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Daniela Pérez",
+        "telefono": "223 691-8177",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-10-05",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Daniela Pérez",
+          "dni": "27.283.876",
+          "telefono": "223 691-8177",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Daniela Pérez",
+          "vinculo": "Madre",
+          "telefono": "223 691-8177"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-01",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0242",
+      "nombre": "Bruno",
+      "apellido": "López",
+      "dni": "54.729.579",
+      "fechaNacimiento": "2019-12-07",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Rivadavia 1998 (Don Bosco)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Valentina López",
+        "telefono": "223 648-8867",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-05",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Valentina López",
+          "dni": "24.124.526",
+          "telefono": "223 648-8867",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Valentina López",
+          "vinculo": "Madre",
+          "telefono": "223 648-8867"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-26",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0243",
+      "nombre": "Catalina",
+      "apellido": "Sánchez",
+      "dni": "55.308.413",
+      "fechaNacimiento": "2017-11-01",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Independencia 4351 (Playa Grande)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Agustina Sánchez",
+        "telefono": "223 699-4002",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-10-03",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Agustina Sánchez",
+          "dni": "35.241.212",
+          "telefono": "223 699-4002",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Agustina Sánchez",
+          "vinculo": "Madre",
+          "telefono": "223 699-4002"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-08",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0244",
+      "nombre": "Simón",
+      "apellido": "Rodríguez",
+      "dni": "52.921.466",
+      "fechaNacimiento": "2020-05-17",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Güemes 4115 (Centro)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "María Rodríguez",
+        "telefono": "223 632-0046",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-07",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "María Rodríguez",
+          "dni": "27.313.588",
+          "telefono": "223 632-0046",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "María Rodríguez",
+          "vinculo": "Madre",
+          "telefono": "223 632-0046"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-25",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0245",
+      "nombre": "Renata",
+      "apellido": "Navarro",
+      "dni": "55.168.575",
+      "fechaNacimiento": "2019-11-04",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Jujuy 4209 (Constitución)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Mariana Navarro",
+        "telefono": "223 532-5139",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-07",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Mariana Navarro",
+          "dni": "31.170.042",
+          "telefono": "223 532-5139",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Mariana Navarro",
+          "vinculo": "Madre",
+          "telefono": "223 532-5139"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-25",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0246",
+      "nombre": "Ignacio",
+      "apellido": "Ortiz",
+      "dni": "52.667.382",
+      "fechaNacimiento": "2018-10-16",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Constitución 2790 (Punta Mogotes)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Verónica Ortiz",
+        "telefono": "223 634-6162",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-01",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Verónica Ortiz",
+          "dni": "31.471.418",
+          "telefono": "223 634-6162",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Verónica Ortiz",
+          "vinculo": "Madre",
+          "telefono": "223 634-6162"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-25",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0247",
+      "nombre": "Martina",
+      "apellido": "Rodríguez",
+      "dni": "53.329.206",
+      "fechaNacimiento": "2014-06-24",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Constitución 688 (Punta Mogotes)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Daniela Rodríguez",
+        "telefono": "223 584-4512",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-29",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Daniela Rodríguez",
+          "dni": "35.684.742",
+          "telefono": "223 584-4512",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Daniela Rodríguez",
+          "vinculo": "Madre",
+          "telefono": "223 584-4512"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-22",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0248",
+      "nombre": "Tobías",
+      "apellido": "Silva",
+      "dni": "56.323.959",
+      "fechaNacimiento": "2020-04-06",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Güemes 3882 (San José)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Julieta Silva",
+        "telefono": "223 511-2255",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-17",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Julieta Silva",
+          "dni": "33.795.651",
+          "telefono": "223 511-2255",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Julieta Silva",
+          "vinculo": "Madre",
+          "telefono": "223 511-2255"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-03",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0249",
+      "nombre": "Camila",
+      "apellido": "Ruiz",
+      "dni": "52.933.925",
+      "fechaNacimiento": "2014-03-19",
+      "telefono": "",
+      "email": "",
+      "domicilio": "San Luis 1426 (Punta Mogotes)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Paula Ruiz",
+        "telefono": "223 615-7389",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-13",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Paula Ruiz",
+          "dni": "28.925.495",
+          "telefono": "223 615-7389",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Paula Ruiz",
+          "vinculo": "Madre",
+          "telefono": "223 615-7389"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-29",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0250",
+      "nombre": "Bautista",
+      "apellido": "Medina",
+      "dni": "50.373.328",
+      "fechaNacimiento": "2017-12-05",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Luro 4339 (Chauvín)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Ramiro Medina",
+        "telefono": "223 567-1356",
+        "vinculo": "Padre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-10",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Ramiro Medina",
+          "dni": "24.271.821",
+          "telefono": "223 567-1356",
+          "email": "",
+          "vinculo": "Padre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Ramiro Medina",
+          "vinculo": "Padre",
+          "telefono": "223 567-1356"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-04",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0251",
+      "nombre": "Julieta",
+      "apellido": "Torres",
+      "dni": "52.029.856",
+      "fechaNacimiento": "2013-08-28",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Córdoba 3259 (La Perla)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Silvana Torres",
+        "telefono": "223 635-4830",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-27",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Silvana Torres",
+          "dni": "25.099.823",
+          "telefono": "223 635-4830",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Silvana Torres",
+          "vinculo": "Madre",
+          "telefono": "223 635-4830"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-30",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0252",
+      "nombre": "Joaquina",
+      "apellido": "Vega",
+      "dni": "55.535.703",
+      "fechaNacimiento": "2016-02-14",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Alem 3162 (Centro)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "",
+        "telefono": "",
+        "vinculo": ""
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-09",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Federico Vega",
+          "dni": "26.401.844",
+          "telefono": "223 531-1181",
+          "email": "",
+          "vinculo": "Padre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Federico Vega",
+          "vinculo": "Padre",
+          "telefono": "223 531-1181"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-04",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0253",
+      "nombre": "Ignacio",
+      "apellido": "Rodríguez",
+      "dni": "53.780.904",
+      "fechaNacimiento": "2012-10-03",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Güemes 2613 (San José)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Graciela Rodríguez",
+        "telefono": "223 643-9544",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-18",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Graciela Rodríguez",
+          "dni": "25.435.774",
+          "telefono": "223 643-9544",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Graciela Rodríguez",
+          "vinculo": "Madre",
+          "telefono": "223 643-9544"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-29",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0254",
+      "nombre": "Martina",
+      "apellido": "Ruiz",
+      "dni": "53.125.105",
+      "fechaNacimiento": "2012-02-21",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Luro 4056 (Don Bosco)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Laura Ruiz",
+        "telefono": "223 491-6709",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-09",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Laura Ruiz",
+          "dni": "28.612.633",
+          "telefono": "223 491-6709",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Laura Ruiz",
+          "vinculo": "Madre",
+          "telefono": "223 491-6709"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-02",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0255",
+      "nombre": "Tobías",
+      "apellido": "Fernández",
+      "dni": "56.576.763",
+      "fechaNacimiento": "2016-06-11",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Rivadavia 4498 (San José)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Laura Fernández",
+        "telefono": "223 417-1896",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-13",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Laura Fernández",
+          "dni": "29.272.198",
+          "telefono": "223 417-1896",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Laura Fernández",
+          "vinculo": "Madre",
+          "telefono": "223 417-1896"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-08",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0256",
+      "nombre": "Alma",
+      "apellido": "Torres",
+      "dni": "52.350.811",
+      "fechaNacimiento": "2018-03-25",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Av. Luro 2126 (Centro)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Mariana Torres",
+        "telefono": "223 480-3734",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-09-30",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Mariana Torres",
+          "dni": "28.373.195",
+          "telefono": "223 480-3734",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Mariana Torres",
+          "vinculo": "Madre",
+          "telefono": "223 480-3734"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-25",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0257",
+      "nombre": "Santino",
+      "apellido": "Silva",
+      "dni": "56.776.418",
+      "fechaNacimiento": "2012-08-24",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Güemes 3399 (Punta Mogotes)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Lorena Silva",
+        "telefono": "223 685-6357",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-10-17",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Lorena Silva",
+          "dni": "30.189.645",
+          "telefono": "223 685-6357",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Lorena Silva",
+          "vinculo": "Madre",
+          "telefono": "223 685-6357"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-12-03",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
+    },
+    {
+      "id": "P-0258",
+      "nombre": "Delfina",
+      "apellido": "Herrera",
+      "dni": "52.246.923",
+      "fechaNacimiento": "2016-03-02",
+      "telefono": "",
+      "email": "",
+      "domicilio": "Güemes 1110 (Punta Mogotes)",
+      "localidad": "Mar del Plata",
+      "provincia": "Buenos Aires",
+      "contactoEmergencia": {
+        "nombre": "Florencia Herrera",
+        "telefono": "223 667-6631",
+        "vinculo": "Madre"
+      },
+      "observaciones": "",
+      "fechaAlta": "2026-11-16",
+      "estado": "confirmado",
+      "representantes": [
+        {
+          "nombre": "Florencia Herrera",
+          "dni": "31.045.300",
+          "telefono": "223 667-6631",
+          "email": "",
+          "vinculo": "Madre"
+        }
+      ],
+      "autorizadosRetiro": [
+        {
+          "nombre": "Florencia Herrera",
+          "vinculo": "Madre",
+          "telefono": "223 667-6631"
+        }
+      ],
+      "salud": {
+        "declarada": true,
+        "fecha": "2026-11-24",
+        "alergias": "",
+        "medicacion": "",
+        "cuidados": "",
+        "cobertura": "Obra social provincial (dato ficticio)"
+      }
     }
   ],
   "consultas": [
@@ -18950,6 +20801,489 @@
       "observaciones": "",
       "responsableId": "P-0002",
       "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0435",
+      "pasajeroId": "P-0232",
+      "viajeId": "V-125",
+      "fecha": "2026-12-02",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-10",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0436",
+      "pasajeroId": "P-0233",
+      "viajeId": "V-125",
+      "fecha": "2026-11-21",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0437",
+      "pasajeroId": "P-0234",
+      "viajeId": "V-125",
+      "fecha": "2026-11-22",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0438",
+      "pasajeroId": "P-0235",
+      "viajeId": "V-125",
+      "fecha": "2026-11-24",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0439",
+      "pasajeroId": "P-0236",
+      "viajeId": "V-125",
+      "fecha": "2026-12-11",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "pre_reservado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0440",
+      "pasajeroId": "P-0237",
+      "viajeId": "V-125",
+      "fecha": "2026-11-13",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0441",
+      "pasajeroId": "P-0238",
+      "viajeId": "V-125",
+      "fecha": "2026-11-30",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "Acompaña a su hijo Felipe (reserva aparte).",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0442",
+      "pasajeroId": "P-0239",
+      "viajeId": "V-125",
+      "fecha": "2026-12-03",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "familiar",
+      "responsableId": "P-0238",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0443",
+      "pasajeroId": "P-0240",
+      "viajeId": "V-125",
+      "fecha": "2026-11-30",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0444",
+      "pasajeroId": "P-0241",
+      "viajeId": "V-125",
+      "fecha": "2026-12-06",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-08",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0445",
+      "pasajeroId": "P-0242",
+      "viajeId": "V-125",
+      "fecha": "2026-12-05",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0446",
+      "pasajeroId": "P-0243",
+      "viajeId": "V-125",
+      "fecha": "2026-12-06",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0447",
+      "pasajeroId": "P-0244",
+      "viajeId": "V-125",
+      "fecha": "2026-11-17",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-11",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0448",
+      "pasajeroId": "P-0245",
+      "viajeId": "V-125",
+      "fecha": "2026-11-12",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0449",
+      "pasajeroId": "P-0246",
+      "viajeId": "V-125",
+      "fecha": "2026-11-22",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0450",
+      "pasajeroId": "P-0247",
+      "viajeId": "V-125",
+      "fecha": "2026-11-21",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0451",
+      "pasajeroId": "P-0248",
+      "viajeId": "V-125",
+      "fecha": "2026-11-23",
+      "importe": 48000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 2
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-08",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0452",
+      "pasajeroId": "P-0249",
+      "viajeId": "V-126",
+      "fecha": "2026-11-19",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-09",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0453",
+      "pasajeroId": "P-0231",
+      "viajeId": "V-126",
+      "fecha": "2026-11-20",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0454",
+      "pasajeroId": "P-0250",
+      "viajeId": "V-126",
+      "fecha": "2026-12-02",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0455",
+      "pasajeroId": "P-0251",
+      "viajeId": "V-126",
+      "fecha": "2026-11-24",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0456",
+      "pasajeroId": "P-0252",
+      "viajeId": "V-126",
+      "fecha": "2026-11-14",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0457",
+      "pasajeroId": "P-0253",
+      "viajeId": "V-126",
+      "fecha": "2026-11-18",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0458",
+      "pasajeroId": "P-0254",
+      "viajeId": "V-126",
+      "fecha": "2026-12-04",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0459",
+      "pasajeroId": "P-0255",
+      "viajeId": "V-126",
+      "fecha": "2026-11-27",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-08",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
+    },
+    {
+      "id": "R-0460",
+      "pasajeroId": "P-0256",
+      "viajeId": "V-126",
+      "fecha": "2026-11-23",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Plaza Mitre (frente a la iglesia)"
+    },
+    {
+      "id": "R-0461",
+      "pasajeroId": "P-0257",
+      "viajeId": "V-126",
+      "fecha": "2026-11-18",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "puntoEncuentro": "Terminal de Ómnibus (sector charters)"
+    },
+    {
+      "id": "R-0462",
+      "pasajeroId": "P-0258",
+      "viajeId": "V-126",
+      "fecha": "2026-11-14",
+      "importe": 32000,
+      "moneda": "ARS",
+      "estado": "confirmado",
+      "plan": {
+        "senia": 30,
+        "cuotas": 1
+      },
+      "observaciones": "",
+      "acompanamiento": "coordinacion",
+      "habilitacion": {
+        "estado": "habilitada",
+        "fecha": "2026-12-11",
+        "por": "Administración"
+      },
+      "puntoEncuentro": "Rotonda del Faro (Av. Martínez de Hoz)"
     }
   ],
   "cuotas": [
@@ -30480,6 +32814,526 @@
       "concepto": "Cuota 1 de 1",
       "vencimiento": "2026-12-24",
       "importe": 41000
+    },
+    {
+      "id": "Q-1442",
+      "reservaId": "R-0435",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-02",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1443",
+      "reservaId": "R-0435",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-02",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1444",
+      "reservaId": "R-0436",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-21",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1445",
+      "reservaId": "R-0436",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-21",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1446",
+      "reservaId": "R-0436",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-21",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1447",
+      "reservaId": "R-0437",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-22",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1448",
+      "reservaId": "R-0437",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-22",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1449",
+      "reservaId": "R-0437",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-22",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1450",
+      "reservaId": "R-0438",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-24",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1451",
+      "reservaId": "R-0438",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-24",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1452",
+      "reservaId": "R-0438",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-24",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1453",
+      "reservaId": "R-0439",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-11",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1454",
+      "reservaId": "R-0439",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-11",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1455",
+      "reservaId": "R-0440",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-13",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1456",
+      "reservaId": "R-0440",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-13",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1457",
+      "reservaId": "R-0440",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-13",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1458",
+      "reservaId": "R-0441",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-30",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1459",
+      "reservaId": "R-0441",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-30",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1460",
+      "reservaId": "R-0442",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-03",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1461",
+      "reservaId": "R-0442",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-03",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1462",
+      "reservaId": "R-0443",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-30",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1463",
+      "reservaId": "R-0443",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-30",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1464",
+      "reservaId": "R-0444",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-06",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1465",
+      "reservaId": "R-0444",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-06",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1466",
+      "reservaId": "R-0445",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-05",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1467",
+      "reservaId": "R-0445",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-05",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1468",
+      "reservaId": "R-0446",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-06",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1469",
+      "reservaId": "R-0446",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-06",
+      "importe": 34000
+    },
+    {
+      "id": "Q-1470",
+      "reservaId": "R-0447",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-17",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1471",
+      "reservaId": "R-0447",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-17",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1472",
+      "reservaId": "R-0447",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-17",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1473",
+      "reservaId": "R-0448",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-12",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1474",
+      "reservaId": "R-0448",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-12",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1475",
+      "reservaId": "R-0448",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-12",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1476",
+      "reservaId": "R-0449",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-22",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1477",
+      "reservaId": "R-0449",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-22",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1478",
+      "reservaId": "R-0449",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-22",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1479",
+      "reservaId": "R-0450",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-21",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1480",
+      "reservaId": "R-0450",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-21",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1481",
+      "reservaId": "R-0450",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-21",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1482",
+      "reservaId": "R-0451",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-23",
+      "importe": 14000
+    },
+    {
+      "id": "Q-1483",
+      "reservaId": "R-0451",
+      "numero": 1,
+      "concepto": "Cuota 1 de 2",
+      "vencimiento": "2026-12-23",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1484",
+      "reservaId": "R-0451",
+      "numero": 2,
+      "concepto": "Cuota 2 de 2",
+      "vencimiento": "2027-01-23",
+      "importe": 17000
+    },
+    {
+      "id": "Q-1485",
+      "reservaId": "R-0452",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-19",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1486",
+      "reservaId": "R-0452",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-19",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1487",
+      "reservaId": "R-0453",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-20",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1488",
+      "reservaId": "R-0453",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-20",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1489",
+      "reservaId": "R-0454",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-02",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1490",
+      "reservaId": "R-0454",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-02",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1491",
+      "reservaId": "R-0455",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-24",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1492",
+      "reservaId": "R-0455",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-24",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1493",
+      "reservaId": "R-0456",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-14",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1494",
+      "reservaId": "R-0456",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-14",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1495",
+      "reservaId": "R-0457",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-18",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1496",
+      "reservaId": "R-0457",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-18",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1497",
+      "reservaId": "R-0458",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-12-04",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1498",
+      "reservaId": "R-0458",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2027-01-04",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1499",
+      "reservaId": "R-0459",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-27",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1500",
+      "reservaId": "R-0459",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-27",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1501",
+      "reservaId": "R-0460",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-23",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1502",
+      "reservaId": "R-0460",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-23",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1503",
+      "reservaId": "R-0461",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-18",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1504",
+      "reservaId": "R-0461",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-18",
+      "importe": 22000
+    },
+    {
+      "id": "Q-1505",
+      "reservaId": "R-0462",
+      "numero": 0,
+      "concepto": "Seña",
+      "vencimiento": "2026-11-14",
+      "importe": 10000
+    },
+    {
+      "id": "Q-1506",
+      "reservaId": "R-0462",
+      "numero": 1,
+      "concepto": "Cuota 1 de 1",
+      "vencimiento": "2026-12-14",
+      "importe": 22000
     }
   ],
   "pagos": [
@@ -38691,6 +41545,316 @@
       "importe": 17000,
       "medio": "Transferencia",
       "comprobante": "CMP-404291",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0822",
+      "reservaId": "R-0435",
+      "cuotaId": "Q-1442",
+      "fecha": "2026-12-02",
+      "importe": 14000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-937149",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0823",
+      "reservaId": "R-0435",
+      "cuotaId": "Q-1443",
+      "fecha": "2026-12-07",
+      "importe": 34000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-279831",
+      "observaciones": "Cuota 1 de 1"
+    },
+    {
+      "id": "PG-0824",
+      "reservaId": "R-0436",
+      "cuotaId": "Q-1444",
+      "fecha": "2026-11-21",
+      "importe": 14000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-876374",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0825",
+      "reservaId": "R-0437",
+      "cuotaId": "Q-1447",
+      "fecha": "2026-11-22",
+      "importe": 14000,
+      "medio": "Mercado Pago",
+      "comprobante": "CMP-954040",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0826",
+      "reservaId": "R-0438",
+      "cuotaId": "Q-1450",
+      "fecha": "2026-11-24",
+      "importe": 14000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-846673",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0827",
+      "reservaId": "R-0439",
+      "cuotaId": "Q-1453",
+      "fecha": "2026-12-11",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-155245",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0828",
+      "reservaId": "R-0440",
+      "cuotaId": "Q-1455",
+      "fecha": "2026-11-13",
+      "importe": 14000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-504367",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0829",
+      "reservaId": "R-0441",
+      "cuotaId": "Q-1458",
+      "fecha": "2026-11-30",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-558886",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0830",
+      "reservaId": "R-0442",
+      "cuotaId": "Q-1460",
+      "fecha": "2026-12-03",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-676426",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0831",
+      "reservaId": "R-0443",
+      "cuotaId": "Q-1462",
+      "fecha": "2026-11-30",
+      "importe": 14000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-426113",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0832",
+      "reservaId": "R-0444",
+      "cuotaId": "Q-1464",
+      "fecha": "2026-12-06",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-642797",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0833",
+      "reservaId": "R-0445",
+      "cuotaId": "Q-1466",
+      "fecha": "2026-12-05",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-480854",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0834",
+      "reservaId": "R-0446",
+      "cuotaId": "Q-1468",
+      "fecha": "2026-12-06",
+      "importe": 14000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-929739",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0835",
+      "reservaId": "R-0447",
+      "cuotaId": "Q-1470",
+      "fecha": "2026-11-17",
+      "importe": 14000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-866180",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0836",
+      "reservaId": "R-0448",
+      "cuotaId": "Q-1473",
+      "fecha": "2026-11-12",
+      "importe": 14000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-940436",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0837",
+      "reservaId": "R-0448",
+      "cuotaId": "Q-1474",
+      "fecha": "2026-12-11",
+      "importe": 17000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-497032",
+      "observaciones": "Cuota 1 de 2"
+    },
+    {
+      "id": "PG-0838",
+      "reservaId": "R-0449",
+      "cuotaId": "Q-1476",
+      "fecha": "2026-11-22",
+      "importe": 14000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-506218",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0839",
+      "reservaId": "R-0450",
+      "cuotaId": "Q-1479",
+      "fecha": "2026-11-21",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-418263",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0840",
+      "reservaId": "R-0451",
+      "cuotaId": "Q-1482",
+      "fecha": "2026-11-23",
+      "importe": 14000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-388684",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0841",
+      "reservaId": "R-0452",
+      "cuotaId": "Q-1485",
+      "fecha": "2026-11-19",
+      "importe": 10000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-666090",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0842",
+      "reservaId": "R-0452",
+      "cuotaId": "Q-1486",
+      "fecha": "2026-12-04",
+      "importe": 22000,
+      "medio": "Mercado Pago",
+      "comprobante": "CMP-481342",
+      "observaciones": "Cuota 1 de 1"
+    },
+    {
+      "id": "PG-0843",
+      "reservaId": "R-0453",
+      "cuotaId": "Q-1487",
+      "fecha": "2026-11-20",
+      "importe": 10000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-749918",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0844",
+      "reservaId": "R-0454",
+      "cuotaId": "Q-1489",
+      "fecha": "2026-12-02",
+      "importe": 10000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-509403",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0845",
+      "reservaId": "R-0455",
+      "cuotaId": "Q-1491",
+      "fecha": "2026-11-24",
+      "importe": 10000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-429802",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0846",
+      "reservaId": "R-0456",
+      "cuotaId": "Q-1493",
+      "fecha": "2026-11-14",
+      "importe": 10000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-719596",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0847",
+      "reservaId": "R-0457",
+      "cuotaId": "Q-1495",
+      "fecha": "2026-11-18",
+      "importe": 10000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-663583",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0848",
+      "reservaId": "R-0458",
+      "cuotaId": "Q-1497",
+      "fecha": "2026-12-04",
+      "importe": 10000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-796619",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0849",
+      "reservaId": "R-0459",
+      "cuotaId": "Q-1499",
+      "fecha": "2026-11-27",
+      "importe": 10000,
+      "medio": "Efectivo",
+      "comprobante": "CMP-892536",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0850",
+      "reservaId": "R-0460",
+      "cuotaId": "Q-1501",
+      "fecha": "2026-11-23",
+      "importe": 10000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-453311",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0851",
+      "reservaId": "R-0461",
+      "cuotaId": "Q-1503",
+      "fecha": "2026-11-18",
+      "importe": 10000,
+      "medio": "Transferencia",
+      "comprobante": "CMP-487374",
+      "observaciones": "Seña"
+    },
+    {
+      "id": "PG-0852",
+      "reservaId": "R-0462",
+      "cuotaId": "Q-1505",
+      "fecha": "2026-11-14",
+      "importe": 10000,
+      "medio": "Tarjeta de crédito",
+      "comprobante": "CMP-177061",
       "observaciones": "Seña"
     }
   ],
@@ -47509,6 +50673,1912 @@
       "vencimiento": null,
       "actualizado": "2026-11-24",
       "observaciones": ""
+    },
+    {
+      "id": "D-0800",
+      "pasajeroId": "P-0232",
+      "reservaId": "R-0435",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0801",
+      "pasajeroId": "P-0232",
+      "reservaId": "R-0435",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-08",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0802",
+      "pasajeroId": "P-0232",
+      "reservaId": "R-0435",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-06",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0803",
+      "pasajeroId": "P-0232",
+      "reservaId": "R-0435",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "no_corresponde",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-05",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0804",
+      "pasajeroId": "P-0232",
+      "reservaId": "R-0435",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0805",
+      "pasajeroId": "P-0233",
+      "reservaId": "R-0436",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0806",
+      "pasajeroId": "P-0233",
+      "reservaId": "R-0436",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0807",
+      "pasajeroId": "P-0233",
+      "reservaId": "R-0436",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0808",
+      "pasajeroId": "P-0233",
+      "reservaId": "R-0436",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0809",
+      "pasajeroId": "P-0233",
+      "reservaId": "R-0436",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0810",
+      "pasajeroId": "P-0234",
+      "reservaId": "R-0437",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "pendiente",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0811",
+      "pasajeroId": "P-0234",
+      "reservaId": "R-0437",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0812",
+      "pasajeroId": "P-0234",
+      "reservaId": "R-0437",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0813",
+      "pasajeroId": "P-0234",
+      "reservaId": "R-0437",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0814",
+      "pasajeroId": "P-0234",
+      "reservaId": "R-0437",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0815",
+      "pasajeroId": "P-0235",
+      "reservaId": "R-0438",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0816",
+      "pasajeroId": "P-0235",
+      "reservaId": "R-0438",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-28",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0817",
+      "pasajeroId": "P-0235",
+      "reservaId": "R-0438",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "rechazada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-30",
+      "observaciones": "La ficha médica está sin firmar del profesional: hay que enviar una nueva."
+    },
+    {
+      "id": "D-0818",
+      "pasajeroId": "P-0235",
+      "reservaId": "R-0438",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0819",
+      "pasajeroId": "P-0235",
+      "reservaId": "R-0438",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0820",
+      "pasajeroId": "P-0236",
+      "reservaId": "R-0439",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "no_solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0821",
+      "pasajeroId": "P-0236",
+      "reservaId": "R-0439",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "no_solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0822",
+      "pasajeroId": "P-0236",
+      "reservaId": "R-0439",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "no_solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0823",
+      "pasajeroId": "P-0236",
+      "reservaId": "R-0439",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "no_solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0824",
+      "pasajeroId": "P-0236",
+      "reservaId": "R-0439",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "pendiente",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0825",
+      "pasajeroId": "P-0237",
+      "reservaId": "R-0440",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-17",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0826",
+      "pasajeroId": "P-0237",
+      "reservaId": "R-0440",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "recibida",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-19",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0827",
+      "pasajeroId": "P-0237",
+      "reservaId": "R-0440",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "recibida",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0828",
+      "pasajeroId": "P-0237",
+      "reservaId": "R-0440",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "recibida",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-15",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0829",
+      "pasajeroId": "P-0237",
+      "reservaId": "R-0440",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-15",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0830",
+      "pasajeroId": "P-0238",
+      "reservaId": "R-0441",
+      "tipo": "DNI",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-20",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0831",
+      "pasajeroId": "P-0238",
+      "reservaId": "R-0441",
+      "tipo": "Comprobante de seña",
+      "estado": "verificada",
+      "fechaLimite": null,
+      "vencimiento": null,
+      "actualizado": "2026-11-30",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0832",
+      "pasajeroId": "P-0239",
+      "reservaId": "R-0442",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-04",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0833",
+      "pasajeroId": "P-0239",
+      "reservaId": "R-0442",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-04",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0834",
+      "pasajeroId": "P-0239",
+      "reservaId": "R-0442",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-05",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0835",
+      "pasajeroId": "P-0239",
+      "reservaId": "R-0442",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "no_corresponde",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0836",
+      "pasajeroId": "P-0239",
+      "reservaId": "R-0442",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0837",
+      "pasajeroId": "P-0240",
+      "reservaId": "R-0443",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-03",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0838",
+      "pasajeroId": "P-0240",
+      "reservaId": "R-0443",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-02",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0839",
+      "pasajeroId": "P-0240",
+      "reservaId": "R-0443",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "en_revision",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-02",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0840",
+      "pasajeroId": "P-0240",
+      "reservaId": "R-0443",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-04",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0841",
+      "pasajeroId": "P-0240",
+      "reservaId": "R-0443",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-03",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0842",
+      "pasajeroId": "P-0241",
+      "reservaId": "R-0444",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-08",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0843",
+      "pasajeroId": "P-0241",
+      "reservaId": "R-0444",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0844",
+      "pasajeroId": "P-0241",
+      "reservaId": "R-0444",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0845",
+      "pasajeroId": "P-0241",
+      "reservaId": "R-0444",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-11",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0846",
+      "pasajeroId": "P-0241",
+      "reservaId": "R-0444",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0847",
+      "pasajeroId": "P-0242",
+      "reservaId": "R-0445",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-10",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0848",
+      "pasajeroId": "P-0242",
+      "reservaId": "R-0445",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "solicitada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-09",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0849",
+      "pasajeroId": "P-0242",
+      "reservaId": "R-0445",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-10",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0850",
+      "pasajeroId": "P-0242",
+      "reservaId": "R-0445",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-08",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0851",
+      "pasajeroId": "P-0242",
+      "reservaId": "R-0445",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-11",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0852",
+      "pasajeroId": "P-0243",
+      "reservaId": "R-0446",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "recibida",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-12",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0853",
+      "pasajeroId": "P-0243",
+      "reservaId": "R-0446",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-10",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0854",
+      "pasajeroId": "P-0243",
+      "reservaId": "R-0446",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-11",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0855",
+      "pasajeroId": "P-0243",
+      "reservaId": "R-0446",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-09",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0856",
+      "pasajeroId": "P-0243",
+      "reservaId": "R-0446",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-12-09",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0857",
+      "pasajeroId": "P-0244",
+      "reservaId": "R-0447",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0858",
+      "pasajeroId": "P-0244",
+      "reservaId": "R-0447",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0859",
+      "pasajeroId": "P-0244",
+      "reservaId": "R-0447",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0860",
+      "pasajeroId": "P-0244",
+      "reservaId": "R-0447",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "no_corresponde",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0861",
+      "pasajeroId": "P-0244",
+      "reservaId": "R-0447",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0862",
+      "pasajeroId": "P-0245",
+      "reservaId": "R-0448",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-16",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0863",
+      "pasajeroId": "P-0245",
+      "reservaId": "R-0448",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-13",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0864",
+      "pasajeroId": "P-0245",
+      "reservaId": "R-0448",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "observada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-17",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0865",
+      "pasajeroId": "P-0245",
+      "reservaId": "R-0448",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-16",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0866",
+      "pasajeroId": "P-0245",
+      "reservaId": "R-0448",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-17",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0867",
+      "pasajeroId": "P-0246",
+      "reservaId": "R-0449",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0868",
+      "pasajeroId": "P-0246",
+      "reservaId": "R-0449",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0869",
+      "pasajeroId": "P-0246",
+      "reservaId": "R-0449",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0870",
+      "pasajeroId": "P-0246",
+      "reservaId": "R-0449",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0871",
+      "pasajeroId": "P-0246",
+      "reservaId": "R-0449",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0872",
+      "pasajeroId": "P-0247",
+      "reservaId": "R-0450",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0873",
+      "pasajeroId": "P-0247",
+      "reservaId": "R-0450",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0874",
+      "pasajeroId": "P-0247",
+      "reservaId": "R-0450",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0875",
+      "pasajeroId": "P-0247",
+      "reservaId": "R-0450",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0876",
+      "pasajeroId": "P-0247",
+      "reservaId": "R-0450",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "pendiente",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0877",
+      "pasajeroId": "P-0248",
+      "reservaId": "R-0451",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0878",
+      "pasajeroId": "P-0248",
+      "reservaId": "R-0451",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0879",
+      "pasajeroId": "P-0248",
+      "reservaId": "R-0451",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0880",
+      "pasajeroId": "P-0248",
+      "reservaId": "R-0451",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0881",
+      "pasajeroId": "P-0248",
+      "reservaId": "R-0451",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-02-12",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0882",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0883",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0884",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-21",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0885",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0886",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0887",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0888",
+      "pasajeroId": "P-0249",
+      "reservaId": "R-0452",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0889",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0890",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "observada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": "Falta la aclaración de la firma y el número de documento de quien firma."
+    },
+    {
+      "id": "D-0891",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0892",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0893",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0894",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "no_solicitada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0895",
+      "pasajeroId": "P-0231",
+      "reservaId": "R-0453",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "no_solicitada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-21",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0896",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-08",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0897",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-06",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0898",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0899",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-03",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0900",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0901",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "vencida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-03",
+      "observaciones": "El apto físico tiene más de un año: hay que renovarlo."
+    },
+    {
+      "id": "D-0902",
+      "pasajeroId": "P-0250",
+      "reservaId": "R-0454",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-05",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0903",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "en_revision",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-28",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0904",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "recibida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-25",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0905",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "recibida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-28",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0906",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "recibida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0907",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0908",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "recibida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-28",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0909",
+      "pasajeroId": "P-0251",
+      "reservaId": "R-0455",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "recibida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0910",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0911",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0912",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0913",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-19",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0914",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-15",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0915",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-15",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0916",
+      "pasajeroId": "P-0252",
+      "reservaId": "R-0456",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "no_corresponde",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0917",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-19",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0918",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-19",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0919",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0920",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0921",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0922",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0923",
+      "pasajeroId": "P-0253",
+      "reservaId": "R-0457",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-19",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0924",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-05",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0925",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-10",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0926",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-09",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0927",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-07",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0928",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "pendiente",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-10",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0929",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-09",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0930",
+      "pasajeroId": "P-0254",
+      "reservaId": "R-0458",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-10",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0931",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-02",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0932",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0933",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-02",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0934",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0935",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0936",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-03",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0937",
+      "pasajeroId": "P-0255",
+      "reservaId": "R-0459",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-12-01",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0938",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0939",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "solicitada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0940",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-27",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0941",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0942",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0943",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-29",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0944",
+      "pasajeroId": "P-0256",
+      "reservaId": "R-0460",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-26",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0945",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "recibida",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-24",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0946",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-23",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0947",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-21",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0948",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0949",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0950",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-19",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0951",
+      "pasajeroId": "P-0257",
+      "reservaId": "R-0461",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-22",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0952",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "DNI del menor (frente y dorso)",
+      "requisitoId": "rq-dni",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-15",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0953",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "Autorización firmada por madre, padre o tutor",
+      "requisitoId": "rq-autorizacion",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0954",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "Ficha médica firmada",
+      "requisitoId": "rq-apto",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0955",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "Credencial de obra social o prepaga (copia)",
+      "requisitoId": "rq-obra-social",
+      "estado": "no_corresponde",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0956",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "Alta en el seguro de pasajeros",
+      "requisitoId": "rq-seguro",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-18",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0957",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "Apto físico para actividades acuáticas",
+      "requisitoId": "rq-6",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-15",
+      "observaciones": ""
+    },
+    {
+      "id": "D-0958",
+      "pasajeroId": "P-0258",
+      "reservaId": "R-0462",
+      "tipo": "Autorización de uso de imagen",
+      "requisitoId": "rq-7",
+      "estado": "verificada",
+      "fechaLimite": "2027-01-15",
+      "vencimiento": null,
+      "actualizado": "2026-11-20",
+      "observaciones": ""
     }
   ],
   "notificaciones": [
@@ -48765,6 +53835,122 @@
       },
       "borrador": null,
       "versiones": []
+    }
+  ],
+  "comunicaciones": [
+    {
+      "id": "M-0001",
+      "fecha": "2026-12-10T12:14:00.000Z",
+      "canal": "whatsapp",
+      "tipo": "menores",
+      "plantilla": "habilitado",
+      "reservaId": "R-0435",
+      "viajeId": "V-125",
+      "pasajeroId": "P-0232",
+      "destinatario": {
+        "nombre": "Carolina Fernández",
+        "vinculo": "Madre",
+        "telefono": "223 485-5099"
+      },
+      "texto": "Hola Carolina, ¡la inscripción de Emma a «República de los Niños: día de juegos» del 27/02/2027 está completa y habilitada! Unos días antes te enviamos el punto de encuentro y los horarios.",
+      "estado": "enviado",
+      "confirmado": "2026-12-10T12:14:00.000Z",
+      "requisitos": []
+    },
+    {
+      "id": "M-0002",
+      "fecha": "2026-12-06T16:42:00.000Z",
+      "canal": "whatsapp",
+      "tipo": "menores",
+      "plantilla": "pedido",
+      "reservaId": "R-0436",
+      "viajeId": "V-125",
+      "pasajeroId": "P-0233",
+      "destinatario": {
+        "nombre": "Sergio Romero",
+        "vinculo": "Padre",
+        "telefono": "223 659-3181"
+      },
+      "texto": "Hola Sergio, te escribimos de WithYou por la inscripción de Thiago a «República de los Niños: día de juegos» del 27/02/2027. Para completarla nos falta: Autorización firmada por madre, padre o tutor. La fecha límite es el 12/02/2027. Podés enviarla respondiendo este mensaje. ¡Gracias!",
+      "estado": "enviado",
+      "confirmado": "2026-12-06T16:42:00.000Z",
+      "requisitos": []
+    },
+    {
+      "id": "M-0003",
+      "fecha": "2026-12-03T10:03:00.000Z",
+      "canal": "whatsapp",
+      "tipo": "menores",
+      "plantilla": "pedido",
+      "reservaId": "R-0437",
+      "viajeId": "V-125",
+      "pasajeroId": "P-0234",
+      "destinatario": {
+        "nombre": "Andrea Castro",
+        "vinculo": "Madre",
+        "telefono": "223 616-4865"
+      },
+      "texto": "Hola Andrea, te escribimos de WithYou por la inscripción de Mía a «República de los Niños: día de juegos» del 27/02/2027. Para completarla nos falta: DNI del menor (frente y dorso). La fecha límite es el 12/02/2027. Podés enviarla respondiendo este mensaje. ¡Gracias!",
+      "estado": "enviado",
+      "confirmado": "2026-12-03T10:03:00.000Z",
+      "requisitos": []
+    },
+    {
+      "id": "M-0004",
+      "fecha": "2026-12-09T13:21:00.000Z",
+      "canal": "whatsapp",
+      "tipo": "menores",
+      "plantilla": "correccion",
+      "reservaId": "R-0438",
+      "viajeId": "V-125",
+      "pasajeroId": "P-0235",
+      "destinatario": {
+        "nombre": "Verónica Gómez",
+        "vinculo": "Madre",
+        "telefono": "223 511-7109"
+      },
+      "texto": "Hola Verónica, revisamos lo que nos enviaste para la inscripción de Lautaro a «República de los Niños: día de juegos» y hay algo para corregir: Ficha médica firmada (para corregir). Cuando lo tengas, respondé este mensaje. ¡Gracias!",
+      "estado": "enviado",
+      "confirmado": "2026-12-09T13:21:00.000Z",
+      "requisitos": []
+    },
+    {
+      "id": "M-0005",
+      "fecha": "2026-12-09T13:21:00.000Z",
+      "canal": "whatsapp",
+      "tipo": "menores",
+      "plantilla": "habilitado",
+      "reservaId": "R-0452",
+      "viajeId": "V-126",
+      "pasajeroId": "P-0249",
+      "destinatario": {
+        "nombre": "Paula Ruiz",
+        "vinculo": "Madre",
+        "telefono": "223 615-7389"
+      },
+      "texto": "Hola Paula, ¡la inscripción de Camila a «Aquasol: día de parque acuático» del 23/01/2027 está completa y habilitada! Unos días antes te enviamos el punto de encuentro y los horarios.",
+      "estado": "enviado",
+      "confirmado": "2026-12-09T13:21:00.000Z",
+      "requisitos": []
+    },
+    {
+      "id": "M-0006",
+      "fecha": "2026-12-12T10:00:00.000Z",
+      "canal": "whatsapp",
+      "tipo": "menores",
+      "plantilla": "recordatorio",
+      "reservaId": "R-0453",
+      "viajeId": "V-126",
+      "pasajeroId": "P-0231",
+      "destinatario": {
+        "nombre": "María González",
+        "vinculo": "Madre",
+        "telefono": "11 6234-1188"
+      },
+      "texto": "Hola María, te recordamos que el 15/01/2027 vence el plazo para completar la inscripción de Sofía a «Aquasol: día de parque acuático» (23/01/2027). Todavía falta: Autorización firmada por madre, padre o tutor (para corregir), Apto físico para actividades acuáticas, ficha de salud declarada.",
+      "estado": "preparado",
+      "confirmado": null,
+      "requisitos": []
     }
   ]
 }

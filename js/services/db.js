@@ -11,8 +11,10 @@ import { almacenLocal } from './storage.js';
 const COLECCIONES = {
   viajes: 'V-', pasajeros: 'P-', consultas: 'C-', reservas: 'R-', cuotas: 'Q-',
   pagos: 'PG-', documentos: 'D-', notificaciones: 'N-', eventos: 'E-',
-  promociones: 'PR-', paginas: 'PAG-'
+  promociones: 'PR-', paginas: 'PAG-', comunicaciones: 'M-'
 };
+// Colecciones que se sumaron después: si una instalación o un archivo exportado no las tiene, se crean vacías
+const OPCIONALES = ['comunicaciones'];
 // Contenido de configuración (objetos o listas sin altas desde pantalla)
 const CONTENIDO = ['meta', 'agencia', 'categorias', 'beneficios', 'testimonios', 'galeria', 'creditosImagenes', 'usuarios'];
 
@@ -30,6 +32,7 @@ async function leerIniciales() {
 
 function validar(objeto) {
   if (!objeto || typeof objeto !== 'object') throw new Error('El archivo no tiene el formato de WithYou.');
+  for (const col of OPCIONALES) if (objeto[col] === undefined) objeto[col] = [];
   for (const col of Object.keys(COLECCIONES)) {
     if (!Array.isArray(objeto[col])) throw new Error(`Falta la colección «${col}».`);
   }
@@ -41,7 +44,7 @@ function validar(objeto) {
 // Cuando los datos iniciales traen una versión nueva, se suman sus registros nuevos (meta.agregados)
 // sin tocar lo que la instalación ya tenía. Si un identificador ya lo usa un registro creado en la
 // demostración, el registro nuevo recibe otro identificador y se corrigen sus referencias.
-const ORDEN_MIGRACION = ['viajes', 'pasajeros', 'reservas', 'cuotas', 'pagos', 'documentos'];
+const ORDEN_MIGRACION = ['viajes', 'pasajeros', 'reservas', 'cuotas', 'pagos', 'documentos', 'comunicaciones'];
 const REFERENCIAS = { viajeId: 'viajes', pasajeroId: 'pasajeros', reservaId: 'reservas', cuotaId: 'cuotas', responsableId: 'pasajeros' };
 const AGENCIA_ANTERIOR = { telefono: '+54 11 4555-0199', whatsapp: '+54 9 11 5555-0199', direccion: 'Av. Santa Fe 1450, piso 3, Ciudad Autónoma de Buenos Aires' };
 

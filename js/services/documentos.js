@@ -5,10 +5,13 @@ import { db } from './db.js';
 import { hoyISO, diasHasta, sumarDias } from '../components/format.js';
 import { RESERVA_ACTIVA } from './cuentas.js';
 import { reglasMenores, edadAlViajar, esMenor, cubre, TIPO_AUTORIZACION } from './menores.js';
+import { inscripcionesService, esSalidaMenores } from './inscripciones.js';
 
-// Ocho estados: los cinco originales y tres nuevos (en revisión, rechazada y vencida).
+// Diez estados: los cinco originales, tres de la versión 10 (en revisión, rechazada y vencida) y dos de las
+// salidas para menores (no solicitada y no corresponde).
 // La clave «verificada» se conserva (datos y migraciones), pero en pantalla se lee «Aprobada».
 export const ESTADOS_DOC = {
+  no_solicitada: { texto: 'No solicitada', clase: 'chip-gris', icono: 'clock' },
   solicitada: { texto: 'Solicitada', clase: 'chip-gris', icono: 'send' },
   pendiente: { texto: 'Pendiente', clase: 'chip-sol', icono: 'clock' },
   recibida: { texto: 'Recibida', clase: 'chip-arena', icono: 'download' },
@@ -16,13 +19,14 @@ export const ESTADOS_DOC = {
   observada: { texto: 'Observada', clase: 'chip-coral', icono: 'triangle-alert' },
   verificada: { texto: 'Aprobada', clase: 'chip-mar', icono: 'circle-check' },
   rechazada: { texto: 'Rechazada', clase: 'chip-coral', icono: 'circle-x' },
-  vencida: { texto: 'Vencida', clase: 'chip-coral', icono: 'calendar-x' }
+  vencida: { texto: 'Vencida', clase: 'chip-coral', icono: 'calendar-x' },
+  no_corresponde: { texto: 'No corresponde', clase: 'chip-gris', icono: 'minus' }
 };
 // Estados en los que hay que hacer algo con el documento (además de las fechas límite)
 export const DOC_A_CORREGIR = ['observada', 'rechazada', 'vencida'];
 // Días antes de la fecha límite en que la documentación empieza a avisar
 export const DIAS_AVISO_DOC = 15;
-const RESUELTA = ['verificada'];
+const RESUELTA = ['verificada', 'no_corresponde'];
 
 // Situación de un documento respecto de su fecha límite: null, 'proxima' o 'vencida'
 export function alertaDocumento(doc, hoy = hoyISO()) {
@@ -84,6 +88,11 @@ export const documentosService = {
 
   // Crea los documentos que pide una reserva nueva (si no existen)
   crearRequeridos(reserva, viaje) {
+    // salidas para menores: los requisitos que define la salida (si el pasajero es menor)
+    if (esSalidaMenores(viaje)) {
+      inscripcionesService.crearRequisitos(reserva, viaje);
+      if (db.filtrar('documentos', (d) => d.reservaId === reserva.id && d.requisitoId).length) return;
+    }
     const tipo = tipoRequerido(viaje);
     const existe = db.filtrar('documentos', (d) => d.reservaId === reserva.id && d.tipo === tipo).length;
     const limite = sumarDias(viaje.fechaSalida, -30);

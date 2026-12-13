@@ -5,6 +5,7 @@
 import { db } from './db.js';
 import { edadEn, hoyISO, diasHasta } from '../components/format.js';
 import { RESERVA_ACTIVA } from './cuentas.js';
+import { evaluarInscripcion, ESTADOS_HABILITACION } from './inscripciones.js';
 
 export const TIPO_AUTORIZACION = 'Autorización de viaje';
 export const VINCULOS = ['Madre', 'Padre', 'Tutor/a', 'Abuelo/a', 'Tío/a', 'Otro'];
@@ -68,6 +69,8 @@ export function evaluarReserva(reserva, ctx = {}) {
   const documentos = ctx.documentos || db.todos('documentos');
   const p = pasajeros.get(reserva.pasajeroId), v = viajes.get(reserva.viajeId);
   if (!p || !v) return { menor: false };
+  // salidas para menores: los requisitos son los de la salida y la habilitación de Administración
+  if (v.modalidad === 'menores') return desdeInscripcion(reserva, { pasajeros, viajes, reservas, documentos }, p);
   const edad = edadEn(p.fechaNacimiento, v.fechaSalida);
   if (!esMenor(edad, reglas)) return { menor: false, edad };
   const representantes = p.representantes || [];
@@ -106,6 +109,25 @@ export function evaluarReserva(reserva, ctx = {}) {
   return {
     menor: true, edad, representantes, responsable: responsable ? { id: responsable.id, nombre: `${responsable.nombre} ${responsable.apellido}`, telefono: responsable.telefono, representante: conRepresentante, enSalida: Boolean(resResponsable) } : null,
     requisitos, faltan, completo: !faltan.length, critico: faltan.some((x) => x.critico), autorizacion: aprobada || enCurso || null
+  };
+}
+
+// Misma forma que evaluarReserva (para el embarque, el tablero, la documentación y la lista de menores)
+function desdeInscripcion(reserva, ctx, p) {
+  const e = evaluarInscripcion(reserva, ctx);
+  if (!e.aplica) return { menor: false, edad: e.edad };
+  const h = e.habilitacion;
+  const adulto = reserva.responsableId ? ctx.pasajeros.get(reserva.responsableId) : null;
+  const requisitos = [
+    ...e.datos.map((x) => ({ id: x.id, texto: x.texto, ok: x.ok, detalle: x.detalle })),
+    ...e.requisitos.filter((x) => x.obligatorio).map((x) => ({ id: x.id, texto: x.nombre, ok: x.ok, critico: x.grupo === 'bloquea', docId: x.docId, detalle: x.grupo === 'revisar' ? 'Recibido, falta revisarlo' : x.ok ? 'Aprobado' : x.observaciones || 'Pendiente' })),
+    { id: 'habilitacion', texto: 'Habilitación de Administración', ok: h.estado === 'completa', critico: h.estado === 'no_habilitado', detalle: `${ESTADOS_HABILITACION[h.estado].texto}: ${h.motivo}` }
+  ];
+  const faltan = requisitos.filter((x) => !x.ok);
+  return {
+    menor: true, edad: e.edad, representantes: p.representantes || [], salidaMenores: true, inscripcion: e,
+    responsable: adulto ? { id: adulto.id, nombre: `${adulto.nombre} ${adulto.apellido}`, telefono: adulto.telefono, representante: esRepresentante(p, adulto), enSalida: e.datos.find((x) => x.id === 'acompanante')?.ok ?? false } : null,
+    requisitos, faltan, completo: h.estado === 'completa', critico: h.estado === 'no_habilitado', autorizacion: null
   };
 }
 

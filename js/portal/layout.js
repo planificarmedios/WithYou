@@ -7,12 +7,12 @@ import { portalService } from '../services/portal.js';
 
 const PESTANAS = [
   { texto: 'Inicio', icono: 'house', enlace: '#/portal', activo: (c) => c === '/portal' },
-  { texto: 'Mis viajes', icono: 'plane', enlace: '#/portal/viajes', activo: (c) => c.startsWith('/portal/viajes') || c.startsWith('/portal/reservas') },
+  { texto: 'Mis viajes', icono: 'plane', enlace: '#/portal/viajes', activo: (c) => c.startsWith('/portal/viajes') || c.startsWith('/portal/reservas') || c.startsWith('/portal/menores') },
   { texto: 'Pagos', icono: 'wallet', enlace: '#/portal/pagos', activo: (c) => c.startsWith('/portal/pagos'), contador: 'pagos' },
   { texto: 'Documentos', icono: 'file-text', enlace: '#/portal/documentacion', activo: (c) => c.startsWith('/portal/documentacion'), contador: 'documentos' },
   { texto: 'Mis datos', icono: 'user-round', enlace: '#/portal/datos', activo: (c) => c.startsWith('/portal/datos') }
 ];
-const TITULOS = { '/portal/novedades': 'Novedades' };
+const TITULOS = { '/portal/novedades': 'Novedades', '/portal/menores': 'Salidas de tus chicos' };
 
 const enlaces = (clase) => PESTANAS.map((p) => `<a class="${clase}" href="${p.enlace}" data-pestana>${ico(p.icono)}<span>${esc(p.texto)}</span>${p.contador ? `<b class="pt-contador" data-contador="${p.contador}" hidden></b>` : ''}</a>`).join('');
 

@@ -2,7 +2,7 @@
 
 import { imagen } from '../config.js';
 import { crear, esc, ico, $, $$ } from '../components/dom.js';
-import { dinero, fechaNumerica, fechasViaje, duracionViaje, esEvento, hoyISO } from '../components/format.js';
+import { dinero, fechaNumerica, fechasViaje, duracionViaje, esTraslado, esMenores, hoyISO } from '../components/format.js';
 import { crearTabla } from '../components/tabla.js';
 import { actualizarQuery } from '../router.js';
 import { viajesService, ESTADOS_VIAJE, MODALIDADES, modalidadDe } from '../services/viajes.js';
@@ -23,7 +23,7 @@ export async function render(ctx) {
   const filtros = { modalidad: ctx.query.get('modalidad') || '', region: ctx.query.get('region') || '', moneda: ctx.query.get('moneda') || '' };
 
   const el = crear(`<div>
-    ${cabecera({ titulo: 'Viajes y traslados', subtitulo: 'Traslados a eventos y viajes turísticos: fechas, precios, cupos y estado de publicación. La ocupación sale de las reservas pre-reservadas y confirmadas.', acciones: `<a class="btn btn-borde" href="#/admin/viajes/nuevo?modalidad=turismo">${ico('plus')}Nuevo viaje turístico</a><a class="btn btn-marca" href="#/admin/viajes/nuevo">${ico('plus')}Nuevo traslado a evento</a>` })}
+    ${cabecera({ titulo: 'Viajes y traslados', subtitulo: 'Traslados a eventos, salidas para menores y viajes turísticos: fechas, precios, cupos y estado de publicación. La ocupación sale de las reservas pre-reservadas y confirmadas.', acciones: `<a class="btn btn-borde" href="#/admin/viajes/nuevo?modalidad=turismo">${ico('plus')}Nuevo viaje turístico</a><a class="btn btn-borde" href="#/admin/viajes/nuevo?modalidad=menores">${ico('baby')}Nueva salida para menores</a><a class="btn btn-marca" href="#/admin/viajes/nuevo">${ico('plus')}Nuevo traslado a evento</a>` })}
     <section class="panel">
       <div class="vistas" role="group" aria-label="Vistas"></div>
       <div data-tabla></div>
@@ -37,8 +37,8 @@ export async function render(ctx) {
     alClic: (v) => ctx.navegar(`/admin/viajes/${v.id}`),
     vacio: { titulo: 'No hay viajes en esta vista', texto: 'Creá un viaje nuevo o cambiá de vista.', icono: 'plane' },
     columnas: [
-      { clave: 'viaje', titulo: 'Viaje', orden: (v) => v.nombre, html: (v) => `<div style="display:flex;gap:.75rem;align-items:center"><img src="${imagen(v.imagen, true)}" alt="" style="width:54px;height:42px;object-fit:cover;border-radius:10px;flex:none" loading="lazy"><div><a class="celda-principal" href="#/admin/viajes/${esc(v.id)}">${esc(v.nombre)}</a><span class="celda-sub">${esEvento(v) ? `${ico('ticket')} ${esc(v.evento?.lugar || '')}, ${esc(v.destino)}` : `${esc(v.destino)}, ${esc(v.provincia || v.pais)} · ${v.region === 'internacional' ? 'Internacional' : 'Nacional'}`}</span></div></div>` },
-      { clave: 'salida', titulo: 'Fechas', orden: (v) => v.fechaSalida, html: (v) => `<span class="celda-principal">${fechaNumerica(v.fechaSalida)}</span><span class="celda-sub">${esEvento(v) ? `Sale ${esc(v.puntosEncuentro?.[0]?.hora || '')} h · ${esc(duracionViaje(v))}` : `${esc(fechasViaje(v))} · ${v.noches} noches`}</span>` },
+      { clave: 'viaje', titulo: 'Viaje', orden: (v) => v.nombre, html: (v) => `<div style="display:flex;gap:.75rem;align-items:center"><img src="${imagen(v.imagen, true)}" alt="" style="width:54px;height:42px;object-fit:cover;border-radius:10px;flex:none" loading="lazy"><div><a class="celda-principal" href="#/admin/viajes/${esc(v.id)}">${esc(v.nombre)}</a><span class="celda-sub">${esTraslado(v) ? `${ico(esMenores(v) ? 'baby' : 'ticket')} ${esc(v.evento?.lugar || '')}, ${esc(v.destino)}` : `${esc(v.destino)}, ${esc(v.provincia || v.pais)} · ${v.region === 'internacional' ? 'Internacional' : 'Nacional'}`}</span></div></div>` },
+      { clave: 'salida', titulo: 'Fechas', orden: (v) => v.fechaSalida, html: (v) => `<span class="celda-principal">${fechaNumerica(v.fechaSalida)}</span><span class="celda-sub">${esTraslado(v) ? `Sale ${esc(v.puntosEncuentro?.[0]?.hora || '')} h · ${esc(duracionViaje(v))}` : `${esc(fechasViaje(v))} · ${v.noches} noches`}</span>` },
       { clave: 'precio', titulo: 'Precio', alinear: 'der', orden: (v) => (v.moneda === 'USD' ? 1e9 : 0) + v.precio, html: (v) => `<span class="monto celda-principal">${dinero(v.precio, v.moneda)}</span>${v.promocion ? `<span class="celda-sub" style="color:#b3234a">${v.promocion.descuento} % off · ${dinero(v.promocion.precioFinal, v.moneda)}</span>` : `<span class="celda-sub">${v.moneda === 'USD' ? 'Dólares' : 'Pesos'}</span>`}` },
       { clave: 'ocupacion', titulo: 'Ocupación', orden: (v) => v.disponibilidad.porcentaje, html: (v) => `<div class="mini-ocupacion ocupacion ${v.disponibilidad.porcentaje >= 85 ? 'casi-lleno' : ''}"><div class="ocupacion-barra"><span style="width:${v.disponibilidad.porcentaje}%"></span></div><small>${v.disponibilidad.ocupados} de ${v.cupos} · ${v.disponibilidad.libres} libres</small></div>` },
       { clave: 'estado', titulo: 'Estado', orden: (v) => v.estadoVisible, html: (v) => `${chip(ESTADOS_VIAJE, v.estadoVisible)}${v.inscripcionesAbiertas === false && v.estado === 'publicado' ? `<span class="celda-sub">${ico('lock')} Inscripciones cerradas</span>` : ''}` },
@@ -46,7 +46,7 @@ export async function render(ctx) {
     ]
   });
   $('[data-tabla]', el).appendChild(tabla.elemento);
-  ponerFiltros(tabla, filtroSelect('modalidad', 'Modalidad', opciones([['evento', 'Traslados a eventos'], ['turismo', 'Viajes turísticos']], filtros.modalidad, 'Eventos y viajes')) + filtroSelect('region', 'Región', opciones([['nacional', 'Nacionales'], ['internacional', 'Internacionales']], filtros.region, 'Todas las regiones')) + filtroSelect('moneda', 'Moneda', opciones([['ARS', 'En pesos'], ['USD', 'En dólares']], filtros.moneda, 'Pesos y dólares')));
+  ponerFiltros(tabla, filtroSelect('modalidad', 'Modalidad', opciones([['evento', 'Traslados a eventos'], ['menores', 'Salidas para menores'], ['turismo', 'Viajes turísticos']], filtros.modalidad, 'Todas las modalidades')) + filtroSelect('region', 'Región', opciones([['nacional', 'Nacionales'], ['internacional', 'Internacionales']], filtros.region, 'Todas las regiones')) + filtroSelect('moneda', 'Moneda', opciones([['ARS', 'En pesos'], ['USD', 'En dólares']], filtros.moneda, 'Pesos y dólares')));
 
   function aplicar({ conservarPagina = false } = {}) {
     const lista = viajes.filter((v) => vista.filtro(v, hoy) && (!filtros.modalidad || modalidadDe(v) === filtros.modalidad) && (!filtros.region || v.region === filtros.region) && (!filtros.moneda || v.moneda === filtros.moneda));
