@@ -13,6 +13,8 @@ import { ESTADOS_RESERVA } from '../services/reservas.js';
 import { menoresService } from '../services/menores.js';
 import { cabecera, chip } from './comun.js';
 import { panelSalidaMenores } from './inscripciones.js';
+import { panelHistorial } from './comunicaciones.js';
+import { comunicacionesService } from '../services/comunicaciones.js';
 import { configMenores, textoEdades, ACOMPANAMIENTO } from '../services/inscripciones.js';
 
 export async function render(ctx) {
@@ -21,6 +23,8 @@ export async function render(ctx) {
   const hoy = hoyISO();
   const [inscriptos, resumenes, docs, categorias, menores] = await Promise.all([viajesService.inscriptos(v.id), cuentasService.resumenes(), documentosService.listar({ todos: true }), contenidoService.categorias(), menoresService.deViaje(v.id)]);
   const menoresPend = menores.filter((m) => !m.completo).length;
+  const comunicaciones = await comunicacionesService.deViaje(v.id);
+  const comAbiertas = comunicaciones.filter((c) => c.abierta).length;
   const activos = inscriptos.filter((r) => RESERVA_ACTIVA.includes(r.estado));
   const cuentas = activos.map((r) => resumenes.get(r.id)).filter(Boolean);
   const suma = (k) => cuentas.reduce((a, c) => a + c[k], 0);
@@ -81,6 +85,7 @@ export async function render(ctx) {
       <button type="button" role="tab" aria-selected="false" data-pestana="detalle">${ico(evento ? 'map-pin' : 'route')}${evento ? 'Traslado y servicios' : 'Itinerario y servicios'}</button>
       <button type="button" role="tab" aria-selected="false" data-pestana="docs">${ico('file-text')}Documentación <b>${docsViaje.length}</b></button>
       ${menores.length || salidaMenores ? `<button type="button" role="tab" aria-selected="false" data-pestana="menores">${ico('baby')}Menores <b class="${menoresPend ? 'b-alerta' : ''}">${menores.length}</b></button>` : ''}
+      <button type="button" role="tab" aria-selected="false" data-pestana="comunicaciones">${ico('send')}Comunicaciones <b class="${comAbiertas ? 'b-alerta' : ''}">${comunicaciones.length}</b></button>
     </div>
     <section class="panel" data-panel="pasajeros"></section>
     <div data-panel="detalle" hidden>
@@ -102,6 +107,7 @@ export async function render(ctx) {
       </div>
     </div>
     <section class="panel" data-panel="docs" hidden></section>
+    <section class="panel" data-panel="comunicaciones" hidden><div class="panel-cabecera"><h2>${ico('send')}Comunicaciones de la salida</h2><a href="#/admin/comunicaciones?nueva=1&viaje=${esc(v.id)}">Nueva comunicación al grupo</a></div><div class="panel-cuerpo" data-com-viaje></div></section>
     ${salidaMenores ? '<div data-panel="menores" hidden></div>' : menores.length ? `<section class="panel" data-panel="menores" hidden>
       <div class="panel-cabecera"><h2>${ico('baby')}Menores en esta salida</h2><a href="#/admin/viajes/${esc(v.id)}/embarque">Control de embarque</a></div>
       <ul class="menores-lista">${menores.map((m) => `<li class="${m.completo ? 'ok' : m.critico ? 'critico' : 'falta'}">
@@ -144,6 +150,7 @@ export async function render(ctx) {
   });
   $('[data-panel="docs"]', el).appendChild(tDocs.elemento);
   tDocs.establecer(docsViaje);
+  $('[data-com-viaje]', el).appendChild(panelHistorial(comunicaciones, { recargar: () => ctx.navegar(`/admin/viajes/${v.id}?pestana=comunicaciones`, { reemplazar: true }), vacio: 'Todavía no hay comunicaciones de esta salida.', conPasajero: true }));
 
   // salidas para menores: requisitos, inscripciones y habilitación (se recarga en la misma pestaña)
   const recargarMenores = () => ctx.navegar(`/admin/viajes/${v.id}?pestana=menores`, { reemplazar: true });

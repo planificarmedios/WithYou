@@ -8,6 +8,7 @@ import { notificacionesService } from '../services/notificaciones.js';
 import { db } from '../services/db.js';
 import { cuentasService } from '../services/cuentas.js';
 import { documentosService } from '../services/documentos.js';
+import { comunicacionesService } from '../services/comunicaciones.js';
 
 const MENU = [
   { grupo: 'Operación' },
@@ -20,7 +21,7 @@ const MENU = [
   { grupo: 'Comercial' },
   { texto: 'Promociones', icono: 'badge-percent', enlace: '#/admin/promociones', activo: (c) => c.startsWith('/admin/promociones') },
   { texto: 'Consultas', icono: 'message-circle', enlace: '#/admin/consultas', activo: (c) => c.startsWith('/admin/consultas'), contador: 'consultas' },
-  { texto: 'Comunicaciones', icono: 'send', pronto: 'Etapa 4' },
+  { texto: 'Comunicaciones', icono: 'send', enlace: '#/admin/comunicaciones', activo: (c) => c.startsWith('/admin/comunicaciones'), contador: 'comunicaciones' },
   { texto: 'Contenido del sitio', icono: 'globe', pronto: 'Etapa 5' },
   { grupo: 'Agencia' },
   { texto: 'Configuración', icono: 'sliders-horizontal', enlace: '#/admin/configuracion', activo: (c) => c.startsWith('/admin/configuracion') }
@@ -79,7 +80,7 @@ export async function montarLayout(raiz) {
     panel = crear(`<div class="adm-avisos-panel" role="dialog" aria-label="Avisos">
       <header><strong>Avisos</strong>${lista.some((n) => !n.leida) ? '<button type="button" class="btn-texto" data-leer-todo>Marcar todo como leído</button>' : ''}</header>
       ${lista.length ? `<ul>${lista.slice(0, 12).map((n) => `<li class="${n.leida ? '' : 'no-leida'}"><a href="${n.destino}" data-aviso="${esc(n.id)}">${ico(n.tipo === 'consulta' ? 'message-circle' : n.tipo === 'pago' ? 'wallet' : n.tipo === 'documentacion' ? 'file-text' : 'bell')}<div><strong>${esc(n.titulo)}</strong><span>${esc(n.mensaje)}</span></div></a></li>`).join('')}</ul>` : '<div class="atencion-vacia">' + ico('circle-check') + 'Sin avisos.</div>'}
-      <div class="pie-avisos">Avisos internos del panel. Los mensajes a pasajeros (WhatsApp y correo) llegan con la etapa 4.</div>
+      <div class="pie-avisos">Avisos internos del panel. Los mensajes a pasajeros se gestionan en Comunicaciones.</div>
     </div>`);
     $('.adm-campana', el).appendChild(panel);
     campana.setAttribute('aria-expanded', 'true');
@@ -102,7 +103,7 @@ export async function montarLayout(raiz) {
   let pendiente = null;
   async function contadores() {
     const [cuotas, docs, avisos] = await Promise.all([cuentasService.cuotasAbiertas(), documentosService.listar(), notificacionesService.delAdmin()]);
-    const valores = { vencidas: cuotas.filter((c) => c.estado === 'vencida').length, documentos: docs.filter((d) => d.alerta).length, consultas: db.filtrar('consultas', (c) => c.estado === 'nueva').length };
+    const valores = { vencidas: cuotas.filter((c) => c.estado === 'vencida').length, documentos: docs.filter((d) => d.alerta).length, consultas: db.filtrar('consultas', (c) => c.estado === 'nueva').length, comunicaciones: comunicacionesService.resumen().abiertas };
     $$('[data-contador]', el).forEach((s) => { const n = valores[s.dataset.contador]; s.textContent = n; s.hidden = !n; });
     const noLeidas = avisos.filter((n) => !n.leida).length;
     const punto = $('.punto', campana); punto.textContent = noLeidas; punto.hidden = !noLeidas;

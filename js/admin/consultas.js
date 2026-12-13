@@ -24,7 +24,7 @@ export async function render(ctx) {
   const el = crear(`<div>
     ${cabecera({ titulo: 'Consultas', subtitulo: 'Lo que llega desde los formularios del sitio. Al pasar una consulta a pasajero se controla que la persona no exista ya.' })}
     <section class="panel"><div class="vistas" role="group" aria-label="Vistas"></div><div data-tabla></div>
-      <p class="panel-nota">${ico('info')}Las respuestas se envían por WhatsApp o correo desde la etapa 4. Por ahora, marcá la consulta como respondida al contestarla.</p></section>
+      <p class="panel-nota">${ico('info')}Respondé por WhatsApp o correo y marcá la consulta como respondida al contestarla.</p></section>
   </div>`);
   const tabla = crearTabla({
     titulo: 'consultas', marcador: 'Buscar por nombre, correo, viaje o mensaje…',

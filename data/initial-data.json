@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 11,
+    "version": 12,
     "generado": "2026-12-12",
     "descripcion": "Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.",
     "agregados": {
@@ -1825,6 +1825,19 @@
         "categorias": [
           "parques",
           "educativas"
+        ]
+      },
+      "12": {
+        "comunicaciones": [
+          "M-0007",
+          "M-0008",
+          "M-0009",
+          "M-0010",
+          "M-0011",
+          "M-0012",
+          "M-0013",
+          "M-0014",
+          "M-0015"
         ]
       }
     },
@@ -5247,6 +5260,48 @@
             ]
           }
         }
+      ],
+      "12": [
+        {
+          "contenido": "agencia",
+          "faltan": [
+            "obligaciones"
+          ],
+          "poner": {
+            "obligaciones": [
+              {
+                "id": "OB-001",
+                "concepto": "Mantenimiento mensual de WithYou",
+                "importe": 45000,
+                "moneda": "ARS",
+                "vencimiento": "2026-11-20",
+                "avisos": [
+                  10,
+                  5
+                ],
+                "recurrente": "mensual",
+                "estado": "pagada",
+                "fechaPago": "2026-11-18",
+                "observaciones": "Datos ficticios de demostración."
+              },
+              {
+                "id": "OB-002",
+                "concepto": "Mantenimiento mensual de WithYou",
+                "importe": 45000,
+                "moneda": "ARS",
+                "vencimiento": "2026-12-20",
+                "avisos": [
+                  10,
+                  5
+                ],
+                "recurrente": "mensual",
+                "estado": "pendiente",
+                "fechaPago": null,
+                "observaciones": "Datos ficticios de demostración."
+              }
+            ]
+          }
+        }
       ]
     }
   },
@@ -5286,6 +5341,38 @@
         "red": "youtube",
         "usuario": "WithYou Viajes",
         "url": "#"
+      }
+    ],
+    "obligaciones": [
+      {
+        "id": "OB-001",
+        "concepto": "Mantenimiento mensual de WithYou",
+        "importe": 45000,
+        "moneda": "ARS",
+        "vencimiento": "2026-11-20",
+        "avisos": [
+          10,
+          5
+        ],
+        "recurrente": "mensual",
+        "estado": "pagada",
+        "fechaPago": "2026-11-18",
+        "observaciones": "Datos ficticios de demostración."
+      },
+      {
+        "id": "OB-002",
+        "concepto": "Mantenimiento mensual de WithYou",
+        "importe": 45000,
+        "moneda": "ARS",
+        "vencimiento": "2026-12-20",
+        "avisos": [
+          10,
+          5
+        ],
+        "recurrente": "mensual",
+        "estado": "pendiente",
+        "fechaPago": null,
+        "observaciones": "Datos ficticios de demostración."
       }
     ]
   },
@@ -53951,6 +54038,385 @@
       "estado": "preparado",
       "confirmado": null,
       "requisitos": []
+    },
+    {
+      "id": "M-0007",
+      "canal": "whatsapp",
+      "origen": "regla",
+      "categoria": "agencia",
+      "confirmado": "2026-12-12T10:10:00.000Z",
+      "obligacionId": null,
+      "tipo": "pago_recibido",
+      "regla": "pago_recibido",
+      "clave": "pago_recibido|PG-0350|P-0136",
+      "prioridad": "baja",
+      "motivo": "Pago de USD 370 del 12/12/2026 (Cuota 3 de 6)",
+      "reservaId": "R-0142",
+      "viajeId": "V-108",
+      "pasajeroId": "P-0136",
+      "destinatario": {
+        "nombre": "Ignacio Ríos",
+        "telefono": "11 6835-5532",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0136"
+      },
+      "fechaLimite": null,
+      "plantilla": "pago_recibido",
+      "texto": "Hola Ignacio, recibimos tu pago de USD 370 (cuota 3 de 6) para «París esencial». ¡Gracias!",
+      "historial": [
+        {
+          "fecha": "2026-12-12T09:03:00.000Z",
+          "estado": "generada",
+          "nota": "Generada por la regla «Confirmación de pago»."
+        },
+        {
+          "fecha": "2026-12-12T10:10:00.000Z",
+          "estado": "abierto",
+          "nota": "WhatsApp abierto con el mensaje. Falta confirmar si se envió."
+        },
+        {
+          "fecha": "2026-12-12T10:10:00.000Z",
+          "estado": "confirmada",
+          "nota": "Envío confirmado a mano."
+        }
+      ],
+      "estado": "confirmada",
+      "fecha": "2026-12-12T09:03:00.000Z",
+      "fechaEvaluacion": "2026-12-12"
+    },
+    {
+      "id": "M-0008",
+      "canal": "whatsapp",
+      "origen": "regla",
+      "categoria": "agencia",
+      "confirmado": null,
+      "obligacionId": null,
+      "tipo": "cuota_vencida",
+      "regla": "cuota_vencida",
+      "clave": "cuota_vencida|Q-0307|P-0084",
+      "prioridad": "alta",
+      "motivo": "Cuota 2 de 2 de «Río de Janeiro»: venció el 10/12/2026 (USD 400 impagos)",
+      "reservaId": "R-0090",
+      "viajeId": "V-104",
+      "pasajeroId": "P-0084",
+      "destinatario": {
+        "nombre": "Federico González",
+        "telefono": "11 4504-4266",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0084"
+      },
+      "fechaLimite": "2026-12-10",
+      "plantilla": "cuota_vencida",
+      "texto": "Hola Federico, te escribimos de WithYou: la cuota 2 de 2 de «Río de Janeiro» venció el 10/12/2026 y todavía figura impaga (USD 400). ¿Nos confirmás cuándo podés abonarla? Si ya la pagaste, mandanos el comprobante.",
+      "historial": [
+        {
+          "fecha": "2026-12-11T08:09:00.000Z",
+          "estado": "generada",
+          "nota": "Generada por la regla «Cuota vencida»."
+        },
+        {
+          "fecha": "2026-12-11T11:30:00.000Z",
+          "estado": "lista",
+          "nota": "Texto revisado."
+        },
+        {
+          "fecha": "2026-12-12T09:03:00.000Z",
+          "estado": "abierto",
+          "nota": "WhatsApp abierto con el mensaje. Falta confirmar si se envió."
+        }
+      ],
+      "estado": "abierto",
+      "fecha": "2026-12-11T08:09:00.000Z",
+      "fechaEvaluacion": "2026-12-11"
+    },
+    {
+      "id": "M-0009",
+      "canal": "whatsapp",
+      "origen": "regla",
+      "categoria": "agencia",
+      "confirmado": null,
+      "obligacionId": null,
+      "tipo": "cuota_por_vencer",
+      "regla": "cuota_por_vencer",
+      "clave": "cuota_por_vencer|Q-0256|P-0069",
+      "prioridad": "media",
+      "motivo": "Cuota 5 de 5 de «Glaciares del Sur»: vence el 15/12/2026 ($ 165.000)",
+      "reservaId": "R-0075",
+      "viajeId": "V-101",
+      "pasajeroId": "P-0069",
+      "destinatario": {
+        "nombre": "Federico Benítez",
+        "telefono": "11 6748-7938",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0069"
+      },
+      "fechaLimite": "2026-12-15",
+      "plantilla": "cuota_por_vencer",
+      "texto": "Hola Federico, te recordamos que el 15/12/2026 vence la cuota 5 de 5 de tu viaje «Glaciares del Sur», por $ 165.000. Si ya la pagaste, avisanos así la registramos. ¡Gracias!",
+      "historial": [
+        {
+          "fecha": "2026-12-12T08:56:00.000Z",
+          "estado": "generada",
+          "nota": "Generada por la regla «Cuota por vencer»."
+        },
+        {
+          "fecha": "2026-12-12T09:03:00.000Z",
+          "estado": "lista",
+          "nota": "Texto revisado."
+        }
+      ],
+      "estado": "lista",
+      "fecha": "2026-12-12T08:56:00.000Z",
+      "fechaEvaluacion": "2026-12-12"
+    },
+    {
+      "id": "M-0010",
+      "canal": "whatsapp",
+      "origen": "regla",
+      "categoria": "agencia",
+      "confirmado": null,
+      "obligacionId": null,
+      "tipo": "cuota_por_vencer",
+      "regla": "cuota_por_vencer",
+      "clave": "cuota_por_vencer|Q-0279|P-0075",
+      "prioridad": "media",
+      "motivo": "Cuota 5 de 5 de «Glaciares del Sur»: vence el 15/12/2026 ($ 165.000)",
+      "reservaId": "R-0081",
+      "viajeId": "V-101",
+      "pasajeroId": "P-0075",
+      "destinatario": {
+        "nombre": "Sofía Castro",
+        "telefono": "11 5630-2970",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0075"
+      },
+      "fechaLimite": "2026-12-15",
+      "plantilla": "cuota_por_vencer",
+      "texto": "Hola Sofía, te recordamos que el 15/12/2026 vence la cuota 5 de 5 de tu viaje «Glaciares del Sur», por $ 165.000. Si ya la pagaste, avisanos así la registramos. ¡Gracias!",
+      "historial": [
+        {
+          "fecha": "2026-12-12T08:56:00.000Z",
+          "estado": "generada",
+          "nota": "Generada por la regla «Cuota por vencer»."
+        },
+        {
+          "fecha": "2026-12-12T09:03:00.000Z",
+          "estado": "pendiente",
+          "nota": "Quedó para más adelante: el pasajero avisó que paga el viernes."
+        }
+      ],
+      "estado": "pendiente",
+      "fecha": "2026-12-12T08:56:00.000Z",
+      "fechaEvaluacion": "2026-12-12"
+    },
+    {
+      "id": "M-0011",
+      "canal": "whatsapp",
+      "origen": "regla",
+      "categoria": "agencia",
+      "confirmado": "2026-12-09T10:49:00.000Z",
+      "obligacionId": null,
+      "tipo": "documentacion_observada",
+      "regla": "documentacion_observada",
+      "clave": "documentacion_observada|D-0097|P-0043",
+      "prioridad": "alta",
+      "motivo": "Pasaporte: observado",
+      "reservaId": "R-0049",
+      "viajeId": "V-099",
+      "pasajeroId": "P-0043",
+      "destinatario": {
+        "nombre": "Mariana Torres",
+        "telefono": "11 6353-2387",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0043"
+      },
+      "fechaLimite": "2026-11-28",
+      "plantilla": "documentacion_observada",
+      "texto": "Hola Mariana, revisamos la documentación de «Año Nuevo en Río» y hay que corregir: Pasaporte. Cuando la tengas, respondé este mensaje. ¡Gracias!",
+      "historial": [
+        {
+          "fecha": "2026-12-09T09:42:00.000Z",
+          "estado": "generada",
+          "nota": "Generada por la regla «Documentación para corregir»."
+        },
+        {
+          "fecha": "2026-12-09T10:49:00.000Z",
+          "estado": "abierto",
+          "nota": "WhatsApp abierto con el mensaje. Falta confirmar si se envió."
+        },
+        {
+          "fecha": "2026-12-09T10:49:00.000Z",
+          "estado": "confirmada",
+          "nota": "Envío confirmado a mano."
+        }
+      ],
+      "estado": "confirmada",
+      "fecha": "2026-12-09T09:42:00.000Z",
+      "fechaEvaluacion": "2026-12-09"
+    },
+    {
+      "id": "M-0012",
+      "canal": "whatsapp",
+      "origen": "manual",
+      "categoria": "manual",
+      "confirmado": "2026-12-10T16:18:00.000Z",
+      "obligacionId": null,
+      "tipo": "ultimos_cupos",
+      "regla": null,
+      "clave": "manual|ultimos_cupos:V-117:2026-12-10T15:11:00.000Z|P-0002",
+      "prioridad": "media",
+      "motivo": "Últimos cupos: «Festival electrónico Costa Sur»",
+      "reservaId": null,
+      "viajeId": "V-117",
+      "pasajeroId": "P-0002",
+      "destinatario": {
+        "nombre": "María González",
+        "telefono": "11 6234-1188",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0002"
+      },
+      "fechaLimite": null,
+      "plantilla": "ultimos_cupos",
+      "texto": "Hola María, quedan los últimos lugares para «Festival electrónico Costa Sur» del 19/12/2026. Si querés reservar, respondé este mensaje.",
+      "historial": [
+        {
+          "fecha": "2026-12-10T15:11:00.000Z",
+          "estado": "generada",
+          "nota": "Creada a mano por Natalia."
+        },
+        {
+          "fecha": "2026-12-10T16:18:00.000Z",
+          "estado": "abierto",
+          "nota": "WhatsApp abierto con el mensaje. Falta confirmar si se envió."
+        },
+        {
+          "fecha": "2026-12-10T16:18:00.000Z",
+          "estado": "confirmada",
+          "nota": "Envío confirmado a mano."
+        }
+      ],
+      "estado": "confirmada",
+      "fecha": "2026-12-10T15:11:00.000Z",
+      "fechaEvaluacion": "2026-12-10"
+    },
+    {
+      "id": "M-0013",
+      "canal": "whatsapp",
+      "origen": "manual",
+      "categoria": "manual",
+      "confirmado": null,
+      "obligacionId": null,
+      "tipo": "ultimos_cupos",
+      "regla": null,
+      "clave": "manual|ultimos_cupos:V-117:2026-12-10T15:11:00.000Z|P-0003",
+      "prioridad": "media",
+      "motivo": "Últimos cupos: «Festival electrónico Costa Sur»",
+      "reservaId": null,
+      "viajeId": "V-117",
+      "pasajeroId": "P-0003",
+      "destinatario": {
+        "nombre": "Romina Herrera",
+        "telefono": "11 6371-2507",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0003"
+      },
+      "fechaLimite": null,
+      "plantilla": "ultimos_cupos",
+      "texto": "Hola Romina, quedan los últimos lugares para «Festival electrónico Costa Sur» del 19/12/2026. Si querés reservar, respondé este mensaje.",
+      "historial": [
+        {
+          "fecha": "2026-12-10T15:11:00.000Z",
+          "estado": "generada",
+          "nota": "Creada a mano por Natalia."
+        },
+        {
+          "fecha": "2026-12-10T16:18:00.000Z",
+          "estado": "abierto",
+          "nota": "WhatsApp abierto con el mensaje. Falta confirmar si se envió."
+        },
+        {
+          "fecha": "2026-12-10T17:25:00.000Z",
+          "estado": "no_enviada",
+          "nota": "No lo envié: ya había reservado por otro medio."
+        }
+      ],
+      "estado": "no_enviada",
+      "fecha": "2026-12-10T15:11:00.000Z",
+      "fechaEvaluacion": "2026-12-10"
+    },
+    {
+      "id": "M-0014",
+      "canal": "whatsapp",
+      "origen": "manual",
+      "categoria": "manual",
+      "confirmado": null,
+      "obligacionId": null,
+      "tipo": "nueva_salida_menores",
+      "regla": null,
+      "clave": "manual|nueva_salida_menores:V-126:2026-12-07T12:29:00.000Z|P-0006",
+      "prioridad": "baja",
+      "motivo": "Nueva salida para menores: «Aquasol: día de parque acuático»",
+      "reservaId": null,
+      "viajeId": "V-126",
+      "pasajeroId": "P-0006",
+      "destinatario": {
+        "nombre": "Verónica Díaz",
+        "telefono": "11 6351-0078",
+        "vinculo": "Pasajero",
+        "pasajeroId": "P-0006"
+      },
+      "fechaLimite": null,
+      "plantilla": "nueva_salida_menores",
+      "texto": "Hola Verónica, abrimos la inscripción para «Aquasol: día de parque acuático» (23/01/2027), una salida para chicos con coordinación de WithYou. ¿Querés que te pasemos la información?",
+      "historial": [
+        {
+          "fecha": "2026-12-07T12:29:00.000Z",
+          "estado": "generada",
+          "nota": "Creada a mano por Natalia."
+        },
+        {
+          "fecha": "2026-12-08T09:55:00.000Z",
+          "estado": "cancelada",
+          "nota": "Cancelada a mano: no tiene chicos en edad de la salida."
+        }
+      ],
+      "estado": "cancelada",
+      "fecha": "2026-12-07T12:29:00.000Z",
+      "fechaEvaluacion": "2026-12-07"
+    },
+    {
+      "id": "M-0015",
+      "canal": "interno",
+      "origen": "regla",
+      "categoria": "administrativa",
+      "confirmado": null,
+      "obligacionId": "OB-002",
+      "tipo": "mantenimiento",
+      "regla": "mantenimiento",
+      "clave": "mantenimiento|OB-002:aviso_10|natalia",
+      "prioridad": "baja",
+      "motivo": "Mantenimiento mensual de WithYou: aviso 10 días antes del vencimiento (20/12/2026)",
+      "reservaId": null,
+      "viajeId": null,
+      "pasajeroId": null,
+      "destinatario": {
+        "nombre": "Natalia (agencia)",
+        "vinculo": "Administración de WithYou",
+        "telefono": ""
+      },
+      "fechaLimite": "2026-12-20",
+      "plantilla": "mantenimiento",
+      "texto": "Mantenimiento mensual de WithYou vence el 20/12/2026 ($ 45.000). Es el aviso de 10 días antes.",
+      "historial": [
+        {
+          "fecha": "2026-12-10T09:00:00.000Z",
+          "estado": "generada",
+          "nota": "Generada por la regla «Mantenimiento de WithYou»."
+        }
+      ],
+      "estado": "generada",
+      "fecha": "2026-12-10T09:00:00.000Z",
+      "fechaEvaluacion": "2026-12-10"
     }
   ]
 }

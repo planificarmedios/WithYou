@@ -51,6 +51,7 @@ function rutas() {
   rutaAdmin('/admin/documentacion', 'documentacion');
   rutaAdmin('/admin/promociones', 'promociones');
   rutaAdmin('/admin/consultas', 'consultas');
+  rutaAdmin('/admin/comunicaciones', 'comunicaciones');
   rutaAdmin('/admin/configuracion', 'configuracion');
   rutaPortal('/portal', 'inicio');
   rutaPortal('/portal/viajes', 'viajes');

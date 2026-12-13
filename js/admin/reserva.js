@@ -11,6 +11,8 @@ import { documentosService } from '../services/documentos.js';
 import { cabecera, chip, formularioModal, campo, seleccion, opciones } from './comun.js';
 import { abrirRegistrarPago, cambiarEstadoReserva, abrirEstadoDocumento, TRANSICIONES, TEXTO_ACCION } from './acciones.js';
 import { panelInscripcion } from './inscripciones.js';
+import { panelHistorial } from './comunicaciones.js';
+import { comunicacionesService } from '../services/comunicaciones.js';
 import { esTraslado } from '../components/format.js';
 
 export async function render(ctx) {
@@ -85,12 +87,14 @@ export async function render(ctx) {
         <section class="panel"><div class="panel-cabecera"><h2>${ico('clipboard-list')}Observaciones</h2></div><div class="panel-cuerpo">
           <form data-obs><label class="sr-only" for="obs">Observaciones</label><textarea class="control" id="obs" rows="4">${esc(r.observaciones || '')}</textarea><div style="display:flex;justify-content:flex-end;margin-top:.6rem"><button type="submit" class="btn btn-borde btn-chico">${ico('check')}Guardar observaciones</button></div></form>
         </div></section>
-        ${m.salidaMenores ? '' : `<section class="panel"><div class="panel-cabecera"><h2>${ico('send')}Comunicación</h2></div><div class="panel-cuerpo"><p class="texto-suave texto-chico" style="margin:0">Recordatorios de cuotas y de documentación por WhatsApp (con confirmación manual) y correo: llegan con la etapa 4. Teléfono del pasajero: <strong>${esc(p?.telefono || '—')}</strong>.</p></div></section>`}
+        ${m.salidaMenores ? '' : `<section class="panel"><div class="panel-cabecera"><h2>${ico('send')}Comunicaciones</h2><a href="#/admin/comunicaciones">Centro</a></div><div class="panel-cuerpo"><p class="texto-suave texto-chico" style="margin-top:0">Recordatorios de cuotas, saldo, documentación y salida que generan las reglas, con confirmación manual del envío. Teléfono del pasajero: <strong>${esc(p?.telefono || '—')}</strong>.</p><div data-comunicaciones-reserva></div></div></section>`}
       </div>
     </div>
   </div>`);
 
   if (inscripcion) $('[data-lugar-inscripcion]', el).replaceWith(inscripcion); else $('[data-lugar-inscripcion]', el).remove();
+  const lugarCom = $('[data-comunicaciones-reserva]', el);
+  if (lugarCom) lugarCom.appendChild(panelHistorial(await comunicacionesService.deReserva(r.id), { recargar, vacio: 'Todavía no hay comunicaciones de esta reserva.' }));
 
   el.addEventListener('click', async (e) => {
     if (e.target.closest('[data-panel-inscripcion]')) return;

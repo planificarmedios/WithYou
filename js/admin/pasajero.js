@@ -11,6 +11,8 @@ import { db } from '../services/db.js';
 import { menoresService, reglasMenores } from '../services/menores.js';
 import { cabecera, chip, montos } from './comun.js';
 import { abrirFormPasajero } from './pasajero-form.js';
+import { panelHistorial } from './comunicaciones.js';
+import { comunicacionesService } from '../services/comunicaciones.js';
 
 const edad = (iso) => { if (!iso) return null; const h = new Date(), n = new Date(iso + 'T12:00:00'); let a = h.getFullYear() - n.getFullYear(); if (h.getMonth() < n.getMonth() || (h.getMonth() === n.getMonth() && h.getDate() < n.getDate())) a--; return a; };
 
@@ -51,6 +53,7 @@ export async function render(ctx) {
         <section class="panel"><div class="panel-cabecera"><h2>${ico('file-text')}Documentación</h2><a href="#/admin/documentacion?buscar=${encodeURIComponent(`${p.nombre} ${p.apellido}`)}">Gestionar</a></div>
           <div class="panel-cuerpo sin-pad">${docs.length ? `<ul class="lista-corta">${docs.map((d) => `<li><span class="dia">${ico('file-text')}</span><div style="flex:1"><strong>${esc(d.tipo)} · ${esc(viajes.get(reservas.find((r) => r.id === d.reservaId)?.viajeId)?.nombre || '')}</strong><span>Límite ${d.fechaLimite ? fechaNumerica(d.fechaLimite) : '—'}${d.observaciones ? ` · ${esc(d.observaciones)}` : ''}</span></div>${chip(ESTADOS_DOC, d.estado)}</li>`).join('')}</ul>` : '<div class="vacio"><p>Sin documentación pedida.</p></div>'}</div>
           <p class="panel-nota">${ico('shield-check')}Se registran solo el estado y las fechas: la demostración no guarda archivos ni números de documentos.</p></section>
+        <section class="panel"><div class="panel-cabecera"><h2>${ico('send')}Comunicaciones</h2><a href="#/admin/comunicaciones?nueva=1">Nueva</a></div><div class="panel-cuerpo" data-comunicaciones></div></section>
       </div>
       <div class="adm-columna">
         <section class="panel"><div class="panel-cabecera"><h2>${ico('user')}Datos de contacto</h2></div><div class="panel-cuerpo"><dl class="datos">
@@ -88,6 +91,7 @@ export async function render(ctx) {
   });
   $('[data-reservas]', el).appendChild(tabla.elemento);
   tabla.establecer(reservas);
+  $('[data-comunicaciones]', el).appendChild(panelHistorial(await comunicacionesService.dePasajero(p.id), { recargar: () => ctx.navegar(`/admin/pasajeros/${p.id}`, { reemplazar: true }), vacio: 'Todavía no se le escribió por WhatsApp desde el sistema.' }));
   // Esta tabla es corta: sin barra de búsqueda
   $('.tb-barra', tabla.elemento).hidden = reservas.length <= 10;
 

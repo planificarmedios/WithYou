@@ -392,7 +392,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 | Tema | Estado actual | Falta o se amplía |
 |---|---|---|
 | Sitio público con eventos primero (6.1) | Listo: inicio de eventos, página de eventos, catálogo, ficha, promociones, calendario, nosotros, contacto | Destinos como página propia (hoy, bloque `destinos` y catálogo turístico) |
-| Panel (6.2) | Listo: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas, configuración, embarque | Comunicaciones y contenido del sitio (etapas C y D) |
+| Panel (6.2) | Listo: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas, comunicaciones, configuración, embarque | Contenido del sitio (etapa D) |
 | Portal y PWA sin Push (6.3, 6.4) | Listo, con el acceso del responsable a los menores que representa (etapa B) | — |
 | Menores dentro de cualquier salida | Listo (bloque 3): edad al viajar, representantes, autorizaciones con alcance, reglas globales, acompañante, embarque | Es la base de la modalidad nueva |
 | **Modalidad «Menores»** (7) | Lista (etapa B, sección 11) | Cupos por salida: se usa el cupo general de la salida |
@@ -401,7 +401,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 | Habilitación general y «habilitar» con revisión (7.4, 7.6) | Lista: reserva, inscripción y habilitación por separado | — |
 | Personas autorizadas a retirar, contacto de emergencia, información médica restringida (7.1, 7.2) | Listo, por menor | — |
 | Edad mínima y máxima, fecha límite y acompañamiento por salida (7.6) | Listo, por salida | — |
-| Centro de comunicaciones y motor de reglas (8) | `whatsapp.js` (wa.me) y avisos internos | Etapa C |
+| Centro de comunicaciones y motor de reglas (8) | Listo (etapa C, sección 12) | En producción, el motor lo corre el servidor (tarea programada) |
 | Constructor visual (9) | Páginas con bloques, versiones y plantillas guardadas como datos; editor pendiente | Etapa D |
 | Estados de viaje (10) | Borrador, publicado, suspendido, finalizado, inscripciones abiertas o cerradas, completo (calculado) | «Cancelado» y «Cupos completos» explícitos; tipos configurables |
 | Producción (12) | Arquitectura separada (servicios, datos, interfaz) | Etapa F |
@@ -410,7 +410,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 
 - **A. Migración y publicación.** *Lista (13/12/2026).*
 - **B. Salidas de menores** *(lista, 13/12/2026; sección 11)***:** modalidad `menores` (tercera modalidad del mismo modelo de salidas); requisitos por salida (nombre, obligatorio, a quién se pide, fuente o fundamento, fecha límite) configurables desde la ficha; datos del menor (personas autorizadas a retirar, contacto de emergencia, información médica con acceso restringido); 10 estados de documento; habilitación (completa, incompleta, pendiente de revisión, no habilitado) con «Habilitar» solo si no hay obligatorios pendientes o rechazados; edad mínima y máxima, cupos, fecha límite y acompañamiento por salida; resumen por salida, alertas y filtros; mensajes al responsable con las variables pedidas; acceso del responsable en el portal. Datos de demostración: República de los Niños y Aquasol con menores y responsables ficticios en todos los escenarios.
-- **C. Centro de comunicaciones:** motor de reglas separado de la interfaz, tareas con los 7 estados, plantillas con variables, apertura de WhatsApp y confirmación manual, historial por pasajero y por salida, recordatorios de mantenimiento para Natalia y simulación de eventos.
+- **C. Centro de comunicaciones** *(lista, 13/12/2026; sección 12)***:** motor de reglas separado de la interfaz, tareas con los 7 estados, plantillas con variables, apertura de WhatsApp y confirmación manual, historial por pasajero y por salida, recordatorios de mantenimiento para Natalia y simulación de eventos.
 - **D. Contenido y constructor visual:** biblioteca de bloques, vista previa, propiedades, arrastrar y soltar, escritorio y móvil, borrador, publicar y restaurar; páginas Inicio, Nosotros, Eventos, Viajes, Promociones y Contacto; datos dinámicos desde sus módulos.
 - **E. Salidas:** estados «Cancelado» y «Cupos completos», tipos configurables y paradas intermedias.
 - **F. Producción:** PHP, MySQL, autenticación, roles, documentos privados, copias de seguridad, Cron Jobs, hosting y HTTPS.
@@ -455,3 +455,41 @@ Tercera modalidad (`menores`) del mismo modelo de salidas. Versión de datos 11,
 
 - Servicio de inscripciones (Node): 41/41. Portal del responsable (Node): 16/16. Menores: 22/22. Migración: 94/94 (v2, v3 y v10 a v11, registros propios, remapeo de mensajes, segunda carga).
 - Navegador, a 1366 y 500 px: salidas para menores 45/45 (panel, mensajes con confirmación manual, configuración, sitio y portal), más las suites del sitio, el panel, el portal y los desplegables.
+
+## 12. Etapa C: centro de comunicaciones (13/12/2026)
+
+Versión de datos 12, aplicación 0.6.0. Pantalla `#/admin/comunicaciones` («Comunicaciones» en el menú, con la cantidad de tareas abiertas).
+
+### 12.1 Qué hace
+
+- **Motor de reglas** (`js/services/reglas.js`, sin interfaz ni almacenamiento): recibe los datos y la fecha y devuelve las situaciones que corresponden. Diez reglas: cuota por vencer, cuota vencida, saldo pendiente, documentación pendiente, documentación observada, inscripción de menores incompleta, viaje próximo, reserva confirmada, pago recibido y mantenimiento de WithYou. Cada una se activa o desactiva y, si tiene parámetro, se ajustan sus días (pestaña «Reglas»).
+- **Sin duplicados:** cada situación tiene una clave `regla|evento|destinatario`; si ya existe una tarea con esa clave (en cualquier estado), no se vuelve a crear. Las tareas abiertas cuya situación dejó de existir (por ejemplo, la cuota se pagó) se cancelan solas, salvo las que ya tienen WhatsApp abierto.
+- **Cuándo corre:** al abrir el centro y con «Evaluar reglas». En producción lo hará el servidor una vez por día (tarea programada); la demostración lo aclara en pantalla.
+- **Tareas con 7 estados:** generada, pendiente (sin teléfono válido o pospuesta), lista para contactar, WhatsApp abierto, envío confirmado manualmente, no enviada y cancelada. Abrir WhatsApp (wa.me con el número) deja la tarea en «WhatsApp abierto»; **solo la confirmación manual** («Sí, lo envié») la pasa a enviada. «No lo envié» la deja como no enviada y se puede volver a preparar. Cada cambio queda en el historial de la tarea.
+- **Destinatario:** el pasajero mayor de edad con teléfono; si es menor, su responsable. El teléfono se corrige solo para ese mensaje desde la tarea.
+- **Plantillas con variables** (pestaña «Plantillas»): una por regla y por tipo manual, con `{nombre}`, `{apellido}`, `{destino}`, `{fecha_viaje}`, `{importe}`, `{fecha_vencimiento}`, `{concepto}`, `{documentacion_pendiente}`, `{punto_encuentro}`, `{hora_salida}`, `{nombre_menor}`, `{fecha_limite}`, `{dias}` y `{nombre_agencia}`. Se rechazan variables desconocidas y no se puede abrir WhatsApp con variables sin completar. Los textos no llevan DNI ni datos de salud.
+- **Comunicaciones manuales** («Nueva comunicación»): nuevo viaje, nueva salida para menores, promoción, últimos cupos, cambio de horario e información. Se eligen la salida y los destinatarios (con búsqueda y vista previa); se crea **una tarea por persona**, que se revisa y se envía de a una. Si alguien ya tiene una igual abierta, se omite.
+- **Simulación:** elegir una fecha (o +3, +5, +7, +10, +15 o +30 días) y ver qué tareas se crearían y cuáles se cancelarían, sin guardar nada.
+- **Historial** por pasajero (ficha), por reserva y por salida (pestaña «Comunicaciones», con acceso a una comunicación nueva para esa salida). La vista «Historial» del centro filtra por tipo, prioridad, estado y salida.
+- **Mantenimiento de WithYou para Natalia** (pestaña «Mantenimiento de WithYou»): vencimientos de la plataforma (de demostración: $45.000 con vencimiento el 20/12/2026, mensual). El motor genera avisos internos 10 y 5 días antes, el día del vencimiento y si queda impago; «Registrar pago» marca el vencimiento como pagado, cancela sus avisos pendientes, deja el aviso de pago recibido y crea el vencimiento del mes siguiente. Los avisos aparecen arriba del centro y en el tablero. Se pueden cargar otros vencimientos.
+- **Mensajes al responsable de la etapa B:** usan la misma colección y los mismos estados («preparado» se lee como «WhatsApp abierto» y «enviado» como «envío confirmado»). La regla de inscripción incompleta no repite un mensaje manual reciente.
+
+### 12.2 Datos de demostración
+
+- Nueve tareas de ejemplo en todos los estados (pago recibido confirmado, cuota vencida con WhatsApp abierto, cuota por vencer lista y pendiente, documentación observada confirmada, últimos cupos de una salida confirmados y no enviados, salida para menores cancelada y el aviso de mantenimiento) y los dos vencimientos de la plataforma (uno pagado y el de $45.000).
+- Las instalaciones anteriores reciben todo esto al abrir (versión 12); si ya tenían vencimientos propios, se respetan. Las tareas que choquen con ids propios se agregan con otro id.
+
+### 12.3 Archivos
+
+- Nuevos: `js/services/reglas.js` (motor), `js/services/comunicaciones.js` (tareas, plantillas, vencimientos) y `js/admin/comunicaciones.js` (pantalla, tarea, simulación, comunicación manual, historial reutilizable).
+- Modificados: `js/app.js`, `js/admin/{layout,pasajero,reserva,viaje,tablero,consultas}.js`, `js/services/{inscripciones,tablero,notificaciones}.js`, `css/admin.css`, `assets/icons/sprite.svg`, `tools/generar-datos.mjs`, `data/initial-data.json`, `js/config.js` y `sw.js`.
+
+### 12.4 Pruebas
+
+- Node: centro de comunicaciones 75/75 (reglas, claves sin duplicados, cancelación automática, estados, confirmación manual, plantillas, manuales individuales, simulación sin guardar, vencimientos y pago); migración 112/112 (v2, v3, v10 y v11 a v12, vencimientos propios, ids propios, segunda carga); inscripciones 41/41; portal del responsable 16/16; menores 22/22.
+- Navegador, a 1366 y 500 px: centro 46/46 (menú, motor al abrir, flujo WhatsApp → confirmación manual, no enviada, simulación, comunicación manual, reglas, plantillas, pago del mantenimiento, historial en pasajero, reserva y salida, sin desborde ni errores); sitio 81/81 y 83/83, panel 97/97 y 99/99, portal 52/52 y 53/53, desplegables 24/24 y menores 45/45.
+
+### 12.5 Límites de la demostración
+
+- Nada se envía solo: no se usa la API de WhatsApp Business ni automatizaciones. En producción, el motor correrá en el servidor (tarea programada) y las tareas estarán en la base de datos compartida; hoy cada navegador tiene las suyas.
+- Con los datos de demostración y la fecha real, el motor crea muchas tareas de entrada (hay muchas cuotas vencidas y documentos pendientes); se pueden ajustar o apagar reglas desde «Reglas».

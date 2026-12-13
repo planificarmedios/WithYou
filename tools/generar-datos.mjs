@@ -1007,9 +1007,90 @@ const agregadosV11 = Object.fromEntries(Object.entries(COLS_V11).map(([k, lista]
 agregadosV11.comunicaciones = comunicaciones.map((c) => c.id);
 agregadosV11.categorias = ['parques', 'educativas'];
 
+// ---------- versión 12: centro de comunicaciones ----------
+// Vencimientos administrativos de la plataforma (avisos para Natalia) y tareas de ejemplo en todos los estados.
+// Las tareas de reglas usan la misma clave que generaría el motor («regla|evento|destinatario»): no se duplican.
+const obligaciones = [
+  { id: 'OB-001', concepto: 'Mantenimiento mensual de WithYou', importe: 45000, moneda: 'ARS', vencimiento: '2026-11-20', avisos: [10, 5], recurrente: 'mensual', estado: 'pagada', fechaPago: '2026-11-18', observaciones: 'Datos ficticios de demostración.' },
+  { id: 'OB-002', concepto: 'Mantenimiento mensual de WithYou', importe: 45000, moneda: 'ARS', vencimiento: '2026-12-20', avisos: [10, 5], recurrente: 'mensual', estado: 'pendiente', fechaPago: null, observaciones: 'Datos ficticios de demostración.' }
+];
+agencia.obligaciones = obligaciones;
+const largoComV11 = comunicaciones.length;
+const RES = new Map(reservas.map((r) => [r.id, r]));
+const PAS = new Map(pasajeros.map((x) => [x.id, x]));
+const VJ = new Map(viajes.map((v) => [v.id, v]));
+const pagadoCuota = new Map();
+for (const pg of pagos) pagadoCuota.set(pg.cuotaId, (pagadoCuota.get(pg.cuotaId) || 0) + pg.importe);
+const adultoConTel = (x) => x && x.telefono && x.fechaNacimiento && x.fechaNacimiento <= sumarDias(HOY, -18 * 366) && !x.representantes?.length;
+const activaYFutura = (r) => r && ['pre_reservado', 'confirmado'].includes(r.estado) && VJ.get(r.viajeId)?.fechaRegreso >= HOY && VJ.get(r.viajeId)?.modalidad !== 'menores';
+const plata = (n, m) => `${m === 'USD' ? 'USD' : '$'} ${new Intl.NumberFormat('es-AR').format(n)}`;
+const marca = (dias, h) => `${sumarDias(HOY, -dias)}T${pad(h, 2)}:${pad((dias * 13 + h * 7) % 60, 2)}:00.000Z`;
+const paso = (dias, h, estado, nota) => ({ fecha: marca(dias, h), estado, nota });
+const tarea = (t) => { comunicaciones.push({ id: 'M-' + pad(++nM, 4), canal: 'whatsapp', origen: 'regla', categoria: 'agencia', confirmado: null, obligacionId: null, ...t, estado: t.historial[t.historial.length - 1].estado, fecha: t.historial[0].fecha, fechaEvaluacion: t.historial[0].fecha.slice(0, 10) }); };
+const destino = (x) => ({ nombre: `${x.nombre} ${x.apellido}`, telefono: x.telefono, vinculo: 'Pasajero', pasajeroId: x.id });
+const regla = (id, r, x, evento) => `${id}|${evento}|${x.id}`;
+// 1) pago recibido hace poco: confirmación enviada
+{
+  const pg = [...pagos].sort((a, b) => b.fecha.localeCompare(a.fecha)).find((pg) => pg.fecha <= HOY && pg.fecha >= sumarDias(HOY, -2) && activaYFutura(RES.get(pg.reservaId)) && adultoConTel(PAS.get(RES.get(pg.reservaId).pasajeroId)));
+  const r = RES.get(pg.reservaId), x = PAS.get(r.pasajeroId), v = VJ.get(r.viajeId), c = cuotas.find((q) => q.id === pg.cuotaId);
+  tarea({ tipo: 'pago_recibido', regla: 'pago_recibido', clave: regla('pago_recibido', r, x, pg.id), prioridad: 'baja', motivo: `Pago de ${plata(pg.importe, r.moneda)} del ${fechaAr(pg.fecha)} (${c.concepto})`, reservaId: r.id, viajeId: v.id, pasajeroId: x.id, destinatario: destino(x), fechaLimite: null, plantilla: 'pago_recibido',
+    texto: `Hola ${x.nombre}, recibimos tu pago de ${plata(pg.importe, r.moneda)} (${c.concepto.toLowerCase()}) para «${v.nombre}». ¡Gracias!`,
+    historial: [paso(0, 9, 'generada', 'Generada por la regla «Confirmación de pago».'), paso(0, 10, 'abierto', 'WhatsApp abierto con el mensaje. Falta confirmar si se envió.'), paso(0, 10, 'confirmada', 'Envío confirmado a mano.')] });
+  comunicaciones[comunicaciones.length - 1].confirmado = marca(0, 10);
+}
+// 2) cuota vencida: WhatsApp abierto, falta confirmar si se envió
+const cuotasConSaldo = cuotas.filter((q) => (pagadoCuota.get(q.id) || 0) < q.importe && activaYFutura(RES.get(q.reservaId)) && adultoConTel(PAS.get(RES.get(q.reservaId).pasajeroId)));
+{
+  const q = cuotasConSaldo.filter((q) => q.vencimiento >= sumarDias(HOY, -8) && q.vencimiento <= sumarDias(HOY, -2)).sort((a, b) => b.vencimiento.localeCompare(a.vencimiento))[0];
+  const r = RES.get(q.reservaId), x = PAS.get(r.pasajeroId), v = VJ.get(r.viajeId), saldo = q.importe - (pagadoCuota.get(q.id) || 0);
+  tarea({ tipo: 'cuota_vencida', regla: 'cuota_vencida', clave: regla('cuota_vencida', r, x, q.id), prioridad: 'alta', motivo: `${q.concepto} de «${v.nombre}»: venció el ${fechaAr(q.vencimiento)} (${plata(saldo, r.moneda)} impagos)`, reservaId: r.id, viajeId: v.id, pasajeroId: x.id, destinatario: destino(x), fechaLimite: q.vencimiento, plantilla: 'cuota_vencida',
+    texto: `Hola ${x.nombre}, te escribimos de WithYou: la ${q.concepto.toLowerCase()} de «${v.nombre}» venció el ${fechaAr(q.vencimiento)} y todavía figura impaga (${plata(saldo, r.moneda)}). ¿Nos confirmás cuándo podés abonarla? Si ya la pagaste, mandanos el comprobante.`,
+    historial: [paso(1, 8, 'generada', 'Generada por la regla «Cuota vencida».'), paso(1, 11, 'lista', 'Texto revisado.'), paso(0, 9, 'abierto', 'WhatsApp abierto con el mensaje. Falta confirmar si se envió.')] });
+}
+// 3) y 4) cuotas por vencer: una lista para contactar y otra pospuesta
+{
+  const proximas = cuotasConSaldo.filter((q) => q.vencimiento >= sumarDias(HOY, 2) && q.vencimiento <= sumarDias(HOY, 3)).slice(0, 2);
+  proximas.forEach((q, i) => {
+    const r = RES.get(q.reservaId), x = PAS.get(r.pasajeroId), v = VJ.get(r.viajeId), saldo = q.importe - (pagadoCuota.get(q.id) || 0);
+    tarea({ tipo: 'cuota_por_vencer', regla: 'cuota_por_vencer', clave: regla('cuota_por_vencer', r, x, q.id), prioridad: 'media', motivo: `${q.concepto} de «${v.nombre}»: vence el ${fechaAr(q.vencimiento)} (${plata(saldo, r.moneda)})`, reservaId: r.id, viajeId: v.id, pasajeroId: x.id, destinatario: destino(x), fechaLimite: q.vencimiento, plantilla: 'cuota_por_vencer',
+      texto: `Hola ${x.nombre}, te recordamos que el ${fechaAr(q.vencimiento)} vence la ${q.concepto.toLowerCase()} de tu viaje «${v.nombre}», por ${plata(saldo, r.moneda)}. Si ya la pagaste, avisanos así la registramos. ¡Gracias!`,
+      historial: i === 0 ? [paso(0, 8, 'generada', 'Generada por la regla «Cuota por vencer».'), paso(0, 9, 'lista', 'Texto revisado.')] : [paso(0, 8, 'generada', 'Generada por la regla «Cuota por vencer».'), paso(0, 9, 'pendiente', 'Quedó para más adelante: el pasajero avisó que paga el viernes.')] });
+  });
+}
+// 5) documentación observada: corrección pedida y enviada
+{
+  const d = documentos.find((d) => d.estado === 'observada' && activaYFutura(RES.get(d.reservaId)) && adultoConTel(PAS.get(d.pasajeroId)));
+  const r = RES.get(d.reservaId), x = PAS.get(d.pasajeroId), v = VJ.get(r.viajeId);
+  tarea({ tipo: 'documentacion_observada', regla: 'documentacion_observada', clave: regla('documentacion_observada', r, x, d.id), prioridad: 'alta', motivo: `${d.tipo}: observado`, reservaId: r.id, viajeId: v.id, pasajeroId: x.id, destinatario: destino(x), fechaLimite: d.fechaLimite, plantilla: 'documentacion_observada',
+    texto: `Hola ${x.nombre}, revisamos la documentación de «${v.nombre}» y hay que corregir: ${d.tipo}. Cuando la tengas, respondé este mensaje. ¡Gracias!`,
+    historial: [paso(3, 9, 'generada', 'Generada por la regla «Documentación para corregir».'), paso(3, 10, 'abierto', 'WhatsApp abierto con el mensaje. Falta confirmar si se envió.'), paso(3, 10, 'confirmada', 'Envío confirmado a mano.')] });
+  comunicaciones[comunicaciones.length - 1].confirmado = marca(3, 10);
+}
+// 6) a 8) comunicaciones manuales: últimos cupos (enviada, no enviada) y una nueva salida para menores cancelada
+{
+  const v = viajes.find((v) => v.modalidad === 'evento' && v.fechaSalida > HOY && v.estado === 'publicado');
+  const interesados = pasajeros.filter((x) => adultoConTel(x) && !reservas.some((r) => r.pasajeroId === x.id && r.viajeId === v.id)).slice(0, 2);
+  interesados.forEach((x, i) => tarea({ tipo: 'ultimos_cupos', origen: 'manual', regla: null, categoria: 'manual', clave: `manual|ultimos_cupos:${v.id}:${marca(2, 15)}|${x.id}`, prioridad: 'media', motivo: `Últimos cupos: «${v.nombre}»`, reservaId: null, viajeId: v.id, pasajeroId: x.id, destinatario: destino(x), fechaLimite: null, plantilla: 'ultimos_cupos',
+    texto: `Hola ${x.nombre}, quedan los últimos lugares para «${v.nombre}» del ${fechaAr(v.fechaSalida)}. Si querés reservar, respondé este mensaje.`,
+    historial: i === 0 ? [paso(2, 15, 'generada', 'Creada a mano por Natalia.'), paso(2, 16, 'abierto', 'WhatsApp abierto con el mensaje. Falta confirmar si se envió.'), paso(2, 16, 'confirmada', 'Envío confirmado a mano.')]
+      : [paso(2, 15, 'generada', 'Creada a mano por Natalia.'), paso(2, 16, 'abierto', 'WhatsApp abierto con el mensaje. Falta confirmar si se envió.'), paso(2, 17, 'no_enviada', 'No lo envié: ya había reservado por otro medio.')] }));
+  const ultima = comunicaciones[comunicaciones.length - (interesados.length)]; if (ultima) ultima.confirmado = marca(2, 16);
+  const x = pasajeros.find((x) => adultoConTel(x) && x.localidad === 'Mar del Plata') || interesados[0];
+  tarea({ tipo: 'nueva_salida_menores', origen: 'manual', regla: null, categoria: 'manual', clave: `manual|nueva_salida_menores:V-126:${marca(5, 12)}|${x.id}`, prioridad: 'baja', motivo: `Nueva salida para menores: «${V126.nombre}»`, reservaId: null, viajeId: 'V-126', pasajeroId: x.id, destinatario: destino(x), fechaLimite: null, plantilla: 'nueva_salida_menores',
+    texto: `Hola ${x.nombre}, abrimos la inscripción para «${V126.nombre}» (${fechaAr(V126.fechaSalida)}), una salida para chicos con coordinación de WithYou. ¿Querés que te pasemos la información?`,
+    historial: [paso(5, 12, 'generada', 'Creada a mano por Natalia.'), paso(4, 9, 'cancelada', 'Cancelada a mano: no tiene chicos en edad de la salida.')] });
+}
+// 9) aviso administrativo para Natalia: 10 días antes del vencimiento del mantenimiento (todavía sin ver)
+tarea({ tipo: 'mantenimiento', canal: 'interno', categoria: 'administrativa', regla: 'mantenimiento', clave: 'mantenimiento|OB-002:aviso_10|natalia', obligacionId: 'OB-002', prioridad: 'baja',
+  motivo: 'Mantenimiento mensual de WithYou: aviso 10 días antes del vencimiento (20/12/2026)', reservaId: null, viajeId: null, pasajeroId: null,
+  destinatario: { nombre: 'Natalia (agencia)', vinculo: 'Administración de WithYou', telefono: '' }, fechaLimite: '2026-12-20', plantilla: 'mantenimiento',
+  texto: 'Mantenimiento mensual de WithYou vence el 20/12/2026 ($ 45.000). Es el aviso de 10 días antes.',
+  historial: [{ fecha: '2026-12-10T09:00:00.000Z', estado: 'generada', nota: 'Generada por la regla «Mantenimiento de WithYou».' }] });
+const agregadosV12 = { comunicaciones: comunicaciones.slice(largoComV11).map((c) => c.id) };
+
 const datos = {
   meta: {
-    version: 11, generado: HOY, descripcion: 'Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.', agregados: { 3: agregadosV3, 10: agregadosV10, 11: agregadosV11 },
+    version: 12, generado: HOY, descripcion: 'Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.', agregados: { 3: agregadosV3, 10: agregadosV10, 11: agregadosV11, 12: agregadosV12 },
     // Cambios sobre registros ya existentes: se aplican a instalaciones anteriores solo si el registro sigue como estaba
     cambios: {
       4: [
@@ -1056,6 +1137,10 @@ const datos = {
       // salidas para menores: los datos de inscripción de Sofía (hija de María), si su ficha todavía no los tiene
       11: [
         { coleccion: 'pasajeros', id: sofiaYa.id, si: { nombre: 'Sofía', apellido: 'González' }, faltan: ['autorizadosRetiro'], poner: { autorizadosRetiro: sofiaYa.autorizadosRetiro } }
+      ],
+      // centro de comunicaciones: vencimientos administrativos de la plataforma (si la agencia todavía no tiene)
+      12: [
+        { contenido: 'agencia', faltan: ['obligaciones'], poner: { obligaciones } }
       ]
     }
   },

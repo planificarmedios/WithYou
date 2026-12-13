@@ -1,5 +1,5 @@
 // Avisos internos del sistema (la campana del panel y, en la etapa 3, del portal del pasajero).
-// No envían nada afuera: los mensajes por WhatsApp o correo llegan con la etapa 4.
+// No envían nada afuera: los mensajes por WhatsApp se gestionan en el centro de comunicaciones.
 
 import { db } from './db.js';
 

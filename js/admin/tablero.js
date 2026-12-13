@@ -34,7 +34,7 @@ export async function render() {
             ${d.alertas.length ? `<ul class="atencion">${d.alertas.map((a) => `<li class="${a.nivel}"><a href="${a.enlace}"><span class="atencion-ico">${ico(a.icono)}</span><div><strong>${esc(a.titulo)}</strong><span>${esc(a.texto)}</span></div>${a.importes ? montos(a.importes) : `<span class="chevron">${ico('chevron-right')}</span>`}</a></li>`).join('')}</ul>`
               : `<div class="atencion-vacia">${ico('circle-check')}No hay nada pendiente. ¡Todo en orden!</div>`}
           </div>
-          <p class="panel-nota">${ico('info')}Los avisos automáticos a los pasajeros (cuotas y documentación) llegan con la etapa 4; por ahora el contacto se hace desde cada ficha.</p>
+          <p class="panel-nota">${ico('info')}Los mensajes a los pasajeros (cuotas, documentación, salidas) se preparan en <a href="#/admin/comunicaciones">Comunicaciones</a>: las reglas generan las tareas y el envío por WhatsApp se confirma a mano.</p>
         </section>
         <section class="panel" aria-labelledby="tbSalidas">
           <div class="panel-cabecera"><h2 id="tbSalidas">${ico('calendar-days')}Próximas salidas</h2><a href="#/admin/viajes">Ver todos los viajes</a></div>

@@ -400,5 +400,13 @@ const ORDEN_ESTADO = ['no_habilitado', 'pendiente_revision', 'incompleta', 'comp
 export const ESTADOS_MENSAJE = {
   preparado: { texto: 'Preparado, sin confirmar', clase: 'chip-sol', icono: 'clock' },
   enviado: { texto: 'Enviado', clase: 'chip-mar', icono: 'circle-check' },
-  descartado: { texto: 'Descartado', clase: 'chip-gris', icono: 'x' }
+  descartado: { texto: 'Descartado', clase: 'chip-gris', icono: 'x' },
+  // estados del centro de comunicaciones (etapa C), por si el mensaje se gestionó desde ahí
+  generada: { texto: 'Generado', clase: 'chip-lavanda', icono: 'sparkles' },
+  pendiente: { texto: 'Pendiente', clase: 'chip-sol', icono: 'clock' },
+  lista: { texto: 'Listo para contactar', clase: 'chip-arena', icono: 'check' },
+  abierto: { texto: 'WhatsApp abierto, sin confirmar', clase: 'chip-sol', icono: 'message-circle' },
+  confirmada: { texto: 'Enviado', clase: 'chip-mar', icono: 'circle-check' },
+  no_enviada: { texto: 'No enviado', clase: 'chip-gris', icono: 'circle-x' },
+  cancelada: { texto: 'Cancelado', clase: 'chip-gris', icono: 'x' }
 };
