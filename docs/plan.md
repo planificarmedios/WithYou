@@ -370,3 +370,54 @@ Pedido de Leandro: «continuar con todo lo pendiente… resolvé fotos, textos y
 - **Datos versión 10:** familias nuevas en `meta.agregados[10]`; `meta.cambios[10]` con las reglas (solo si faltan) y el punto de subida de las reservas de eventos existentes (solo si no tienen uno). Nuevo en `migrar()`: la condición `faltan` (campos que tienen que estar vacíos: un `si` con `undefined` no sobrevive al JSON) y el remapeo de `representantes[].pasajeroId` cuando un pasajero agregado cambia de identificador.
 - **Archivos:** `js/services/menores.js` y `js/admin/embarque.js` (nuevos); `js/services/{documentos,pasajeros,reservas,tablero,portal,db}.js`, `js/components/format.js`, `js/admin/{pasajero-form,pasajero,reserva-form,reserva,acciones,documentacion,configuracion,viaje,tablero}.js`, `js/portal/{documentacion,reserva}.js`, `js/app.js`, `js/config.js` (0.4.0), `sw.js`, `css/admin.css`, `css/portal.css`, `assets/icons/sprite.svg` (6 íconos), `tools/generar-datos.mjs` y `data/initial-data.json`.
 - **Pruebas:** actualización de instalaciones 73/73 (v9 → v10, reglas y punto propios que se respetan, choque de identificadores con remapeo del acompañante y del representante); reglas de menores 21/21; sitio 81/81 y 83/83; panel 97/97 (1366 px) y 99/99 (500 px), con 36 casos nuevos de menores, embarque y reglas; portal 53/53 y 53/53; desplegables 24/24 y 24/24.
+
+## 10. Contexto v2: GitHub, salidas de menores y etapas siguientes (13/12/2026)
+
+Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que sigue vigente).
+
+### 10.1 Repositorio y publicación
+
+- Repositorio independiente: `https://github.com/planificarmedios/WithYou` (público, rama `main`). Git se inicializó dentro de la carpeta del proyecto; no se tocó ningún archivo de TeAcompañamos (para el repositorio de TeAcompañamos, `WithYou/` sigue siendo una carpeta sin seguimiento).
+- Publicación: `.github/workflows/pages.yml` (GitHub Actions) copia `index.html`, `manifest.json`, `sw.js`, `css`, `js`, `data` y `assets` a `_site` y la publica en GitHub Pages con cada push a `main`. URL: https://planificarmedios.github.io/WithYou/
+- Excluidos por `.gitignore`: archivos del sistema y de editores, `node_modules`, `_site`, registros, `.env` y claves. Hoy no hay ninguno de esos archivos en la carpeta.
+- `.gitattributes`: texto con fin de línea normalizado; imágenes y fuentes como binarios.
+
+### 10.2 Compatibilidad con GitHub Pages
+
+- **Sin cambios necesarios:** todas las rutas son relativas, la navegación usa `#/…`, el service worker y el manifiesto usan `./` (alcance `/WithYou/`).
+- **Limitaciones (de la plataforma, no del código):** no hay PHP ni base de datos; cada navegador guarda sus datos (LocalStorage) y no se sincronizan entre dispositivos; las claves de demostración son visibles (es una demostración); no se pueden recibir archivos (la documentación registra solo estados); `planificarmedios.github.io` es el mismo origen para todos los sitios de la cuenta, por eso las claves de almacenamiento llevan el prefijo `withyou:`.
+
+### 10.3 Qué ya está y qué falta (frente al contexto v2)
+
+| Tema | Estado actual | Falta o se amplía |
+|---|---|---|
+| Sitio público con eventos primero (6.1) | Listo: inicio de eventos, página de eventos, catálogo, ficha, promociones, calendario, nosotros, contacto | Destinos como página propia (hoy, bloque `destinos` y catálogo turístico) |
+| Panel (6.2) | Listo: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas, configuración, embarque | Comunicaciones y contenido del sitio (etapas C y D) |
+| Portal y PWA sin Push (6.3, 6.4) | Listo | Acceso del responsable a los menores que representa (etapa B) |
+| Menores dentro de cualquier salida | Listo (bloque 3): edad al viajar, representantes, autorizaciones con alcance, reglas globales, acompañante, embarque | Es la base de la modalidad nueva |
+| **Modalidad «Menores»** (7) | No existe | Etapa B (prioridad) |
+| Requisitos configurables por salida con fuente (7.2, 7.3) | Reglas globales para todas las salidas | Checklist por salida |
+| Estados «No solicitado» y «No corresponde» (7.4) | 8 estados | Se suman 2 |
+| Habilitación general y «habilitar» con revisión (7.4, 7.6) | Requisitos calculados («Puede viajar») | Estado de habilitación explícito: reserva, inscripción y habilitación por separado |
+| Personas autorizadas a retirar, contacto de emergencia, información médica restringida (7.1, 7.2) | Contacto de emergencia en el pasajero | Datos por menor |
+| Edad mínima y máxima, fecha límite y acompañamiento por salida (7.6) | Fecha límite de la autorización global | Por salida |
+| Centro de comunicaciones y motor de reglas (8) | `whatsapp.js` (wa.me) y avisos internos | Etapa C |
+| Constructor visual (9) | Páginas con bloques, versiones y plantillas guardadas como datos; editor pendiente | Etapa D |
+| Estados de viaje (10) | Borrador, publicado, suspendido, finalizado, inscripciones abiertas o cerradas, completo (calculado) | «Cancelado» y «Cupos completos» explícitos; tipos configurables |
+| Producción (12) | Arquitectura separada (servicios, datos, interfaz) | Etapa F |
+
+### 10.4 Etapas
+
+- **A. Migración y publicación.** *Lista (13/12/2026).*
+- **B. Salidas de menores:** modalidad `menores` (tercera modalidad del mismo modelo de salidas); requisitos por salida (nombre, obligatorio, a quién se pide, fuente o fundamento, fecha límite) configurables desde la ficha; datos del menor (personas autorizadas a retirar, contacto de emergencia, información médica con acceso restringido); 10 estados de documento; habilitación (completa, incompleta, pendiente de revisión, no habilitado) con «Habilitar» solo si no hay obligatorios pendientes o rechazados; edad mínima y máxima, cupos, fecha límite y acompañamiento por salida; resumen por salida, alertas y filtros; mensajes al responsable con las variables pedidas; acceso del responsable en el portal. Datos de demostración: República de los Niños y Aquasol con menores y responsables ficticios en todos los escenarios.
+- **C. Centro de comunicaciones:** motor de reglas separado de la interfaz, tareas con los 7 estados, plantillas con variables, apertura de WhatsApp y confirmación manual, historial por pasajero y por salida, recordatorios de mantenimiento para Natalia y simulación de eventos.
+- **D. Contenido y constructor visual:** biblioteca de bloques, vista previa, propiedades, arrastrar y soltar, escritorio y móvil, borrador, publicar y restaurar; páginas Inicio, Nosotros, Eventos, Viajes, Promociones y Contacto; datos dinámicos desde sus módulos.
+- **E. Salidas:** estados «Cancelado» y «Cupos completos», tipos configurables y paradas intermedias.
+- **F. Producción:** PHP, MySQL, autenticación, roles, documentos privados, copias de seguridad, Cron Jobs, hosting y HTTPS.
+
+### 10.5 Decisiones y riesgos
+
+- **Nombres reales de eventos:** el contexto v2 cita Creamfields y la despedida de Messi como ejemplos. Se mantiene la decisión del 12/12/2026: nombres genéricos y ficticios en los datos de demostración (por ejemplo, «Festival electrónico Costa Sur»), sin marcas, logos ni personas reales, porque el sitio es público. Se cambia si Leandro lo decide.
+- **Lugares reales en las salidas de menores:** República de los Niños y Aquasol se usan solo como destinos (lugares públicos), sin logos ni fotos oficiales.
+- **Requisitos legales:** los requisitos de menores se muestran como configuración de la agencia, con su fuente; el sistema no los presenta como validación jurídica.
+- **Cuenta de administración de la demostración:** `planificarmedios@gmail.com` con clave `admin123`, visible en el sitio público (decisión del 12/12). Es una cuenta de demostración, sin seguridad real.
