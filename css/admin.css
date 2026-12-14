@@ -907,3 +907,7 @@ a.celda-principal:hover { color: var(--wy-violeta-700); }
   .ed-barra-acciones .btn { padding-inline: .7rem; }
   .ed-barra-acciones { justify-content: space-between; }
 }
+
+/* RoadMap junto a «Ver sitio» y perfil sugerido en el ingreso */
+@media (max-width: 560px) { .adm-superior .btn-roadmap span { display: none; } }
+.ingreso-perfiles button.sugerido { border-color: var(--wy-mar); box-shadow: 0 0 0 3px var(--wy-mar-100); }

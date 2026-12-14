@@ -535,3 +535,37 @@ Versión de datos 12 (sin migración), aplicación 0.7.0. Pantalla `#/admin/cont
 - Pie de página compacto (mismos enlaces, unos 337 px de alto en escritorio) y botón «Preparar» de Comunicaciones en verde WhatsApp (aplicación 0.7.1 y 0.7.2).
 - Portada del inicio con eventos: foto del festival al atardecer aportada por Leandro (`festival-atardecer`, 836 × 537 px). Versión de datos 13: las instalaciones anteriores la reciben solo si su portada conserva la foto anterior (también el borrador); una foto elegida en el editor se respeta. Aplicación 0.7.3.
 - La portada pasa a la foto del público de un recital con las manos en alto (`recital-manos`, 678 × 452 px, aportada por Leandro); la del atardecer queda en la biblioteca de imágenes. Versión de datos 14, con la misma regla (solo si la portada conserva la foto anterior). Aplicación 0.7.4.
+
+## 14. RoadMap de la presentación comercial (14/12/2026)
+
+Aplicación 0.8.0, sin cambios en la versión de datos. Guía para presentar WithYou en unos 20 minutos con un único caso: Juan Pérez reserva el «Festival Rock en el Río» (V-119).
+
+### 14.1 Cómo se usa
+
+- Botón **RoadMap** junto a «Ver sitio», en la barra superior del panel. Abre una ventana con 10 etapas: número y título, quién actúa, qué pasa, qué mostrar, el valor para el negocio, la duración y los botones que llevan a las pantallas reales.
+- Anterior y Siguiente, los números de etapa para saltar, barra de progreso y cerrar. Al ir a una pantalla la ventana se cierra; la píldora «RoadMap n/10» (abajo a la izquierda, en el sitio, el panel y el portal) la vuelve a abrir en la misma etapa.
+- Etapas y minutos: 1 el visitante descubre WithYou (2); 2 Juan quiere reservar (1); 3 Natalia recibe la consulta (2); 4 la ficha del pasajero (1); 5 la reserva (2); 6 documentación (1,5); 7 pagos, cuotas y saldo (2); 8 comunicaciones (1,5); 9 Juan entra a su portal (4); 10 todo integrado (3).
+- Para el portal se ingresa como Juan (el ingreso llega con su perfil de demostración elegido) y para volver, como Natalia. No se cambió la seguridad: son los mismos accesos de demostración de siempre.
+- «Terminar la presentación» oculta la píldora; «Reiniciar escenario» vuelve el caso al punto de partida.
+
+### 14.2 Escenario
+
+- Se arma la primera vez que se abre el RoadMap, con los mismos servicios del panel: consulta de Juan por el Festival (ya respondida), reserva confirmada con punto de encuentro en Plaza Mitre, seña del 30 % pagada por Mercado Pago y dos cuotas, DNI recibido sin revisar, comprobante de la seña verificado, una tarea de Comunicaciones con el punto de encuentro y los horarios, y tres novedades en el portal.
+- Cada registro lleva `escenario: 'presentacion'`: reiniciar borra solo esos (y lo que cuelga de su reserva) y los vuelve a crear; el resto de los datos no cambia. Si Juan ya tiene otra reserva en esa salida, o la salida ya pasó, el RoadMap lo explica y no arma nada.
+- Pantallas que aceptan un destino directo (para los botones de la guía): Pagos `?registrar=1&reserva=R-x` (el pago llega con la reserva elegida), Comunicaciones `?tarea=M-x` (abre la tarea) e Ingreso `?usuario=` (elige el perfil de demostración).
+
+### 14.3 Archivos
+
+- Nuevos: `js/services/presentacion.js` (escenario) y `js/components/roadmap.js` (ventana y píldora).
+- Modificados: `js/admin/layout.js` (botón), `js/admin/pagos.js`, `js/admin/comunicaciones.js`, `js/admin/ingreso.js`, `js/app.js`, `css/styles.css`, `css/admin.css`, `js/config.js` y `sw.js`.
+
+### 14.4 Pruebas
+
+- Navegador, a 1366 y 504 px: RoadMap 48/48 (botón, ventana, navegación entre etapas, escenario coherente, cada acceso a su pantalla, consulta, ficha, reserva, documentación, registrar pago, tarea, ingreso y portal de Juan, vuelta al panel, reiniciar sin duplicados, terminar, sin desborde ni errores); sitio 81/81 y 83/83, panel 97/97 y 99/99, portal 53/53, comunicaciones 46/46, contenido 63/63, menores 45/45 y desplegables 24/24. Capturas a 1366, 390 y 360 px.
+- Node: inscripciones 41/41, portal del responsable 16/16, menores 22/22 y migración 119/119; comunicaciones 74/75 (el caso que falla depende de la fecha y falla igual en la versión anterior).
+
+### 14.5 Límites
+
+- Como toda la demostración, el escenario vive en el navegador: cada navegador tiene el suyo y se arma al abrir el RoadMap.
+- Hay una sola sesión a la vez: entrar al portal de Juan cierra la de Natalia (se vuelve con un toque).
+- El envío por WhatsApp sigue siendo manual (wa.me) y las consultas se responden fuera del sistema.

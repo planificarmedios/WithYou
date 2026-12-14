@@ -401,5 +401,7 @@ export async function render(ctx) {
   el.addEventListener('change', (e) => { const s = e.target.closest('[data-filtro]'); if (s) { filtros[s.dataset.filtro] = s.value; aplicar(); } });
   aplicar();
   if (ctx.query.get('nueva')) setTimeout(async () => { if (await abrirNueva(listaViajes, ctx.query.get('viaje') || '')) recargar(); }, 0);
+  // acceso directo a una tarea (por ejemplo, desde el RoadMap de la presentación)
+  else if (ctx.query.get('tarea') && tareas.some((t) => t.id === ctx.query.get('tarea'))) setTimeout(async () => { if (await abrirTarea(ctx.query.get('tarea'))) recargar(); }, 0);
   return el;
 }

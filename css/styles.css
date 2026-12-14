@@ -218,3 +218,50 @@ select.control { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://
 .dsp-opcion mark { background: var(--wy-arena-100); color: inherit; border-radius: 3px; padding: 0 1px; }
 .dsp-vacio { padding: .9rem .8rem; color: var(--wy-texto-suave); font-size: .88rem; }
 @media (prefers-reduced-motion: reduce) { .dsp-panel { animation: none; } }
+
+/* ---------- RoadMap de la presentación comercial ---------- */
+.btn-info { background: var(--wy-mar-100); color: #0d6e65; border: 1px solid #b3ebe3; }
+.btn-info:hover { background: #c9f1eb; color: #0a5c54; border-color: #8fdfd4; }
+.modal.modal-roadmap { width: min(100%, 760px); }
+.modal-roadmap .modal-pie { display: flex; align-items: center; gap: .5rem; }
+.roadmap-pie-esp { flex: 1; }
+.roadmap-pasos { list-style: none; margin: 0 0 .6rem; padding: 0; display: flex; gap: .3rem; justify-content: space-between; }
+.roadmap-pasos li { flex: 1; display: flex; min-width: 0; }
+.roadmap-pasos button { flex: 1; min-width: 0; padding: 0; height: 30px; border-radius: 8px; border: 1px solid var(--wy-borde); background: #fff; color: var(--wy-gris-500); font-weight: 700; font-size: .82rem; cursor: pointer; transition: background var(--wy-trans), color var(--wy-trans), border-color var(--wy-trans); }
+.roadmap-pasos button:hover { border-color: var(--wy-mar); color: #0d6e65; }
+.roadmap-pasos button.hecha { background: var(--wy-mar-100); border-color: #b3ebe3; color: #0d6e65; }
+.roadmap-pasos button.actual { background: #0d6e65; border-color: #0d6e65; color: #fff; }
+.roadmap-progreso { height: 4px; border-radius: 4px; background: var(--wy-gris-100); overflow: hidden; margin-bottom: 1rem; }
+.roadmap-progreso span { display: block; height: 100%; background: linear-gradient(90deg, var(--wy-mar), #0d6e65); transition: width 240ms ease; }
+.roadmap-cabeza { display: flex; gap: .8rem; align-items: center; margin-bottom: .55rem; }
+.roadmap-icono { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--wy-mar-100); color: #0d6e65; flex: none; }
+.roadmap-icono .ico { width: 22px; height: 22px; }
+.roadmap-meta { margin: 0; font-size: .8rem; color: var(--wy-gris-500); display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.roadmap-meta span { color: var(--wy-gris-300); }
+.roadmap-cabeza h3 { margin: .1rem 0 0; font-size: 1.2rem; }
+.roadmap-que { margin: 0 0 .85rem; color: var(--wy-gris-700); }
+.roadmap-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: .8rem; }
+.roadmap-cols h4 { display: flex; align-items: center; gap: .4rem; margin: 0 0 .4rem; font-size: .84rem; text-transform: uppercase; letter-spacing: .04em; color: var(--wy-gris-500); }
+.roadmap-cols ul { margin: 0; padding-left: 1.1rem; font-size: .92rem; display: grid; gap: .25rem; }
+.roadmap-valor { padding: .75rem .9rem; border-radius: 12px; background: var(--wy-lavanda-50); border: 1px solid #ece2fb; }
+.roadmap-valor p { margin: 0; font-size: .92rem; color: var(--wy-tinta); }
+.roadmap-nota { display: flex; gap: .5rem; align-items: flex-start; margin: .8rem 0 0; padding: .55rem .75rem; border-radius: 10px; background: #fff8e6; color: #7a5a00; font-size: .86rem; }
+.roadmap-nota .ico { margin-top: .15rem; }
+.roadmap-acciones { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.roadmap-escenario { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin: 1.1rem 0 0; padding-top: .8rem; border-top: 1px solid var(--wy-borde); font-size: .8rem; color: var(--wy-gris-500); }
+.roadmap-escenario > span { flex: 1 1 260px; display: flex; gap: .4rem; align-items: flex-start; }
+.roadmap-escenario > span > span { display: block; }
+.roadmap-escenario .ico { margin-top: .1rem; }
+.roadmap-pildora { position: fixed; left: 1rem; bottom: 4.4rem; z-index: 895; display: inline-flex; align-items: center; gap: .55rem; max-width: min(360px, calc(100vw - 2rem)); padding: .5rem .95rem .5rem .75rem; border: 0; border-radius: 999px; background: #0d6e65; color: #fff; font: inherit; font-size: .84rem; cursor: pointer; box-shadow: 0 10px 26px rgba(13, 110, 101, .35); }
+.roadmap-pildora:hover { background: #0a5c54; }
+.roadmap-pildora[hidden] { display: none; }
+.roadmap-pildora span { display: flex; gap: .4rem; align-items: baseline; min-width: 0; }
+.roadmap-pildora em { font-style: normal; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 640px) {
+  .roadmap-cols { grid-template-columns: 1fr; }
+  .roadmap-pasos { gap: .2rem; }
+  .roadmap-pasos button { height: 26px; font-size: .72rem; border-radius: 6px; }
+  .roadmap-meta span { display: none; }
+  .roadmap-pildora em { display: none; }
+  .roadmap-acciones .btn { flex: 1 1 100%; }
+}

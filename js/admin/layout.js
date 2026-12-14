@@ -56,6 +56,7 @@ export async function montarLayout(raiz) {
         <span class="adm-fecha">${esc(fechaLarga(hoyISO()))}</span>
         <div class="adm-superior-acciones">
           <a class="btn btn-chico btn-borde btn-ver-sitio" href="#/sitio" title="Ver el sitio público">${ico('globe')}<span>Ver sitio</span></a>
+          <button type="button" class="btn btn-chico btn-info btn-roadmap" data-roadmap title="Guía de la presentación comercial">${ico('route')}<span>RoadMap</span></button>
           <div class="adm-campana">
             <button type="button" class="adm-icono-btn" data-campana aria-label="Avisos" aria-expanded="false" aria-haspopup="true">${ico('bell')}<span class="punto" hidden></span></button>
           </div>
@@ -72,6 +73,7 @@ export async function montarLayout(raiz) {
   const abrirMenu = () => { el.classList.add('menu-abierto'); botonMenu.setAttribute('aria-expanded', 'true'); $('.adm-nav a[href]', el).focus(); };
   const cerrarMenu = () => { el.classList.remove('menu-abierto'); botonMenu.setAttribute('aria-expanded', 'false'); };
   botonMenu.addEventListener('click', abrirMenu);
+  $('[data-roadmap]', el).addEventListener('click', async () => (await import('../components/roadmap.js')).abrirRoadmap());
 
   let panel = null;
   const cerrarAvisos = () => { panel?.remove(); panel = null; campana.setAttribute('aria-expanded', 'false'); };

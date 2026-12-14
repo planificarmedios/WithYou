@@ -104,6 +104,7 @@ export async function render(ctx) {
   });
   el.addEventListener('change', (e) => { const s = e.target.closest('[data-filtro]'); if (s) { filtros[s.dataset.filtro] = s.value; aplicar(); } });
   aplicar();
-  if (ctx.query.get('registrar')) setTimeout(async () => { if (await abrirRegistrarPago()) recargar(); }, 0);
+  // ?registrar=1 abre el formulario; con &reserva=R-… trae esa reserva y su próxima cuota
+  if (ctx.query.get('registrar')) setTimeout(async () => { if (await abrirRegistrarPago({ reservaId: (await import('../services/db.js')).db.buscar('reservas', ctx.query.get('reserva') || '')?.id || null })) recargar(); }, 0);
   return el;
 }

@@ -69,6 +69,9 @@ export async function render(ctx) {
       ctx.navegar(destinoSeguro(volver, s.rol), { reemplazar: true });
     } catch (err) { marcar(err.campo || 'clave', err.message); }
   });
-  setTimeout(() => form.elements.usuario.focus(), 50);
+  // ?usuario=…: deja elegido ese perfil de demostración (solo si corresponde al perfil pedido), como si se lo hubiera tocado
+  const sugerido = usuarios.find((u) => u.usuario === ctx.query.get('usuario') && (u.rol === 'admin') === (perfil === 'admin'));
+  if (sugerido) { $(`[data-perfil="${CSS.escape(sugerido.usuario)}"]`, el)?.classList.add('sugerido'); form.elements.usuario.value = sugerido.email || sugerido.usuario; form.elements.clave.value = sugerido.clave; }
+  setTimeout(() => (sugerido ? form.querySelector('[type=submit]') : form.elements.usuario).focus(), 50);
   return el;
 }

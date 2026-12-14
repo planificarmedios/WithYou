@@ -57,6 +57,10 @@ Son accesos **solo de demostración**: no son un mecanismo de autenticación seg
 
 El panel se abre en `#/admin` y el portal del pasajero en `#/portal`; sin sesión, los dos llevan a `#/ingreso`. Cada perfil entra solo a su área, y un pasajero ve únicamente sus propios datos.
 
+## RoadMap de la presentación
+
+En el panel, el botón **RoadMap** (junto a «Ver sitio») abre una guía de 10 etapas para presentar WithYou en unos 20 minutos con un solo caso: Juan Pérez reserva el «Festival Rock en el Río». Cada etapa explica qué mostrar y qué valor tiene, y lleva a las pantallas reales; la píldora «RoadMap n/10» vuelve a la guía desde cualquier pantalla. El escenario se arma con datos ficticios marcados y se puede reiniciar sin tocar el resto. Detalle en `docs/plan.md`, sección 14.
+
 ## Aplicación instalable
 
 El portal se puede instalar como aplicación (PWA) desde el navegador: en Chrome, Edge y Android, con «Instalar la app» (en Inicio o en Mis datos) o desde el menú del navegador; en iPhone y iPad, con «Compartir» → «Agregar a inicio». La aplicación abre directo en el portal.

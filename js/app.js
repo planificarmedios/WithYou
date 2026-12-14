@@ -76,6 +76,8 @@ async function iniciar() {
     if (r.instalacion === 'nueva') console.info('[WithYou] Datos de demostración instalados en este navegador.');
     rutas();
     iniciarRouter(app);
+    // presentación comercial en curso (RoadMap abierto antes en esta pestaña): píldora para volver a la guía
+    try { if (sessionStorage.getItem('withyou:roadmap:v1')) import('./components/roadmap.js').then((m) => m.iniciarPildora()); } catch (e) { /* sin almacenamiento */ }
   } catch (e) {
     console.error(e);
     const archivo = location.protocol === 'file:';

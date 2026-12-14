@@ -2,7 +2,7 @@
 // No maneja notificaciones Push (decisión del proyecto): no hay eventos «push» ni «notificationclick».
 // Los datos del pasajero viven en el navegador (LocalStorage), así que sin conexión se ve lo último guardado.
 
-const VERSION = 'withyou-0.7.4';
+const VERSION = 'withyou-0.8.0';
 const ARCHIVOS = 'withyou-archivos-' + VERSION;
 const IMAGENES = 'withyou-imagenes-' + VERSION;
 
