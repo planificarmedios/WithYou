@@ -1,12 +1,14 @@
 // Bloques del sitio público y renderizador de páginas.
 // Cada página se guarda como datos (lista ordenada de secciones con su tipo y sus propiedades)
-// y este módulo la convierte en HTML. El editor visual (etapa 6) modifica esos datos; nunca HTML ni CSS.
+// y este módulo la convierte en HTML. El editor visual (etapa D) modifica esos datos; nunca HTML ni CSS.
+// Las propiedades editables de cada bloque y su validación están en bloques-esquema.js.
 //
 // Cada bloque define:
 //   nombre   texto para el editor
 //   datos    (props, ctx) => promesa con lo que necesita de los servicios (viajes, promociones, contenido)
 //   html     (props, datos) => marcado de la sección
 //   montar   (el, props, datos, ctx) => comportamiento (opcional)
+//   vacio    (props) => motivo que muestra el editor cuando el bloque no tiene nada para mostrar (opcional)
 
 import { imagen } from '../config.js';
 import { crear, esc, ico, $, $$ } from './dom.js';
@@ -18,6 +20,7 @@ import { abrirVisor, abrirModal } from './ui.js';
 import { mejorarSelect, autocompletar } from './desplegable.js';
 import { abrirConsultaViaje, formularioConsulta } from './formConsulta.js';
 import { dinero, fechaMedia, nombreMes, numero, aFecha, horaSalida } from './format.js';
+import { enlaceSeguro, ESQUEMAS } from './bloques-esquema.js';
 
 const CLASE_FONDO = { claro: '', suave: 'seccion-suave', noche: 'seccion-noche' };
 const fondo = (p) => CLASE_FONDO[p.fondo] ?? '';
@@ -33,7 +36,37 @@ function cabecera(p, boton = '') {
 const seccion = (p, interior) => `<section class="seccion ${fondo(p)}"><div class="contenedor">${interior}</div></section>`;
 const estrellas = (n) => Array.from({ length: 5 }, (_, i) => `<span class="${i < n ? 'llena' : ''}">${ico('star')}</span>`).join('');
 const ESTILO_BOTON = { marca: 'btn-marca', borde: 'btn-borde', acento: 'btn-acento', vidrio: 'btn-vidrio' };
-const botones = (lista = []) => lista.filter((b) => b && b.texto).map((b) => `<a class="btn ${ESTILO_BOTON[b.estilo] || 'btn-marca'}" href="${esc(b.enlace || '#/sitio')}">${b.icono ? ico(b.icono) : ''}${esc(b.texto)}</a>`).join('');
+// Botones configurables: solo rutas internas del sitio o dos acciones (consulta y WhatsApp)
+function botones(lista = []) {
+  return lista.filter((b) => b && b.texto).map((b) => {
+    const clase = `btn ${ESTILO_BOTON[b.estilo] || 'btn-marca'}`;
+    const interior = `${b.icono ? ico(b.icono) : ''}${esc(b.texto)}`;
+    const destino = enlaceSeguro(b.enlace || '#/sitio');
+    if (destino === 'accion:consulta') return `<button type="button" class="${clase}" data-consulta-general>${interior}</button>`;
+    if (destino === 'accion:whatsapp') return `<button type="button" class="${clase}" data-whatsapp-contacto>${interior}</button>`;
+    return `<a class="${clase}" href="${esc(destino)}">${interior}</a>`;
+  }).join('');
+}
+// Texto con formato mínimo y seguro: se escapa todo y después se aplican **negrita**, *cursiva*, listas «- » y subtítulos «## »
+export function textoEnriquecido(fuente) {
+  const enLinea = (t) => esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/(^|[^*])\*(?!\s)([^*]+?)\*/g, '$1<em>$2</em>');
+  return String(fuente || '').replace(/\r/g, '').split(/\n\s*\n/).map((bloque) => {
+    const lineas = bloque.split('\n').filter((l) => l.trim());
+    if (!lineas.length) return '';
+    if (lineas.every((l) => /^\s*[-•]\s+/.test(l))) return `<ul>${lineas.map((l) => `<li>${enLinea(l.replace(/^\s*[-•]\s+/, ''))}</li>`).join('')}</ul>`;
+    if (lineas.length === 1 && /^##\s+/.test(lineas[0])) return `<h3>${enLinea(lineas[0].replace(/^##\s+/, ''))}</h3>`;
+    return `<p>${lineas.map(enLinea).join('<br>')}</p>`;
+  }).join('');
+}
+// Enlace de YouTube o Vimeo → dirección para incrustar (sin cookies de seguimiento); cualquier otra cosa no se acepta
+export function videoIncrustado(url) {
+  const u = String(url || '').trim();
+  let m = u.match(/^https:\/\/(?:www\.|m\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})(?:[?&#]|$)/);
+  if (m) return { proveedor: 'YouTube', src: `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0` };
+  m = u.match(/^https:\/\/(?:www\.)?(?:player\.)?vimeo\.com\/(?:video\/)?(\d{6,12})(?:[/?#]|$)/);
+  if (m) return { proveedor: 'Vimeo', src: `https://player.vimeo.com/video/${m[1]}?autoplay=1&dnt=1` };
+  return null;
+}
 // Reemplaza {variables} de los textos configurables por datos calculados
 const completar = (texto, vars) => String(texto || '').replace(/\{(\w+)\}/g, (m, k) => (k in vars ? vars[k] : m));
 
@@ -118,6 +151,7 @@ export const BLOQUES = {
       const lista = p.fuente === 'proximos' ? (await viajesService.publicos()).filter((v) => !p.modalidad || (v.modalidad || 'turismo') === p.modalidad).slice(0, cantidad) : await viajesService.destacados(cantidad, p.modalidad);
       return { lista, categorias: await contenidoService.categorias() };
     },
+    vacio: () => 'No hay viajes publicados que coincidan con este tipo de salida.',
     html(p, { lista, categorias }) {
       if (!lista.length) return '';
       const todos = p.modalidad === 'evento' ? ['#/sitio/eventos', 'Ver todos los eventos'] : p.modalidad === 'menores' ? ['#/sitio/viajes?modalidad=menores', 'Ver todas las salidas para chicos'] : p.modalidad === 'turismo' ? ['#/sitio/viajes?modalidad=turismo', 'Ver todos los viajes turísticos'] : ['#/sitio/viajes', 'Ver todos los viajes'];
@@ -133,6 +167,7 @@ export const BLOQUES = {
       const [publicos, categorias] = await Promise.all([viajesService.publicos(), contenidoService.categorias()]);
       return { lista: publicos.filter((v) => v.modalidad === 'evento').slice(0, Number(p.cantidad) || 5), categorias };
     },
+    vacio: () => 'No hay traslados a eventos publicados.',
     html(p, { lista, categorias }) {
       if (!lista.length) return '';
       const dia = (iso) => aFecha(iso).toLocaleDateString('es-AR', { weekday: 'short' }).replace('.', '');
@@ -155,6 +190,7 @@ export const BLOQUES = {
   // Pasos numerados (por ejemplo, «Cómo funciona un traslado») y, opcionalmente, los puntos de encuentro
   pasos: {
     nombre: 'Pasos y puntos de encuentro',
+    vacio: () => 'Agregá al menos un paso.',
     html(p) {
       const pasos = p.pasos || [];
       if (!pasos.length) return '';
@@ -185,6 +221,7 @@ export const BLOQUES = {
   destinos: {
     nombre: 'Destinos populares',
     async datos(p) { return { destinos: (await viajesService.destinos()).slice(0, Number(p.cantidad) || 5) }; },
+    vacio: () => 'No hay destinos con salidas publicadas.',
     html(p, { destinos }) {
       if (!destinos.length) return '';
       return seccion(p, cabecera(p) + `<div class="mosaico-destinos">
@@ -204,6 +241,7 @@ export const BLOQUES = {
       const cantidad = Number(p.cantidad) || 0;
       return { lista: cantidad ? todas.slice(0, cantidad) : todas, total: todas.length };
     },
+    vacio: () => 'No hay promociones vigentes: en el sitio este bloque no se muestra hasta que haya alguna.',
     html(p, { lista, total }) {
       // En la portada, sin promociones vigentes la sección no se muestra; en la página de promociones se avisa
       if (!lista.length) {
@@ -313,6 +351,7 @@ export const BLOQUES = {
 
   cifras: {
     nombre: 'Cifras destacadas',
+    vacio: () => 'Agregá al menos una cifra.',
     html(p) {
       const items = (p.items || []).filter((i) => i && i.valor);
       if (!items.length) return '';
@@ -358,11 +397,100 @@ export const BLOQUES = {
 
   preguntas: {
     nombre: 'Preguntas frecuentes',
+    vacio: () => 'Agregá al menos una pregunta.',
     html(p) {
       const items = (p.items || []).filter((i) => i && i.pregunta);
       if (!items.length) return '';
       return `<section class="seccion ${fondo(p)}"><div class="contenedor preguntas">${cabecera(p)}
         <div class="acordeon">${items.map((i) => `<details class="pregunta"><summary>${esc(i.pregunta)}${ico('chevron-down')}</summary><p>${esc(i.respuesta)}</p></details>`).join('')}</div>
+      </div></section>`;
+    }
+  },
+
+  // Bloques agregados con el editor visual (etapa D)
+  texto: {
+    nombre: 'Texto',
+    vacio: () => 'Escribí un título o un contenido.',
+    html(p) {
+      const cuerpo = textoEnriquecido(p.contenido);
+      if (!cuerpo && !p.titulo && !p.antetitulo) return '';
+      const clases = ['bloque-texto', 'revelar', p.alineacion === 'centro' ? 'bloque-texto-centro' : '', p.ancho === 'normal' ? '' : 'bloque-texto-angosto'].filter(Boolean).join(' ');
+      return seccion(p, `<div class="${clases}">${cabecera({ ...p, texto: p.texto })}${cuerpo ? `<div class="texto-rico">${cuerpo}</div>` : ''}</div>`);
+    }
+  },
+
+  columnas: {
+    nombre: 'Columnas',
+    vacio: () => 'Agregá al menos una columna.',
+    html(p) {
+      const items = (p.items || []).filter((i) => i && (i.titulo || i.texto));
+      if (!items.length) return '';
+      const cols = ['2', '3', '4'].includes(String(p.columnas)) ? ` columnas-${p.columnas}` : '';
+      return seccion(p, cabecera(p) + `<div class="bloque-columnas${cols}">${items.map((i) => {
+        const interior = `${i.icono ? `<span class="columna-icono">${ico(i.icono)}</span>` : ''}${i.titulo ? `<h3>${esc(i.titulo)}</h3>` : ''}${i.texto ? `<p>${esc(i.texto)}</p>` : ''}`;
+        const destino = i.enlace ? enlaceSeguro(i.enlace) : '';
+        return destino && !destino.startsWith('accion:') ? `<a class="columna columna-enlace revelar" href="${esc(destino)}">${interior}<span class="columna-ir">${ico('arrow-right')}</span></a>` : `<div class="columna revelar">${interior}</div>`;
+      }).join('')}</div>`);
+    }
+  },
+
+  botones: {
+    nombre: 'Botones',
+    vacio: () => 'Agregá al menos un botón con texto.',
+    html(p) {
+      const html = botones(p.botones);
+      if (!html) return '';
+      return `<section class="seccion seccion-botones ${fondo(p)}"><div class="contenedor bloque-botones ${p.alineacion === 'izquierda' ? '' : 'bloque-botones-centro'}">${html}</div></section>`;
+    }
+  },
+
+  video: {
+    nombre: 'Video',
+    vacio: (p) => (p.url ? 'El enlace no es de YouTube ni de Vimeo: revisalo.' : 'Pegá el enlace de un video de YouTube o Vimeo.'),
+    html(p) {
+      const v = videoIncrustado(p.url);
+      if (!v) return '';
+      return seccion(p, cabecera(p) + `<div class="bloque-video revelar">
+        <button type="button" class="video-fachada" data-video="${esc(v.src)}" aria-label="Reproducir el video${p.titulo ? ': ' + esc(p.titulo) : ''}">
+          <img src="${imagen(p.imagen || 'festival-escenario')}" alt="" loading="lazy">
+          <span class="video-play">${ico('play')}</span>
+          <small>Video de ${v.proveedor} · se carga al tocarlo</small>
+        </button></div>`);
+    },
+    montar(el, p) {
+      const b = $('[data-video]', el);
+      b?.addEventListener('click', () => {
+        const marco = document.createElement('iframe');
+        marco.src = b.dataset.video;
+        marco.title = p.titulo || 'Video';
+        marco.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        marco.allowFullscreen = true;
+        marco.referrerPolicy = 'strict-origin-when-cross-origin';
+        b.replaceWith(marco);
+      });
+    }
+  },
+
+  separador: {
+    nombre: 'Separador',
+    html(p) {
+      const estilo = ['puntos', 'ola'].includes(p.estilo) ? p.estilo : 'linea';
+      return `<div class="bloque-separador ${fondo(p)}" role="separator"><div class="contenedor"><span class="separador-${estilo} ${p.ancho === 'corto' ? 'separador-corto' : ''}"></span></div></div>`;
+    }
+  },
+
+  espaciador: {
+    nombre: 'Espacio',
+    html(p) { return `<div class="bloque-espacio espacio-${['chico', 'grande'].includes(p.alto) ? p.alto : 'medio'} ${fondo(p)}" aria-hidden="true"></div>`; }
+  },
+
+  whatsapp: {
+    nombre: 'Banda de WhatsApp',
+    html(p) {
+      return `<section class="seccion-contacto"><div class="contenedor whatsapp-banda revelar">
+        <span class="whatsapp-banda-icono">${ico('message-circle')}</span>
+        <div>${p.antetitulo ? `<span class="antetitulo">${esc(p.antetitulo)}</span>` : ''}<h2>${esc(p.titulo || '¿Hablamos por WhatsApp?')}</h2>${p.texto ? `<p>${esc(p.texto)}</p>` : ''}</div>
+        <button type="button" class="btn btn-whatsapp" data-whatsapp-contacto>${ico('message-circle')}${esc(p.boton || 'Escribir por WhatsApp')}</button>
       </div></section>`;
     }
   }
@@ -393,25 +521,34 @@ export function tarjetaPromocion(pr) {
   </article>`;
 }
 
+// Aviso que el editor muestra en lugar de un bloque que no tiene nada para mostrar
+function avisoEditor(s, motivo) {
+  const nombre = ESQUEMAS[s.tipo]?.nombre || BLOQUES[s.tipo]?.nombre || s.tipo;
+  return `<section class="previa-vacia"><div class="contenedor"><div>${ico('info')}<strong>${esc(nombre)}</strong><span>${esc(motivo)}</span></div></div></section>`;
+}
+
 // Arma una página a partir de su configuración publicada.
 // Un bloque desconocido o con error no rompe la página: se omite y queda registrado en la consola.
+// Con ctx.editor (vista previa del editor) se reciben también las secciones ocultas y los bloques vacíos muestran un aviso.
 export async function renderPagina(pagina, ctx = {}) {
   const el = crear(`<div class="pagina-bloques pagina-${esc(pagina.id)}"></div>`);
   const preparadas = await Promise.all(pagina.secciones.map(async (s) => {
     const bloque = BLOQUES[s.tipo];
-    if (!bloque) { console.warn('[WithYou] Bloque desconocido:', s.tipo); return null; }
+    if (!bloque) { console.warn('[WithYou] Bloque desconocido:', s.tipo); return ctx.editor ? { s, html: avisoEditor(s, 'Este tipo de bloque no existe en esta versión.') } : null; }
     try {
       const props = s.props || {};
       const datos = bloque.datos ? await bloque.datos(props, ctx) : {};
       const html = bloque.html(props, datos);
-      return html ? { s, bloque, props, datos, html } : null;
-    } catch (e) { console.error('[WithYou] Error en el bloque', s.id, e); return null; }
+      if (html) return { s, bloque, props, datos, html };
+      return ctx.editor ? { s, html: avisoEditor(s, bloque.vacio ? bloque.vacio(props) : 'Este bloque no tiene contenido para mostrar.') } : null;
+    } catch (e) { console.error('[WithYou] Error en el bloque', s.id, e); return ctx.editor ? { s, html: avisoEditor(s, 'No se pudo mostrar este bloque.') } : null; }
   }));
   for (const item of preparadas.filter(Boolean)) {
     const nodo = crear(item.html);
     nodo.dataset.seccion = item.s.id;
+    if (ctx.editor) { nodo.dataset.tipo = item.s.tipo; if (item.s.visible === false) nodo.classList.add('previa-oculta'); }
     el.appendChild(nodo);
-    if (item.bloque.montar) item.bloque.montar(nodo, item.props, item.datos, ctx);
+    if (item.bloque?.montar) item.bloque.montar(nodo, item.props, item.datos, ctx);
   }
   // Botones «Hacer una consulta» de cualquier bloque
   $$('[data-consulta-general]', el).forEach((b) => b.addEventListener('click', async () => abrirConsultaViaje(null, await viajesService.publicos(), 'contacto')));

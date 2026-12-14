@@ -103,8 +103,8 @@ Además, los datos traen:
 | 3 | Portal del pasajero + PWA instalable (sin notificaciones Push) | Lista (12/12/2026) |
 | 3 bis | Traslados a eventos como actividad principal (sin perder lo turístico) y gestión de menores: bloque 1 (dos modalidades) listo; bloques 2 a 4 pendientes | En curso |
 | 4 | Motor de eventos y reglas, plantillas, centro de comunicaciones por WhatsApp y obligación de mantenimiento | Pendiente |
-| 5 | Administración de contenidos (textos, imágenes, testimonios, galería, preguntas) | Pendiente |
-| 6 | Constructor visual: agregar, ordenar y configurar bloques; borrador, publicación y versiones | Pendiente |
+| 5 | Administración de contenidos (textos, imágenes, testimonios, galería, preguntas) | Lista (etapa D, 13/12/2026; sección 13) |
+| 6 | Constructor visual: agregar, ordenar y configurar bloques; borrador, publicación y versiones | Lista (etapa D, 13/12/2026; sección 13) |
 | 7 | Preparación para producción (PHP/MySQL, tareas programadas) | Pendiente |
 
 ## 6. Archivos de la etapa 1 bis (12/12/2026)
@@ -171,7 +171,7 @@ Además, los datos traen:
 - **Promociones:** alta, edición (con el precio final calculado) y borrado.
 - **Consultas:** seguimiento (respondida, descartada, reabrir). «Crear pasajero» trae los datos precargados y vincula la consulta. Si el correo ya existe, se asocia a ese pasajero.
 - **Configuración:** datos de la agencia (los muestra el sitio público al instante) y datos de la demostración (cantidades, descargar y cargar un respaldo JSON, volver a los datos iniciales).
-- Comunicaciones (etapa 4) y Contenido del sitio (etapa 5) figuran en el menú como deshabilitados.
+- Comunicaciones (etapa 4) y Contenido del sitio (etapa 5) figuraban en el menú como deshabilitados; hoy están habilitados (secciones 12 y 13).
 
 ### 7.2 Decisiones
 
@@ -392,7 +392,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 | Tema | Estado actual | Falta o se amplía |
 |---|---|---|
 | Sitio público con eventos primero (6.1) | Listo: inicio de eventos, página de eventos, catálogo, ficha, promociones, calendario, nosotros, contacto | Destinos como página propia (hoy, bloque `destinos` y catálogo turístico) |
-| Panel (6.2) | Listo: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas, comunicaciones, configuración, embarque | Contenido del sitio (etapa D) |
+| Panel (6.2) | Listo: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas, comunicaciones, contenido del sitio, configuración, embarque | — |
 | Portal y PWA sin Push (6.3, 6.4) | Listo, con el acceso del responsable a los menores que representa (etapa B) | — |
 | Menores dentro de cualquier salida | Listo (bloque 3): edad al viajar, representantes, autorizaciones con alcance, reglas globales, acompañante, embarque | Es la base de la modalidad nueva |
 | **Modalidad «Menores»** (7) | Lista (etapa B, sección 11) | Cupos por salida: se usa el cupo general de la salida |
@@ -402,7 +402,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 | Personas autorizadas a retirar, contacto de emergencia, información médica restringida (7.1, 7.2) | Listo, por menor | — |
 | Edad mínima y máxima, fecha límite y acompañamiento por salida (7.6) | Listo, por salida | — |
 | Centro de comunicaciones y motor de reglas (8) | Listo (etapa C, sección 12) | En producción, el motor lo corre el servidor (tarea programada) |
-| Constructor visual (9) | Páginas con bloques, versiones y plantillas guardadas como datos; editor pendiente | Etapa D |
+| Constructor visual (9) | Listo (etapa D, sección 13) | Subir imágenes propias: etapa F |
 | Estados de viaje (10) | Borrador, publicado, suspendido, finalizado, inscripciones abiertas o cerradas, completo (calculado) | «Cancelado» y «Cupos completos» explícitos; tipos configurables |
 | Producción (12) | Arquitectura separada (servicios, datos, interfaz) | Etapa F |
 
@@ -411,7 +411,7 @@ Documento rector nuevo: `docs/contexto-maestro-v2.md`. Amplía el del 12/12 (que
 - **A. Migración y publicación.** *Lista (13/12/2026).*
 - **B. Salidas de menores** *(lista, 13/12/2026; sección 11)***:** modalidad `menores` (tercera modalidad del mismo modelo de salidas); requisitos por salida (nombre, obligatorio, a quién se pide, fuente o fundamento, fecha límite) configurables desde la ficha; datos del menor (personas autorizadas a retirar, contacto de emergencia, información médica con acceso restringido); 10 estados de documento; habilitación (completa, incompleta, pendiente de revisión, no habilitado) con «Habilitar» solo si no hay obligatorios pendientes o rechazados; edad mínima y máxima, cupos, fecha límite y acompañamiento por salida; resumen por salida, alertas y filtros; mensajes al responsable con las variables pedidas; acceso del responsable en el portal. Datos de demostración: República de los Niños y Aquasol con menores y responsables ficticios en todos los escenarios.
 - **C. Centro de comunicaciones** *(lista, 13/12/2026; sección 12)***:** motor de reglas separado de la interfaz, tareas con los 7 estados, plantillas con variables, apertura de WhatsApp y confirmación manual, historial por pasajero y por salida, recordatorios de mantenimiento para Natalia y simulación de eventos.
-- **D. Contenido y constructor visual:** biblioteca de bloques, vista previa, propiedades, arrastrar y soltar, escritorio y móvil, borrador, publicar y restaurar; páginas Inicio, Nosotros, Eventos, Viajes, Promociones y Contacto; datos dinámicos desde sus módulos.
+- **D. Contenido y constructor visual** *(lista, 13/12/2026; sección 13)***:** biblioteca de bloques, vista previa, propiedades, arrastrar y soltar, escritorio y móvil, borrador, publicar y restaurar; páginas Inicio, Nosotros, Eventos, Viajes, Promociones y Contacto; datos dinámicos desde sus módulos.
 - **E. Salidas:** estados «Cancelado» y «Cupos completos», tipos configurables y paradas intermedias.
 - **F. Producción:** PHP, MySQL, autenticación, roles, documentos privados, copias de seguridad, Cron Jobs, hosting y HTTPS.
 
@@ -493,3 +493,39 @@ Versión de datos 12, aplicación 0.6.0. Pantalla `#/admin/comunicaciones` («Co
 
 - Nada se envía solo: no se usa la API de WhatsApp Business ni automatizaciones. En producción, el motor correrá en el servidor (tarea programada) y las tareas estarán en la base de datos compartida; hoy cada navegador tiene las suyas.
 - Con los datos de demostración y la fecha real, el motor crea muchas tareas de entrada (hay muchas cuotas vencidas y documentos pendientes); se pueden ajustar o apagar reglas desde «Reglas».
+
+## 13. Etapa D: constructor visual (13/12/2026)
+
+Versión de datos 12 (sin migración), aplicación 0.7.0. Pantalla `#/admin/contenido` («Contenido del sitio» en el menú).
+
+### 13.1 Qué hace
+
+- **Editor de páginas:** Inicio, Nosotros, Promociones, Contacto, Eventos y Viajes. En Eventos y Viajes solo se edita la portada: el catálogo (buscador, filtros y tarjetas) se arma solo con las salidas publicadas.
+- **Tres zonas:** estructura (lista de bloques con arrastrar para ordenar, subir y bajar, ocultar, duplicar y eliminar) y biblioteca («Agregar», con búsqueda y grupos); vista previa con el diseño real del sitio; propiedades del bloque elegido. Un clic en la vista previa elige el bloque. Los bloques de la biblioteca se agregan con un clic o arrastrándolos a la estructura o a la vista previa (se marca dónde caen).
+- **Biblioteca (25 bloques en 6 grupos):** portadas; viajes y eventos (eventos destacados, próximas salidas, viajes destacados, agenda, destinos, promociones); contenido (texto con formato simple, columnas, video, cifras, pasos); confianza (testimonios, preguntas, galería); contacto (banda de contacto, WhatsApp, botones); diseño (separador y espacio).
+- **Propiedades sin código:** textos, áreas, números, casillas y opciones; imágenes elegidas de la biblioteca de imágenes (con búsqueda); íconos de una lista; botones y enlaces solo hacia páginas del sitio, un viaje o evento, o las acciones «Consulta» y «WhatsApp»; listas de elementos (agregar, quitar y ordenar). El texto admite **negrita**, *cursiva*, listas y subtítulos; cualquier HTML se muestra como texto. Los videos aceptan solo YouTube (sin cookies) o Vimeo, y se cargan recién al tocarlos.
+- **Datos dinámicos:** los bloques de viajes, eventos, agenda, destinos, promociones y cifras leen sus módulos; el bloque solo guarda cómo filtrarlos y cuántos mostrar. Nada se duplica.
+- **Escritorio y móvil** (1280 y 390 px), modo amplio (oculta el menú) y vista previa en otra pestaña (`#/vista-previa/<página>`, también para versiones anteriores con `?version=N`).
+- **Borrador, publicación y versiones:** cada cambio se guarda solo como borrador; el sitio muestra siempre lo publicado. «Publicar» muestra un resumen de los cambios y una nota opcional, crea la versión nueva y pasa la anterior al historial (hasta 15). «Versiones» permite ver o restaurar cualquiera como borrador; «Descartar» vuelve a lo publicado. Deshacer y rehacer (también con Ctrl+Z / Ctrl+Y) mientras se está en la pantalla.
+- **Plantillas:** Inicio ofrece «Inicio con eventos» e «Inicio turístico» (sección 9); «Usar como borrador» las carga sin publicar.
+
+### 13.2 Seguridad y límites técnicos
+
+- Se guarda solo configuración (JSON) validada contra el esquema de cada bloque: no hay HTML, CSS ni JavaScript libres, no se reescribe `index.html` ni se genera código.
+- Enlaces: solo rutas internas `#/sitio/…` o `#/portal/…`; cualquier otro valor se reemplaza por el inicio. Hasta 40 bloques por página; identificadores inválidos o repetidos se corrigen. Las claves desconocidas de bloques anteriores se conservan.
+- La vista previa recibe los cambios por `postMessage` del mismo origen y de su ventana contenedora; en ella los enlaces y formularios no navegan ni envían.
+
+### 13.3 Archivos
+
+- Nuevos: `js/components/bloques-esquema.js` (esquemas, biblioteca y validación), `js/admin/contenido.js` (editor) y `js/public/vista-previa.js`.
+- Modificados: `js/services/paginas.js` (borrador, publicar, restaurar, plantillas), `js/components/bloques.js` (bloques nuevos: texto, columnas, botones, video, separador, espacio y WhatsApp; modo editor), `js/app.js`, `js/admin/layout.js`, `assets/icons/sprite.svg`, `css/public.css`, `css/admin.css`, `js/config.js` y `sw.js`.
+
+### 13.4 Pruebas
+
+- Navegador, a 1366 y 504 px: editor 63/63 (estructura y vista previa, edición con guardado automático, ocultar, ordenar, deshacer y rehacer, duplicar y eliminar, biblioteca, video y enlaces rechazados, columnas, texto escapado, imágenes, clic y arrastre en la vista previa, vista móvil, validación del servicio, publicar, sitio publicado, versiones, plantillas, descartar, página con catálogo fijo, teclado, sin desborde ni errores); sitio 81/81 y 83/83, panel 97/97 y 99/99, portal 53/53, desplegables 24/24, menores 45/45 y comunicaciones 46/46.
+- Node: comunicaciones 75/75, inscripciones 41/41, portal del responsable 16/16, menores 22/22 y migración 112/112.
+
+### 13.5 Límites de la demostración
+
+- Las imágenes se eligen de las que trae la demostración; subir imágenes propias llega con la etapa F (almacenamiento en el servidor).
+- Las páginas, borradores y versiones se guardan en el navegador: cada navegador tiene los suyos. En producción estarán en la base de datos compartida.

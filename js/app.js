@@ -36,6 +36,8 @@ function rutas() {
   definirRuta('/sitio/nosotros', { area: 'publica', layout: layoutPublico, vista: paginaPublica('nosotros') });
   definirRuta('/sitio/promociones', { area: 'publica', layout: layoutPublico, vista: paginaPublica('promociones') });
   definirRuta('/sitio/contacto', { area: 'publica', layout: layoutPublico, vista: paginaPublica('contacto') });
+  // Vista previa del editor visual: muestra borradores, por eso solo con la sesión de Administración
+  definirRuta('/vista-previa/:id', { area: 'publica', layout: layoutPublico, vista: vistaPublica('vista-previa'), guarda: soloAdmin });
   definirRuta('/ingreso', { area: 'ingreso', vista: vistaAdmin('ingreso') });
   rutaAdmin('/admin', 'tablero');
   rutaAdmin('/admin/viajes', 'viajes');
@@ -52,6 +54,7 @@ function rutas() {
   rutaAdmin('/admin/promociones', 'promociones');
   rutaAdmin('/admin/consultas', 'consultas');
   rutaAdmin('/admin/comunicaciones', 'comunicaciones');
+  rutaAdmin('/admin/contenido', 'contenido');
   rutaAdmin('/admin/configuracion', 'configuracion');
   rutaPortal('/portal', 'inicio');
   rutaPortal('/portal/viajes', 'viajes');

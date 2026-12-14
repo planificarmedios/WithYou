@@ -8,7 +8,7 @@ Prototipo navegable de una agencia de Mar del Plata. Su actividad principal son 
 | **Administración**: tablero, viajes, pasajeros, reservas, pagos y cuotas, documentación, promociones, consultas y configuración | Etapa 2 · lista |
 | **Portal del pasajero**: mis viajes, mis pagos, mi documentación, mis datos y novedades (instalable como aplicación, sin notificaciones Push) | Etapa 3 · lista |
 | **Comunicaciones**: motor de reglas, tareas con estados, plantillas, comunicaciones manuales individuales, simulación, historial y avisos de mantenimiento; envío asistido por WhatsApp (wa.me, siempre con confirmación manual) | Etapa C · lista |
-| **Contenidos y constructor visual**: textos, imágenes y páginas armadas con bloques | Etapas 5 y 6 · pendiente |
+| **Contenido del sitio**: constructor visual con biblioteca de bloques, vista previa en escritorio y móvil, propiedades sin código, borrador, publicación, versiones y plantillas | Etapa D · lista |
 
 El alcance completo está en `docs/contexto-maestro.md` y el plan, con las decisiones de arquitectura, en `docs/plan.md`.
 

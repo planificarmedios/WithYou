@@ -22,7 +22,7 @@ const MENU = [
   { texto: 'Promociones', icono: 'badge-percent', enlace: '#/admin/promociones', activo: (c) => c.startsWith('/admin/promociones') },
   { texto: 'Consultas', icono: 'message-circle', enlace: '#/admin/consultas', activo: (c) => c.startsWith('/admin/consultas'), contador: 'consultas' },
   { texto: 'Comunicaciones', icono: 'send', enlace: '#/admin/comunicaciones', activo: (c) => c.startsWith('/admin/comunicaciones'), contador: 'comunicaciones' },
-  { texto: 'Contenido del sitio', icono: 'globe', pronto: 'Etapa 5' },
+  { texto: 'Contenido del sitio', icono: 'globe', enlace: '#/admin/contenido', activo: (c) => c.startsWith('/admin/contenido') },
   { grupo: 'Agencia' },
   { texto: 'Configuración', icono: 'sliders-horizontal', enlace: '#/admin/configuracion', activo: (c) => c.startsWith('/admin/configuracion') }
 ];
