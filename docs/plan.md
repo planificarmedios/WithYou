@@ -534,3 +534,4 @@ Versión de datos 12 (sin migración), aplicación 0.7.0. Pantalla `#/admin/cont
 
 - Pie de página compacto (mismos enlaces, unos 337 px de alto en escritorio) y botón «Preparar» de Comunicaciones en verde WhatsApp (aplicación 0.7.1 y 0.7.2).
 - Portada del inicio con eventos: foto del festival al atardecer aportada por Leandro (`festival-atardecer`, 836 × 537 px). Versión de datos 13: las instalaciones anteriores la reciben solo si su portada conserva la foto anterior (también el borrador); una foto elegida en el editor se respeta. Aplicación 0.7.3.
+- La portada pasa a la foto del público de un recital con las manos en alto (`recital-manos`, 678 × 452 px, aportada por Leandro); la del atardecer queda en la biblioteca de imágenes. Versión de datos 14, con la misma regla (solo si la portada conserva la foto anterior). Aplicación 0.7.4.

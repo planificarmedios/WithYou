@@ -121,6 +121,7 @@ const creditosImagenes = [
   { imagen: 'fiesta-escenario', autor: 'Foto aportada por WithYou', licencia: 'Uso autorizado para la demostración', fuente: 'WithYou' },
   { imagen: 'festival-rock-rio', autor: 'Foto aportada por WithYou', licencia: 'Uso autorizado para la demostración', fuente: 'WithYou' },
   { imagen: 'festival-atardecer', autor: 'Foto aportada por WithYou', licencia: 'Uso autorizado para la demostración', fuente: 'WithYou' },
+  { imagen: 'recital-manos', autor: 'Foto aportada por WithYou', licencia: 'Uso autorizado para la demostración', fuente: 'WithYou' },
   ...CREDITOS_EVENTOS
 ];
 
@@ -554,7 +555,7 @@ const PASOS_TRASLADO = [
   { icono: 'rotate-ccw', titulo: 'Volvemos juntos', texto: 'Punto de reencuentro a la salida y regreso con el mismo grupo, sin manejar.' }
 ];
 const INICIO_EVENTOS = [
-  seccion('inicio', 'e1', 'hero', { antetitulo: 'Traslados a eventos desde Mar del Plata', titulo: '¡Viajemos', destacado: 'juntos!', texto: 'Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.', imagen: 'festival-atardecer', imagenTexto: 'Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo', buscador: true, buscadorEventos: true, cifras: 'eventos', botonEventos: true, botonConsulta: true }),
+  seccion('inicio', 'e1', 'hero', { antetitulo: 'Traslados a eventos desde Mar del Plata', titulo: '¡Viajemos', destacado: 'juntos!', texto: 'Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.', imagen: 'recital-manos', imagenTexto: 'Público de un recital con las manos en alto frente al escenario iluminado', buscador: true, buscadorEventos: true, cifras: 'eventos', botonEventos: true, botonConsulta: true }),
   seccion('inicio', 'e2', 'agenda', { antetitulo: 'Agenda', titulo: 'Próximos eventos con traslado', texto: 'Fecha, hora de salida, regreso y disponibilidad de cada salida desde Mar del Plata.', cantidad: 5, botonTodos: true, fondo: 'claro' }),
   seccion('inicio', 'e3', 'categorias', { antetitulo: 'Elegí tu plan', titulo: '¿A qué evento querés ir?', modalidad: 'evento', fondo: 'suave' }),
   seccion('inicio', 'e4', 'pasos', { antetitulo: 'Cómo funciona', titulo: 'Ir a un evento sin preocuparte por nada', texto: 'Del micro al escenario y de vuelta a casa, con un coordinador de WithYou todo el tiempo.', pasos: PASOS_TRASLADO, puntosTitulo: 'Puntos de encuentro en Mar del Plata', puntos: [{ lugar: 'Rotonda del Faro', detalle: 'Av. Martínez de Hoz · primera parada' }, { lugar: 'Plaza Mitre', detalle: 'Frente a la iglesia · 20 minutos después' }, { lugar: 'Terminal de Ómnibus', detalle: 'Sector charters · 40 minutos después' }], puntosNota: 'El horario exacto de cada punto figura en la página del evento y en tu cuenta.', fondo: 'noche' }),
@@ -1091,7 +1092,7 @@ const agregadosV12 = { comunicaciones: comunicaciones.slice(largoComV11).map((c)
 
 const datos = {
   meta: {
-    version: 13, generado: HOY, descripcion: 'Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.', agregados: { 3: agregadosV3, 10: agregadosV10, 11: agregadosV11, 12: agregadosV12 },
+    version: 14, generado: HOY, descripcion: 'Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.', agregados: { 3: agregadosV3, 10: agregadosV10, 11: agregadosV11, 12: agregadosV12 },
     // Cambios sobre registros ya existentes: se aplican a instalaciones anteriores solo si el registro sigue como estaba
     cambios: {
       4: [
@@ -1147,6 +1148,11 @@ const datos = {
       13: [
         { coleccion: 'paginas', id: 'inicio', seccion: 'inicio-e1', si: { imagen: 'fiesta-escenario' }, poner: { imagen: 'festival-atardecer', imagenTexto: 'Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo' } },
         { contenido: 'creditosImagenes', clave: 'imagen', agregar: { imagen: 'festival-atardecer', autor: 'Foto aportada por WithYou', licencia: 'Uso autorizado para la demostración', fuente: 'WithYou' } }
+      ],
+      // portada del inicio con eventos: foto del público de un recital con las manos en alto (solo si conserva la foto anterior)
+      14: [
+        { coleccion: 'paginas', id: 'inicio', seccion: 'inicio-e1', si: { imagen: 'festival-atardecer' }, poner: { imagen: 'recital-manos', imagenTexto: 'Público de un recital con las manos en alto frente al escenario iluminado' } },
+        { contenido: 'creditosImagenes', clave: 'imagen', agregar: { imagen: 'recital-manos', autor: 'Foto aportada por WithYou', licencia: 'Uso autorizado para la demostración', fuente: 'WithYou' } }
       ]
     }
   },

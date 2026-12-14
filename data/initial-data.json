@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 13,
+    "version": 14,
     "generado": "2026-12-12",
     "descripcion": "Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.",
     "agregados": {
@@ -2009,8 +2009,8 @@
                   "titulo": "¡Viajemos",
                   "destacado": "juntos!",
                   "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-                  "imagen": "festival-atardecer",
-                  "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
+                  "imagen": "recital-manos",
+                  "imagenTexto": "Público de un recital con las manos en alto frente al escenario iluminado",
                   "buscador": true,
                   "buscadorEventos": true,
                   "cifras": "eventos",
@@ -2223,8 +2223,8 @@
                     "titulo": "¡Viajemos",
                     "destacado": "juntos!",
                     "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-                    "imagen": "festival-atardecer",
-                    "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
+                    "imagen": "recital-manos",
+                    "imagenTexto": "Público de un recital con las manos en alto frente al escenario iluminado",
                     "buscador": true,
                     "buscadorEventos": true,
                     "cifras": "eventos",
@@ -5326,6 +5326,30 @@
             "fuente": "WithYou"
           }
         }
+      ],
+      "14": [
+        {
+          "coleccion": "paginas",
+          "id": "inicio",
+          "seccion": "inicio-e1",
+          "si": {
+            "imagen": "festival-atardecer"
+          },
+          "poner": {
+            "imagen": "recital-manos",
+            "imagenTexto": "Público de un recital con las manos en alto frente al escenario iluminado"
+          }
+        },
+        {
+          "contenido": "creditosImagenes",
+          "clave": "imagen",
+          "agregar": {
+            "imagen": "recital-manos",
+            "autor": "Foto aportada por WithYou",
+            "licencia": "Uso autorizado para la demostración",
+            "fuente": "WithYou"
+          }
+        }
       ]
     }
   },
@@ -5709,6 +5733,12 @@
     },
     {
       "imagen": "festival-atardecer",
+      "autor": "Foto aportada por WithYou",
+      "licencia": "Uso autorizado para la demostración",
+      "fuente": "WithYou"
+    },
+    {
+      "imagen": "recital-manos",
       "autor": "Foto aportada por WithYou",
       "licencia": "Uso autorizado para la demostración",
       "fuente": "WithYou"
@@ -52937,8 +52967,8 @@
               "titulo": "¡Viajemos",
               "destacado": "juntos!",
               "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-              "imagen": "festival-atardecer",
-              "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
+              "imagen": "recital-manos",
+              "imagenTexto": "Público de un recital con las manos en alto frente al escenario iluminado",
               "buscador": true,
               "buscadorEventos": true,
               "cifras": "eventos",
@@ -53301,8 +53331,8 @@
                 "titulo": "¡Viajemos",
                 "destacado": "juntos!",
                 "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-                "imagen": "festival-atardecer",
-                "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
+                "imagen": "recital-manos",
+                "imagenTexto": "Público de un recital con las manos en alto frente al escenario iluminado",
                 "buscador": true,
                 "buscadorEventos": true,
                 "cifras": "eventos",
