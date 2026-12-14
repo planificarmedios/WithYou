@@ -529,3 +529,8 @@ Versión de datos 12 (sin migración), aplicación 0.7.0. Pantalla `#/admin/cont
 
 - Las imágenes se eligen de las que trae la demostración; subir imágenes propias llega con la etapa F (almacenamiento en el servidor).
 - Las páginas, borradores y versiones se guardan en el navegador: cada navegador tiene los suyos. En producción estarán en la base de datos compartida.
+
+### 13.6 Ajustes posteriores (14/12/2026)
+
+- Pie de página compacto (mismos enlaces, unos 337 px de alto en escritorio) y botón «Preparar» de Comunicaciones en verde WhatsApp (aplicación 0.7.1 y 0.7.2).
+- Portada del inicio con eventos: foto del festival al atardecer aportada por Leandro (`festival-atardecer`, 836 × 537 px). Versión de datos 13: las instalaciones anteriores la reciben solo si su portada conserva la foto anterior (también el borrador); una foto elegida en el editor se respeta. Aplicación 0.7.3.

@@ -1,6 +1,6 @@
 {
   "meta": {
-    "version": 12,
+    "version": 13,
     "generado": "2026-12-12",
     "descripcion": "Datos de demostración de WithYou. Todos los nombres y datos personales son ficticios.",
     "agregados": {
@@ -2009,8 +2009,8 @@
                   "titulo": "¡Viajemos",
                   "destacado": "juntos!",
                   "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-                  "imagen": "fiesta-escenario",
-                  "imagenTexto": "Escenario de una fiesta electrónica de noche, con reflectores azules, humo y el público con los brazos en alto",
+                  "imagen": "festival-atardecer",
+                  "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
                   "buscador": true,
                   "buscadorEventos": true,
                   "cifras": "eventos",
@@ -2223,8 +2223,8 @@
                     "titulo": "¡Viajemos",
                     "destacado": "juntos!",
                     "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-                    "imagen": "fiesta-escenario",
-                    "imagenTexto": "Escenario de una fiesta electrónica de noche, con reflectores azules, humo y el público con los brazos en alto",
+                    "imagen": "festival-atardecer",
+                    "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
                     "buscador": true,
                     "buscadorEventos": true,
                     "cifras": "eventos",
@@ -5302,6 +5302,30 @@
             ]
           }
         }
+      ],
+      "13": [
+        {
+          "coleccion": "paginas",
+          "id": "inicio",
+          "seccion": "inicio-e1",
+          "si": {
+            "imagen": "fiesta-escenario"
+          },
+          "poner": {
+            "imagen": "festival-atardecer",
+            "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo"
+          }
+        },
+        {
+          "contenido": "creditosImagenes",
+          "clave": "imagen",
+          "agregar": {
+            "imagen": "festival-atardecer",
+            "autor": "Foto aportada por WithYou",
+            "licencia": "Uso autorizado para la demostración",
+            "fuente": "WithYou"
+          }
+        }
       ]
     }
   },
@@ -5679,6 +5703,12 @@
     },
     {
       "imagen": "festival-rock-rio",
+      "autor": "Foto aportada por WithYou",
+      "licencia": "Uso autorizado para la demostración",
+      "fuente": "WithYou"
+    },
+    {
+      "imagen": "festival-atardecer",
       "autor": "Foto aportada por WithYou",
       "licencia": "Uso autorizado para la demostración",
       "fuente": "WithYou"
@@ -52907,8 +52937,8 @@
               "titulo": "¡Viajemos",
               "destacado": "juntos!",
               "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-              "imagen": "fiesta-escenario",
-              "imagenTexto": "Escenario de una fiesta electrónica de noche, con reflectores azules, humo y el público con los brazos en alto",
+              "imagen": "festival-atardecer",
+              "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
               "buscador": true,
               "buscadorEventos": true,
               "cifras": "eventos",
@@ -53271,8 +53301,8 @@
                 "titulo": "¡Viajemos",
                 "destacado": "juntos!",
                 "texto": "Te llevamos a recitales, festivales, fiestas y partidos: salís de Mar del Plata, viajás con coordinador y volvés con el grupo. Elegí el evento y reservá tu lugar con una seña.",
-                "imagen": "fiesta-escenario",
-                "imagenTexto": "Escenario de una fiesta electrónica de noche, con reflectores azules, humo y el público con los brazos en alto",
+                "imagen": "festival-atardecer",
+                "imagenTexto": "Público frente al escenario de un festival al atardecer, con pantallas doradas y edificios de fondo",
                 "buscador": true,
                 "buscadorEventos": true,
                 "cifras": "eventos",
