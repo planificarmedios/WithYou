@@ -3,7 +3,7 @@
 
 export const CONFIG = {
   nombre: 'WithYou',
-  version: '0.7.0',
+  version: '0.7.1',
   // Datos iniciales de demostración (se cargan solo la primera vez o al restaurar)
   datosIniciales: 'data/initial-data.json',
   // Versión de esos datos: si una instalación tiene una anterior, se le suman las novedades (eventos, categorías…)

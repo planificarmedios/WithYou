@@ -59,7 +59,7 @@ export async function montarLayout(raiz) {
           <p>${esc(agencia.lema)} Traslados grupales desde Mar del Plata a recitales, festivales, fiestas y partidos, y salidas turísticas con acompañamiento en cada paso.</p>
           <div class="pie-redes">${agencia.redes.map((r) => `<a href="${esc(r.url)}" aria-label="${esc(r.red)}: ${esc(r.usuario)}" data-red="${esc(r.red)}">${ico(r.red)}</a>`).join('')}</div>
         </div>
-        <div><h3>Explorá</h3><ul>
+        <div><h3>Explorá</h3><ul class="pie-dos">
           <li><a href="#/sitio/eventos">Próximos eventos</a></li>
           <li><a href="#/sitio/viajes">Todos los viajes</a></li>
           <li><a href="#/sitio/viajes?region=nacional">Viajes por Argentina</a></li>
