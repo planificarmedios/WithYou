@@ -569,3 +569,15 @@ Aplicación 0.8.0, sin cambios en la versión de datos. Guía para presentar Wit
 - Como toda la demostración, el escenario vive en el navegador: cada navegador tiene el suyo y se arma al abrir el RoadMap.
 - Hay una sola sesión a la vez: entrar al portal de Juan cierra la de Natalia (se vuelve con un toque).
 - El envío por WhatsApp sigue siendo manual (wa.me) y las consultas se responden fuera del sistema.
+
+## 15. Pie del sitio rediseñado y «volver arriba» (15/12/2026)
+
+Aplicación 0.8.1, sin cambios de datos. Solo el pie del sitio público (`js/public/layout.js` y `css/public.css`).
+
+- **Escritorio (más de 1100 px):** cuatro columnas. Marca con una frase breve («¡Viajemos juntos! Traslados y experiencias para compartir.») y las redes configuradas; Explorá con los 9 destinos de siempre agrupados en 6 líneas (Por Argentina · Internacionales, Promociones · Calendario y Nosotros · Contacto, con su nombre completo para lectores de pantalla) y el Portal del pasajero destacado; Eventos y viajes con las categorías de eventos como etiquetas y las de viajes como enlaces simples; Hablemos con los mismos datos e íconos alineados (los horarios en dos líneas). Alto: 321 px (antes 337), con mucha menos información amontonada.
+- **Tablet (761 a 1100 px):** el logo, la frase y las redes en una fila arriba, y las tres secciones en columnas.
+- **Celular (hasta 760 px):** Explorá, Eventos y viajes y Hablemos son acordeones cerrados (`details`), alcanzables con el teclado. Alto: 424 px con todo cerrado (antes 799).
+- **Franja inferior:** copyright y legajo a la izquierda; créditos de las imágenes y selector de la demostración a la derecha. Deja lugar para la barra de demostración, el botón de WhatsApp y, si está activa, la píldora del RoadMap.
+- **Volver arriba:** botón redondo al costado del de WhatsApp; aparece al bajar más de una pantalla y lleva al comienzo de la página (suave, salvo que se pida menos movimiento).
+- **Carga de la página:** mientras se arma la primera vista, el contenido ocupa la pantalla y el pie queda oculto; antes el pie aparecía arriba hasta que llegaba la portada.
+- Pruebas: pie 29/29 (1366, 1024 y 1920 px) y 30/30 (504 px): contenido completo, columnas, acordeones, los 23 enlaces, créditos, WhatsApp, volver arriba, sin superposición con los elementos flotantes (también con la píldora del RoadMap), carga sin pie arriba, sin desborde ni errores. Regresiones sin cambios: RoadMap 48/48, sitio 81/81 y 83/83, panel 97/97 y 99/99, portal 53/53, comunicaciones 46/46, contenido 63/63, menores 45/45 y desplegables 24/24.

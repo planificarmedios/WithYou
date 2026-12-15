@@ -786,25 +786,98 @@ button.enlace:hover { color: var(--wy-lavanda); }
 .previa-aviso .contenedor > span { flex: 1; min-width: 220px; }
 .previa-aviso .ico { color: #b4530f; }
 
-/* ---------- Pie compacto (13/12/2026): menos alto, mismos enlaces ---------- */
-.pie { padding-top: 2.6rem; }
-.pie-ola { height: 32px; }
-.pie-grilla { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--wy-esp-4) 2.5rem; padding-bottom: 1.4rem; }
-.pie-marca img { width: 128px; margin-bottom: .55rem; }
-.pie-marca p { font-size: .84rem; line-height: 1.5; max-width: 34ch; margin-bottom: .7rem; }
-.pie-redes a { width: 32px; height: 32px; }
-.pie h3 { font-size: .84rem; margin-bottom: .45rem; letter-spacing: .02em; }
-.pie ul { gap: .15rem; font-size: .84rem; line-height: 1.45; }
-.pie ul.pie-dos { grid-template-columns: repeat(2, max-content); column-gap: 1.4rem; }
-.pie ul.pie-cats { display: flex; flex-wrap: wrap; gap: .15rem 0; }
-.pie ul.pie-cats li:not(:last-child)::after { content: '·'; margin: 0 .45rem; color: rgba(255, 255, 255, .35); }
-.pie .pie-subtitulo, .pie-subtitulo { margin-top: .8rem; }
-.pie-contacto li { gap: .5rem; }
-.pie-contacto .ico { margin-top: .12rem; }
-.pie-legal { padding-block: .75rem 4rem; }
+/* ---------- Pie (15/12/2026): cuatro columnas ordenadas; acordeones en el celular ---------- */
+.principal:empty { min-height: 100vh; }
+.principal:empty ~ .pie { visibility: hidden; }
+.pie { padding-top: 1.9rem; }
+.pie-ola { height: 26px; }
+.pie-grilla { grid-template-columns: minmax(160px, 200px) minmax(180px, 215px) minmax(0, 1fr) minmax(250px, 312px); gap: 1.25rem 2rem; padding-bottom: 1.15rem; align-items: start; }
+.pie-marca img { width: 124px; margin-bottom: .5rem; }
+.pie-marca p { font-size: .84rem; line-height: 1.45; max-width: 26ch; margin: 0 0 .7rem; color: rgba(255, 255, 255, .7); }
+.pie-redes { gap: .4rem; }
+.pie-redes a { width: 30px; height: 30px; }
+.pie-redes .ico { width: 15px; height: 15px; }
+.pie-col > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem; cursor: default; margin-bottom: .55rem; }
+.pie-col > summary::-webkit-details-marker { display: none; }
+.pie-col > summary .ico { display: none; }
+.pie h3 { margin: 0; font-size: .74rem; text-transform: uppercase; letter-spacing: .09em; color: rgba(255, 255, 255, .95); }
+.pie ul { gap: .25rem; font-size: .84rem; line-height: 1.4; }
+.pie-explora .pie-par { display: flex; flex-wrap: wrap; gap: 0 .9rem; }
+.pie-explora .pie-par a + a { position: relative; }
+.pie-explora .pie-par a + a::before { content: ''; position: absolute; left: -.5rem; top: 50%; width: 3px; height: 3px; margin-top: -1px; border-radius: 50%; background: rgba(255, 255, 255, .3); }
+.pie-portal { display: inline-flex; align-items: center; gap: .35rem; margin-top: .2rem; color: var(--wy-lavanda) !important; font-weight: 600; }
+.pie-portal .ico { width: 15px; height: 15px; }
+.pie-portal:hover { color: #fff !important; }
+.pie-etiqueta { margin: 0 0 .3rem; font-size: .72rem; font-weight: 600; color: rgba(255, 255, 255, .5); }
+.pie-etiqueta:not(:first-child) { margin-top: .5rem; }
+.pie ul.pie-cats { display: flex; flex-wrap: wrap; grid-template-columns: none; }
+.pie ul.pie-cats li::after { content: none !important; }
+.pie ul.pie-cats { gap: .15rem .85rem; }
+.pie ul.pie-cats a { font-size: .8rem; color: rgba(255, 255, 255, .72); }
+.pie ul.pie-cats a:hover { color: var(--wy-lavanda); }
+.pie ul.pie-cats-eventos { gap: .3rem; }
+.pie ul.pie-cats-eventos { gap: .25rem; }
+.pie ul.pie-cats-eventos a { display: inline-block; padding: .1rem .5rem; border-radius: var(--wy-radio-pill); background: rgba(255, 255, 255, .09); font-size: .76rem; line-height: 1.4; color: #fff; transition: background var(--wy-trans); }
+.pie ul.pie-cats-eventos a:hover { background: var(--wy-violeta); color: #fff; }
+.pie-contacto { gap: .32rem !important; line-height: 1.35 !important; }
+.pie-contacto li { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: .55rem; align-items: start; }
+.pie-contacto .ico { width: 16px; height: 16px; margin-top: .1rem; }
+.pie-contacto span { text-wrap: balance; }
+.pie-contacto .pie-linea { display: block; }
+.pie-contacto .enlace-pie { font-size: inherit; color: rgba(255, 255, 255, .85); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, .35); }
+.pie-contacto .enlace-pie:hover { color: var(--wy-lavanda); }
+.pie-legal { align-items: center; gap: .35rem 1.5rem; padding-block: .65rem 4.5rem; font-size: .74rem; color: rgba(255, 255, 255, .55); }
+.pie-legal-enlaces { display: inline-flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+.pie-legal .enlace, .pie-legal a { color: rgba(255, 255, 255, .7); font-size: inherit; }
+.pie-legal .enlace:hover, .pie-legal a:hover { color: var(--wy-lavanda); }
+/* Con la píldora del RoadMap a la vista, la franja deja lugar para ella y la barra de demostración */
+body:has(.roadmap-pildora:not([hidden])) .pie-legal { padding-bottom: 7.5rem; }
+
+/* Volver al comienzo de la página */
+/* Al costado del botón de WhatsApp (52 px de alto; con texto mide unos 165 px de ancho), a su misma altura */
+.volver-arriba { position: fixed; right: calc(1rem + 165px + .6rem); bottom: calc(1rem + 4px); z-index: 889; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .25); display: grid; place-items: center; background: rgba(36, 16, 53, .88); color: #fff; box-shadow: var(--wy-sombra-lg); backdrop-filter: blur(8px); cursor: pointer; transition: transform var(--wy-trans), background var(--wy-trans); }
+.volver-arriba[hidden] { display: none; }
+.volver-arriba .ico { width: 22px; height: 22px; }
+.volver-arriba:hover { background: var(--wy-violeta); transform: translateY(-2px); }
+.volver-arriba:focus-visible { outline: 3px solid var(--wy-lavanda); outline-offset: 3px; }
+.es-previa .volver-arriba { display: none !important; }
+
+@media (max-width: 1240px) {
+  .pie-grilla { grid-template-columns: minmax(140px, 180px) minmax(170px, 200px) minmax(0, 1fr) minmax(240px, 270px); gap: 1.25rem 1.75rem; }
+}
+/* Tablet: el logo arriba, en una fila, y las tres secciones en columnas */
+@media (max-width: 1100px) {
+  .pie-grilla { grid-template-columns: minmax(170px, .8fr) minmax(0, 1.25fr) minmax(0, 1.1fr); gap: 1.1rem 1.75rem; }
+  .pie-marca { grid-column: 1 / -1; display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+  .pie-marca img, .pie-marca p { margin: 0; }
+  .pie-marca p { max-width: none; flex: 1 1 260px; }
+}
 @media (max-width: 992px) {
-  .pie-grilla { grid-template-columns: 1fr 1fr; gap: var(--wy-esp-5) var(--wy-esp-6); }
+  .sitio:has(.pagina-viaje) .volver-arriba { bottom: calc(88px + 4px); }
+}
+/* Celular: logo y frase, y las tres secciones como acordeones */
+@media (max-width: 760px) {
+  .pie { padding-top: 1.8rem; }
+  .pie-grilla { grid-template-columns: 1fr; gap: 0; padding-bottom: .9rem; }
+  .pie-marca { display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'logo redes' 'texto texto'; align-items: center; gap: .55rem 1rem; padding-bottom: 1rem; }
+  .pie-marca img { grid-area: logo; margin: 0; }
+  .pie-marca p { grid-area: texto; margin: 0; max-width: none; }
+  .pie-redes { grid-area: redes; justify-self: end; }
+  .pie-redes a { width: 36px; height: 36px; }
+  .pie-col { border-top: 1px solid rgba(255, 255, 255, .1); }
+  .pie-col > summary { cursor: pointer; margin: 0; min-height: 48px; padding: .25rem 0; }
+  .pie-col > summary .ico { display: block; width: 18px; height: 18px; color: rgba(255, 255, 255, .6); transition: transform var(--wy-trans); }
+  .pie-col[open] > summary .ico { transform: rotate(180deg); }
+  .pie-col > summary:focus-visible { outline: 2px solid var(--wy-lavanda); outline-offset: 2px; border-radius: 6px; }
+  .pie h3 { font-size: .8rem; }
+  .pie-col > :not(summary) { padding: .1rem 0 1rem; }
+  .pie ul { font-size: .9rem; gap: .6rem; }
+  .pie ul.pie-cats { gap: .6rem 1.1rem; }
+  .pie-contacto { gap: .6rem !important; }
+  .pie ul.pie-cats a { font-size: .88rem; }
+  .pie ul.pie-cats-eventos a { font-size: .84rem; padding: .3rem .75rem; }
+  .pie-legal { flex-direction: column; align-items: flex-start; padding-top: .9rem; }
 }
 @media (max-width: 560px) {
-  .pie-grilla { grid-template-columns: 1fr; gap: var(--wy-esp-4); }
+  .volver-arriba { right: calc(1rem + 52px + .6rem); }
 }
